@@ -1,0 +1,36 @@
+MÓDULO 09 - TESTES
+========================================================================
+
+Duração: 3 dias de estudo.
+
+Ao terminar, você será capaz de:
+
+  - escrever testes automáticos para as suas funções e pacotes;
+  - testar limites e erros com tabelas de casos;
+  - testar código que depende da hora, de arquivos ou da rede;
+  - medir a cobertura e a velocidade do seu código.
+
+Tópicos:
+
+  01  Primeiros testes
+  02  Tabelas e arquivos
+  03  Dublês
+  04  Medir e explorar
+  Projeto: testes do gerenciador de tarefas
+
+COMO FUNCIONA A CORREÇÃO DESTE MÓDULO
+------------------------------------------------------------------------
+
+Até aqui, o curso trouxe os testes, e você escreveu o código. Agora é o
+contrário: os seus TESTES serão testados.
+
+O corretor executa os seus testes com o código certo, e eles precisam
+passar. Depois, põe um defeito de cada vez no código, em uma cópia, e os
+seus testes precisam FALHAR. Um teste que passa mesmo com o código
+errado não protege ninguém:
+
+  [ok]    os testes percebem o defeito: aceita a hora 24
+  [falha] os testes nao percebem o defeito: aceita o minuto 60
+
+Não mude o código que já vem pronto, a menos que o enunciado peça. Os
+seus testes devem conferir só o que está no enunciado.

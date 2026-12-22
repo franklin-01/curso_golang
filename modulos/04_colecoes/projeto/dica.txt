@@ -1,0 +1,4 @@
+Para separar palavras, percorra as runes e junte letras em um
+strings.Builder; ao encontrar outro caractere, guarde a palavra e
+recomece com b.Reset(). Não esqueça a última. Ou descubra o que faz:
+go doc strings.FieldsFunc

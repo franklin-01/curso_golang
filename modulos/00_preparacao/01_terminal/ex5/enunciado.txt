@@ -1,0 +1,12 @@
+EXERCÍCIO 00/01/5 - DESAFIO: CAÇA AO TESOURO
+========================================================================
+
+REVISA: tudo o que foi visto na aula
+
+Comece lendo o arquivo pista1.txt, na pasta ex5. Cada pista contém uma
+palavra e diz onde está a próxima.
+
+No fim, crie o arquivo frase.txt, na pasta ex5, com as palavras
+encontradas, uma por linha, na ordem das pistas.
+
+Desta vez não há roteiro. Boa caçada!

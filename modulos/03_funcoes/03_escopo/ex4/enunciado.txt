@@ -1,0 +1,27 @@
+EXERCÍCIO 03/03/4 - SEM VARIÁVEIS GLOBAIS
+========================================================================
+
+REVISA: 02/02 (switch), 02/04 (menu e rótulo), 02/05 (achar erros),
+        03/01 e 03/02
+
+O placar deste jogo usa variáveis de pacote, e por isso tem um defeito:
+depois de reiniciar, o recorde some junto com os pontos.
+
+1. Remova todas as variáveis de pacote. Elas passam para a main.
+2. Crie a função abaixo, que devolve os pontos e o recorde atualizados:
+
+     pontuar(pontos, recorde, ganhos int) (int, int)
+
+3. Reiniciar zera só os pontos; o recorde continua.
+
+Exemplo de execução (1 pontuar, 2 reiniciar, 0 sair):
+
+  Opcao: 1
+  Ganhos: 30
+  Pontos: 30 Recorde: 30
+  Opcao: 2
+  Pontos: 0 Recorde: 30
+  Opcao: 1
+  Ganhos: 10
+  Pontos: 10 Recorde: 30
+  Opcao: 0

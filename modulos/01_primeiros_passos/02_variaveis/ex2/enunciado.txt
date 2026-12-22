@@ -1,0 +1,14 @@
+EXERCÍCIO 01/02/2 - ESTOQUE
+========================================================================
+
+Crie na pasta ex2 um programa que mostre:
+
+  Produto: caderno
+  Quantidade: 0
+  Quantidade: 12
+
+Regras:
+
+  - produto deve ser criada com :=
+  - quantidade deve ser criada com var, SEM valor, e mostrada assim;
+  - depois, mude quantidade para 12 e mostre de novo.

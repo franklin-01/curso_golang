@@ -1,0 +1,17 @@
+EXERCÍCIO 05/01/2 - PRODUTO
+========================================================================
+
+Crie main.go na pasta ex2 com:
+
+  type Produto struct        campos Nome (string), Preco (float64) e
+                             Quantidade (int)
+  NovoProduto(nome string, preco float64, quantidade int)
+      (Produto, bool)        false se o nome for vazio, ou se o preço
+                             ou a quantidade forem negativos
+  valorTotal(p Produto) float64
+
+A main cria um caderno de 12.50, com 3 unidades, e tenta criar um com
+preço -1. Mostra:
+
+  caderno: R$ 37.50
+  Produto invalido

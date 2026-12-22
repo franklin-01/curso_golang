@@ -1,0 +1,2 @@
+São três variáveis criadas antes do laço, todas com zero. Um número é
+par quando o resto da divisão por 2 é zero: i%2 == 0

@@ -1,0 +1,2 @@
+As faixas ficam em switch { case consumo <= 100: ... }. O tipo pode ser
+verificado com if. O modelo das linhas é "%-10s%8.2f\n".

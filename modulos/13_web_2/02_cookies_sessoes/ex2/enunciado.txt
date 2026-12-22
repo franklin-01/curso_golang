@@ -1,0 +1,19 @@
+EXERCÍCIO 13/02/2 - QUANTAS VEZES VOCÊ VEIO?
+========================================================================
+
+O go.mod (module visitas) já existe na pasta ex2. Crie, do zero, o
+pacote visitas:
+
+  Novo(agora func() time.Time) http.Handler
+
+  GET /           na primeira visita: Bem-vindo!
+                  depois: Visita 3. A anterior foi em 10/03/2026 15:04.
+  POST /esquecer  apaga os cookies e redireciona para /, com 303
+
+  - tudo fica em cookies, de 30 dias: visitas, com o número, e ultima,
+    com a hora no formato do Unix (segundos). O servidor não guarda
+    nada;
+  - se qualquer um dos dois faltar ou estiver estragado, conta como a
+    primeira visita. O número vai de 1 a um milhão;
+  - os cookies têm HttpOnly, SameSite Lax e Path /;
+  - a hora é mostrada em UTC.

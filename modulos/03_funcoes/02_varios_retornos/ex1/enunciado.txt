@@ -1,0 +1,11 @@
+EXERCÍCIO 03/02/1 - QUOCIENTE E RESTO
+========================================================================
+
+Complete a função dividir, que deve devolver o quociente e o resto de
+uma divisão entre inteiros. Depois, complete a main para receber os
+dois valores e mostrar:
+
+  Quociente: 3
+  Resto: 2
+
+A main usa os números 17 e 5.

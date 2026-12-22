@@ -1,0 +1,3 @@
+Para uma letra minúscula: 'a' + (r-'a'+chave) % 26. Chaves negativas
+dão resto negativo em Go; acerte antes: chave = (chave%26 + 26) % 26.
+Converta a chave: rune(chave). Decifrar é cifrar com a chave negativa.

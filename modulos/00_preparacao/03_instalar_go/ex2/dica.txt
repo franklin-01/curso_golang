@@ -1,0 +1,2 @@
+O comando é o go env, que aceita dois nomes de uma vez. Um deles é
+GOOS. Não esqueça de mandar o resultado para o arquivo.

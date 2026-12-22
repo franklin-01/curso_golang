@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head><meta charset="utf-8"><title>{{.Nome}}</title></head>
+<body>
+  <h1>{{.Nome}}</h1>
+  <ul>
+    {{range .Notas}}
+    <li>{{.Materia}}: {{printf "%.1f" .Valor}}</li>
+    {{end}}
+  </ul>
+  <p><a href="/">Voltar</a></p>
+</body>
+</html>

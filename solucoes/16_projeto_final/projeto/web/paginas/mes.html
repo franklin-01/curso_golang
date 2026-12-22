@@ -1,0 +1,41 @@
+{{define "conteudo"}}
+<nav><a href="/?mes={{.Anterior}}">{{.Anterior}}</a>
+<h1>{{.Mes}}</h1>
+<a href="/?mes={{.Seguinte}}">{{.Seguinte}}</a></nav>
+<p>Receitas {{reais .Resumo.Receitas}}, despesas {{reais .Resumo.Despesas}},
+saldo <strong>{{reais .Resumo.Saldo}}</strong></p>
+<form method="post" action="/lancamentos">
+  <h2>Novo lançamento</h2>
+  <p><label>Data <input name="data" type="date" value="{{.Campos.Data}}"></label>
+  <label>Descrição <input name="descricao" value="{{.Campos.Descricao}}"></label>
+  <label>Categoria <input name="categoria" value="{{.Campos.Categoria}}" list="categorias"></label>
+  <label>Valor <input name="valor" value="{{.Campos.Valor}}" inputmode="decimal"></label>
+  <label>Tipo <select name="tipo">
+    <option value="despesa">despesa</option>
+    <option value="receita"{{if eq .Campos.Tipo "receita"}} selected{{end}}>receita</option>
+  </select></label></p>
+  <datalist id="categorias">{{range .Resumo.Gastos}}<option value="{{.Categoria}}">{{end}}</datalist>
+  <button>Incluir</button>
+</form>
+<h2>Gastos por categoria</h2>
+<table>
+{{range .Resumo.Gastos}}
+<tr><td>{{.Categoria}}</td><td class="valor">{{reais .Centavos}}</td>
+<td>{{if .Limite}}<progress value="{{.Centavos}}" max="{{.Limite}}"></progress> de {{reais .Limite}}
+{{if .Passou}}<strong class="erro">passou</strong>{{end}}{{end}}</td></tr>
+{{else}}<tr><td>Nenhum gasto.</td></tr>{{end}}
+</table>
+<form method="post" action="/limites">
+  <input type="hidden" name="mes" value="{{.Mes}}">
+  <p><label>Limite por mês para <input name="categoria" list="categorias"></label>
+  <label>de <input name="valor" inputmode="decimal"></label> <button>Definir</button></p>
+</form>
+<h2>Lançamentos</h2>
+<table>
+{{$mes := .Mes}}{{range .Lista}}
+<tr><td>{{.Data.Format "2006-01-02"}}</td><td>{{.Descricao}}</td><td>{{.Categoria}}</td><td class="valor">{{reais .Centavos}}</td>
+<td><form method="post" action="/lancamentos/{{.ID}}/apagar"><input type="hidden" name="mes" value="{{$mes}}"><button>Apagar</button></form></td></tr>
+{{else}}<tr><td>Nenhum lançamento.</td></tr>{{end}}
+</table>
+<p><a href="/exportar?mes={{.Mes}}">Baixar em CSV</a></p>
+{{end}}

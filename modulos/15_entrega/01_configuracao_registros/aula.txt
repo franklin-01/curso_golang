@@ -1,0 +1,143 @@
+AULA 15/01 - CONFIGURAÇÃO E REGISTROS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Fazer um programa que se adapta ao lugar onde é executado, e que conta o
+que aconteceu quando algo dá errado.
+
+O QUE MUDA FICA FORA DO CÓDIGO
+------------------------------------------------------------------------
+
+A porta, o arquivo do banco, as senhas de outros serviços: tudo o que é
+diferente no seu computador e no servidor vem de fora. O costume é usar
+VARIÁVEIS DE AMBIENTE:
+
+  $ LOJA_PORTA=9000 LOJA_BANCO=/tmp/teste.db ./loja
+
+  valor, existe := os.LookupEnv("LOJA_PORTA")
+
+O os.Getenv devolve "" tanto para a vazia quanto para a que falta; o
+LookupEnv distingue. O prefixo LOJA_ evita confusão com outros
+programas.
+
+Regras que poupam noites de sono:
+
+  - leia tudo uma vez só, no começo, para uma struct Config, e passe-a
+    adiante. O resto do programa não conhece o ambiente;
+  - confira tudo, e mostre todos os erros de uma vez, com o nome da
+    variável. Um programa mal configurado não começa;
+  - tenha padrões seguros, bons para desenvolver: localhost, e não
+    :8080.
+
+Para testar sem mexer no ambiente de verdade, receba a função de busca:
+
+  func Carregar(buscar func(string) (string, bool)) (Config, error)
+  c, err := Carregar(os.LookupEnv)
+
+Quando há várias fontes, a mais próxima de quem executa vence: opção,
+ambiente, arquivo, padrão.
+
+SEGREDOS
+------------------------------------------------------------------------
+
+Senhas e chaves nunca ficam no código, no repositório ou nas opções: o
+comando ps mostra as opções a todos. Use o ambiente ou, melhor, um
+arquivo que só o programa pode ler, e receba o caminho dele. Gere uma
+chave com:
+
+  $ openssl rand -hex 32
+
+Um tipo próprio evita que ela apareça sem querer:
+
+  type Segredo string
+
+  func (Segredo) String() string { return "[oculto]" }
+
+O fmt.Println(config) agora mostra [oculto].
+
+REGISTROS COM CAMPOS
+------------------------------------------------------------------------
+
+O log.Printf escreve uma frase. O log/slog escreve campos, que outro
+programa consegue filtrar:
+
+  import "log/slog"
+
+  slog.Info("pedido", "metodo", "GET", "status", 200)
+
+  2026/03/10 12:00:00 INFO pedido metodo=GET status=200
+
+São pares de chave e valor. A mensagem é sempre a mesma, e o que muda
+vai nos campos. Há quatro níveis: Debug, Info, Warn e Error.
+
+Você escolhe o formato com um Handler:
+
+  h := slog.NewJSONHandler(os.Stderr, &slog.HandlerOptions{
+      Level: slog.LevelDebug,
+  })
+  l := slog.New(h)
+  slog.SetDefault(l)     // o log.Printf também passa por ele
+
+  {"time":"2026-03-10T12:00:00Z","level":"INFO","msg":"pedido",...}
+
+With cria um registro que já tem alguns campos:
+
+  l := slog.With("pedido", codigo)
+  l.Info("estoque conferido", "itens", 3)
+
+E a opção ReplaceAttr muda ou esconde campos, em um lugar só:
+
+  ReplaceAttr: func(grupos []string, a slog.Attr) slog.Attr {
+      if a.Key == "senha" {
+          a.Value = slog.StringValue("[oculto]")
+      }
+      return a
+  }
+
+Um tipo com o método LogValue() slog.Value decide como aparece. É o que
+o Segredo deve ter, além do String.
+
+O QUE REGISTRAR
+------------------------------------------------------------------------
+
+  Sim: o começo e o fim do programa, cada pedido (método, rota, status,
+  duração), cada erro, UMA vez, no lugar que o trata.
+
+  Não: senhas, códigos de sessão, dados pessoais, o corpo dos pedidos, a
+  parte ?... do endereço.
+
+Dê um código a cada pedido, ponha-o em todas as linhas dele, e devolva-o
+no cabeçalho X-Request-ID. Com o código em mãos, um grep conta a
+história.
+
+O programa escreve no stderr, e pronto: guardar, girar e apagar arquivos
+é trabalho do sistema (aula 03).
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/ola. Execute assim, e depois sem nada:
+
+  OLA_FORMATO=json OLA_NIVEL=debug OLA_CHAVE=abc go run .
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  "!BADKEY":"texto"
+      Um valor sem chave: slog.Info("x", err). Use slog.Info("x",
+      "erro", err). O go vet avisa: "slog.Info arg "err" should be a
+      string or a slog.Attr".
+
+  A mensagem de debug não aparece
+      O nível padrão é Info.
+
+  A variável existe no terminal, mas o programa não a vê
+      Faltou o export, ou ela foi definida em outro terminal.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 15/01
+  ./curso abrir 15/01/1

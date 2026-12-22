@@ -1,0 +1,12 @@
+EXERCÍCIO 09/01/1 - UM TESTE QUE TESTA
+========================================================================
+
+A função ComDesconto, em preco.go, já está pronta e certa. O arquivo
+preco_test.go tem um teste que passa sempre, porque não confere nada.
+
+1. Corrija TestDescontoComum: ComDesconto(200, 10) deve dar 180.
+2. Crie TestSemDesconto: com 0%, o preço não muda.
+3. Crie TestDescontoMaximo: um percentual acima de 50 vale 50. Assim,
+   ComDesconto(200, 80) dá 100.
+
+Execute com go test -v.

@@ -1,0 +1,57 @@
+MURAL DE RECADOS
+
+Para experimentar no seu computador:
+  go build -o mural .
+  MURAL_BANCO=mural.db ./mural
+  e abra http://localhost:8080. Todos os testes: go test ./...
+
+CONSTRUIR
+  ./construir.sh 1.0.0
+  Os executaveis ficam em dist. Os comandos abaixo usam o de amd64.
+
+INSTALAR (uma vez so, no servidor)
+  sudo mkdir -p /opt/mural/versoes/1.0.0 /etc/mural
+  sudo cp mural-1.0.0-linux-amd64 /opt/mural/versoes/1.0.0/mural
+  sudo chmod 755 /opt/mural/versoes/1.0.0/mural
+  sudo ln -s versoes/1.0.0 /opt/mural/atual
+  sudo cp mural.env /etc/mural/ && sudo chmod 600 /etc/mural/mural.env
+  sudo cp mural.service /etc/systemd/system/
+  sudo systemctl daemon-reload
+  sudo systemctl enable --now mural
+  Depois instale o Caddy, e copie o Caddyfile, com o nome do seu site.
+
+ESTA FUNCIONANDO?
+  curl localhost:8080/pronto
+  systemctl status mural
+  journalctl -u mural -n 100
+  Tudo sobre um pedido, pelo codigo do cabecalho X-Request-ID:
+  journalctl -u mural | grep CODIGO
+
+PUBLICAR UMA VERSAO NOVA
+  Crie /opt/mural/versoes/1.1.0 como acima. Depois:
+  sudo ln -s versoes/1.1.0 /opt/mural/novo
+  sudo mv -T /opt/mural/novo /opt/mural/atual
+  sudo systemctl restart mural
+  curl localhost:8080/pronto
+
+VOLTAR A VERSAO ANTERIOR
+  O mesmo, com ln -s versoes/1.0.0.
+
+COPIAS DO BANCO
+  Uma por dia, em /var/lib/mural/copias; as 14 mais novas ficam.
+  Leve-as para outro computador. Para fazer uma agora:
+  sudo MURAL_BANCO=/var/lib/mural/mural.db /opt/mural/atual/mural \
+      copiar /root/copias
+
+RECUPERAR UMA COPIA
+  sudo systemctl stop mural
+  cd /var/lib/mural
+  sudo mkdir antes && sudo mv mural.db* antes/
+  sudo cp copias/AAAA-MM-DD_HHMMSS.db mural.db
+  sudo chown --reference=copias mural.db
+  sudo systemctl start mural
+  Confira o site, e so depois apague a pasta antes.
+
+PROTECOES
+  Senhas com bcrypt; espera depois de 5 erros; so formularios do proprio
+  site; o servico nao tem poderes nem escreve fora de /var/lib/mural.

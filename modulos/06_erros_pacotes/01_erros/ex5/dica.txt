@@ -1,0 +1,3 @@
+Um método conta(dono string) (*Conta, error) evita repetir a busca. Em
+Transferir, confira se o destino existe ANTES de sacar. Uma função
+executar(b *Banco, linha string) error deixa a main bem curta.

@@ -1,0 +1,21 @@
+MÓDULO 04 - COLEÇÕES
+========================================================================
+
+Duração: 5 dias de estudo.
+
+Ao terminar, você será capaz de:
+
+  - guardar muitos valores em uma variável só;
+  - percorrer, filtrar, ordenar e copiar listas;
+  - associar chaves a valores, como em um dicionário;
+  - trabalhar com textos, letras e acentos;
+  - ler linhas inteiras e separar as partes.
+
+Tópicos:
+
+  01  Listas com slices
+  02  Operações com slices
+  03  Maps
+  04  Textos por dentro
+  05  Lendo linhas
+  Projeto: contador de palavras

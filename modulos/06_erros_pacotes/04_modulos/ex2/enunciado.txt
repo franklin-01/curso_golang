@@ -1,0 +1,20 @@
+EXERCÍCIO 06/04/2 - DOIS PROGRAMAS
+========================================================================
+
+Na pasta ex2, crie o módulo exemplo.com/conversor, com um pacote e dois
+programas:
+
+  temperatura/temperatura.go    ParaFahrenheit(c float64) float64
+                                ParaCelsius(f float64) float64
+  cmd/c2f/main.go               lê uma temperatura em Celsius e mostra
+                                em Fahrenheit
+  cmd/f2c/main.go               o contrário
+
+Os programas usam o pacote e mostram o resultado com 1 casa decimal:
+
+  $ echo 25 | go run ./cmd/c2f
+  77.0 F
+  $ echo 77 | go run ./cmd/f2c
+  25.0 C
+
+F = C * 9 / 5 + 32, e C = (F - 32) * 5 / 9.

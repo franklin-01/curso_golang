@@ -1,0 +1,2 @@
+Comece as duas com copia := slices.Clone(s). Depois mude só a cópia,
+com slices.Reverse ou slices.Sort.

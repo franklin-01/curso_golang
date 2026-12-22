@@ -1,0 +1,9 @@
+{{define "conteudo"}}
+<h1>Cadastrar</h1>
+{{with .Erro}}<p class="erro">{{.}}</p>{{end}}
+<form method="post" action="/cadastro">
+  <p><label>Nome <input name="nome" value="{{.Nome}}" autocomplete="username"></label></p>
+  <p><label>Senha <input name="senha" type="password" autocomplete="new-password"></label></p>
+  <button>Cadastrar</button>
+</form>
+{{end}}

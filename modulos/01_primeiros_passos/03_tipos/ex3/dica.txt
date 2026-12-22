@@ -1,0 +1,2 @@
+Para juntar com espaço: nome + " " + sobrenome
+A conversão é int(altura). Ela corta as casas decimais, sem arredondar.

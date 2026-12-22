@@ -1,0 +1,37 @@
+EXERCÍCIO 11/03/5 - DESAFIO: UM BLOG DE ARQUIVOS
+========================================================================
+
+REVISA: módulo 07, 08/02 (fs e interfaces), 09/02, 11/01 a 11/03
+
+Um blog em que cada texto é um arquivo .txt. Crie, na pasta ex5, main.go
+e as páginas, com:
+
+  novoBlog(posts fs.FS) (http.Handler, error)
+
+fs.FS, do pacote io/fs, é a interface de uma pasta só para leitura.
+
+Os arquivos se chamam 2026-01-15-meu-titulo.txt. A primeira linha é o
+título; depois de uma linha em branco, vem o texto, com os parágrafos
+separados por linhas em branco. Os arquivos com outros nomes são
+ignorados.
+
+  GET /                    os textos, do mais novo para o mais antigo,
+                           com 3 por página, cada um assim:
+      <li><a href="/posts/meu-titulo">O titulo</a> (15/01/2026)</li>
+  GET /?pagina=2           a segunda página. Há um link
+                           <a href="/?pagina=1">mais novos</a> e
+                           <a href="/?pagina=3">mais antigos</a>, só
+                           quando essas páginas existem. Uma página
+                           inválida ou que não existe: 404
+  GET /posts/{nome}        <h1>O titulo</h1>, a data e cada parágrafo em
+                           um <p>. Desconhecido: 404
+  GET /?busca=go           só os textos com a palavra no título ou no
+                           corpo, sem diferenciar maiúsculas. Os links
+                           das páginas mantêm a busca:
+                           <a href="/?busca=go&amp;pagina=2">
+
+Um arquivo com a data impossível, ou sem título: erro, com o nome do
+arquivo. No mesmo dia, a ordem é alfabética, pelo nome do arquivo. Um
+blog sem textos mostra <p>Nenhum texto.</p>, com status 200.
+
+A main usa os.DirFS("posts"), com -pasta para mudar, e -porta.

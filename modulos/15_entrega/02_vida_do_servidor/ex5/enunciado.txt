@@ -1,0 +1,39 @@
+EXERCÍCIO 15/02/5 - DESAFIO: NENHUM AVISO PERDIDO
+========================================================================
+
+REVISA: 07/01 (arquivos), módulo 09, 10/02 (canais), 12/04 (JSON),
+        15/01/1 e 15/02
+
+O go.mod (module avisos) já existe na pasta ex5. Crie um programa que
+recebe avisos pela web, responde na hora, e os envia depois, um de cada
+vez. Enviar, aqui, é esperar um pouco e gravar uma linha em um arquivo.
+
+  AVISOS_ENDERECO   padrão localhost:8080
+  AVISOS_ARQUIVO    obrigatória: onde gravar os enviados
+  AVISOS_DEMORA     padrão 100ms: quanto leva cada envio
+  AVISOS_FILA       padrão 100: quantos podem esperar
+  AVISOS_ESPERA     padrão 0s: veja abaixo
+
+  POST /avisos   {"para": "ana", "texto": "oi"}
+                 202 e {"id": 1}. Campo vazio ou JSON errado: 422 ou
+                 400. Fila cheia: 503, com Retry-After
+  GET /vivo      200
+  GET /pronto    200, ou 503 quando está encerrando
+  GET /metricas  avisos_na_fila N, avisos_enviados N
+
+Cada linha do arquivo: {"id":1,"para":"ana","texto":"oi"}
+
+Com SIGTERM ou Ctrl+C:
+
+  1. /pronto passa a responder 503, e tudo continua funcionando durante
+     AVISOS_ESPERA;
+  2. a porta é fechada, e os pedidos em andamento terminam;
+  3. TODOS os avisos aceitos são enviados;
+  4. o programa sai, com o código 0. Um segundo sinal o mata na hora.
+
+  - o arquivo é continuado, e não apagado, se já existe;
+  - configuração errada, porta em uso, arquivo que não abre: Erro:, no
+    stderr, e o código 1;
+  - os registros vão para o stderr, com slog.
+
+Crie testes: pelo menos 6, com 50% de cobertura.

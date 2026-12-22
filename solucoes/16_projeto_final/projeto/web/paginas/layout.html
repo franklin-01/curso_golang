@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Controle financeiro</title>
+  <link rel="stylesheet" href="/estatico/site.css">
+</head>
+<body>
+  <header><a href="/">Controle financeiro</a>
+  {{if .Conta.ID}}
+  <a href="/conta">{{.Conta.Nome}}</a>
+  <form method="post" action="/sair"><button>Sair</button></form>
+  {{else}}
+  <a href="/entrar">Entrar</a> <a href="/cadastro">Cadastrar</a>
+  {{end}}</header>
+  <main>{{with .Erro}}<p class="erro">{{.}}</p>{{end}}
+  {{block "conteudo" .}}{{end}}</main>
+</body>
+</html>

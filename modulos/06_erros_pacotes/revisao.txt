@@ -1,0 +1,56 @@
+REVISÃO DO MÓDULO 06
+========================================================================
+
+Responda sem consultar as aulas. Depois confira.
+
+PERGUNTAS
+------------------------------------------------------------------------
+
+  1. Que valor tem um error quando deu tudo certo?
+  2. Por que devolver um erro, em vez de mostrá-lo dentro da função?
+  3. Qual é a diferença entre %v e %w no fmt.Errorf?
+  4. Quando usar errors.Is? E errors.As?
+  5. O que é um erro sentinela?
+  6. Quando o panic é aceitável?
+  7. O que torna um nome visível fora do pacote?
+  8. Todos os arquivos de uma pasta precisam ter o mesmo pacote?
+  9. O que o go.mod guarda?
+ 10. O que há de especial em uma pasta chamada internal?
+ 11. O que o go mod tidy faz?
+
+DESCUBRA O RESULTADO (sem executar)
+------------------------------------------------------------------------
+
+  var ErrA = errors.New("a")
+
+  err := fmt.Errorf("b: %w", ErrA)
+  err = fmt.Errorf("c: %w", err)
+  fmt.Println(err)
+  fmt.Println(err == ErrA, errors.Is(err, ErrA))
+
+EU CONSIGO...
+------------------------------------------------------------------------
+
+  [ ] escrever uma função que devolve (valor, error)
+  [ ] acrescentar contexto a um erro sem perder a causa
+  [ ] mover código da main para um pacote
+  [ ] criar um módulo com dois programas que usam o mesmo pacote
+
+RESPOSTAS
+------------------------------------------------------------------------
+
+  1. nil.
+  2. Quem chamou sabe melhor o que fazer: avisar, tentar de novo...
+  3. Os dois mostram o texto; o %w também guarda o erro original.
+  4. Is compara com um erro conhecido; As extrai um tipo de erro.
+  5. Uma variável de pacote com um erro fixo, feita para comparar.
+  6. Em um defeito do próprio programa, que não deveria acontecer.
+  7. Começar com letra maiúscula.
+  8. Sim. (Os testes podem ter o sufixo _test no pacote.)
+  9. O nome do módulo, a versão do Go e as dependências.
+ 10. Só pode ser importada de dentro da pasta que a contém.
+ 11. Acrescenta as dependências que faltam e tira as que sobram.
+
+  Resultado do programa:
+    c: b: a
+    false true

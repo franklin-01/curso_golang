@@ -1,0 +1,23 @@
+MÓDULO 15 - ENTREGA
+========================================================================
+
+Duração: 3 dias de estudo.
+
+Ao terminar, você será capaz de:
+
+  - configurar um programa pelo ambiente, sem expor segredos;
+  - escrever registros que ajudam a achar um problema;
+  - parar e trocar um servidor sem perder pedidos;
+  - gerar um executável com versão, para outro computador;
+  - instalar o programa como um serviço do Linux, com cópias de
+    segurança.
+
+Tópicos:
+
+  01  Configuração e registros
+  02  A vida de um servidor
+  03  Construir e publicar
+  Projeto: publicar a aplicação
+
+Você não precisa ter um servidor na internet: tudo é testado no seu
+computador. Quem tiver um, no fim, saberá o que fazer com ele.

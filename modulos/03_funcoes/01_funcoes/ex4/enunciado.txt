@@ -1,0 +1,19 @@
+EXERCÍCIO 03/01/4 - PRIMOS COM FUNÇÕES
+========================================================================
+
+REVISA: 01/04 (resto), 02/03 (for), 02/04 (laços), 01/05 (Scan)
+
+No desafio 02/04/5, a lógica dos primos ficou toda na main. Agora,
+separe as ideias. Crie main.go na pasta ex4 com:
+
+  ehPrimo       recebe um int e devolve um bool
+  contarPrimos  recebe um limite (int) e devolve quantos primos há de 1
+                até ele (int), usando ehPrimo
+
+A main lê um número por vez, até ser digitado 0:
+
+  Numero: 7
+  7 e primo; ha 4 primos ate ele
+  Numero: 10
+  10 nao e primo; ha 4 primos ate ele
+  Numero: 0

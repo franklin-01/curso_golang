@@ -1,0 +1,5 @@
+Um map com uma struct {rota, status} como chave (aula 05/01: structs
+podem ser comparadas), e outro para as somas. Tudo o que acontece no fim
+do pedido vai em um defer, que também é executado com o panic; sem usar
+o recover, ele segue adiante. Como saber se houve um panic? Uma variável
+terminou, que só vira true na última linha.

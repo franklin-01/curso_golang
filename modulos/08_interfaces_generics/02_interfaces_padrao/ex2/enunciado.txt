@@ -1,0 +1,16 @@
+EXERCÍCIO 08/02/2 - A LINHA MAIS LONGA
+========================================================================
+
+Crie main.go na pasta ex2 com a função:
+
+  maisLonga(r io.Reader) (string, int, error)
+
+Ela devolve a linha com mais CARACTERES e o número dela, a partir de 1.
+No empate, vale a primeira. Sem nenhuma linha, devolve "", 0 e nil. Um
+erro de leitura é devolvido.
+
+A main usa a mesma função em dois lugares: em um texto fixo, criado com
+strings.NewReader("um\ntres\nseis"), e na entrada. Mostra:
+
+  Texto: linha 2: tres
+  Entrada: linha 1: ola mundo

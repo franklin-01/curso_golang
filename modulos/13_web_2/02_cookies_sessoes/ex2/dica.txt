@@ -1,0 +1,3 @@
+agora().Unix() dá os segundos, e time.Unix(s, 0) volta. Chame SetCookie
+antes de escrever o texto. Uma função lerNumero(r, nome) (int64, bool)
+serve para os dois.

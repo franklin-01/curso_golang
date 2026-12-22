@@ -1,0 +1,3 @@
+errors.As com *http.MaxBytesError separa o 413 do 400. Escreva uma vez
+só as funções responder, falhar e lerOuFalhar(w, r, &dados) bool, que já
+manda a resposta de erro. Os outros exercícios usam as mesmas.

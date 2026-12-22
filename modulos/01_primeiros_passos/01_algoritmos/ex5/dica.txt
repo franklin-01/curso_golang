@@ -1,0 +1,3 @@
+Cada \ do desenho precisa ser escrita como \\ no código, e cada aspa
+como \". Por isso, as linhas do código parecem tortas, mas o resultado
+fica certo. Faça uma linha de cada vez.

@@ -1,0 +1,19 @@
+EXERCÍCIO 01/02/4 - O COMPILADOR RECLAMOU
+========================================================================
+
+REVISA: 00/04 (ler erros, gofmt), 01/01 (\t)
+
+O programa da pasta ex4 não compila. Conserte os erros, um por vez,
+lendo as mensagens. O resultado deve ser:
+
+  Loja:	Papelaria Go
+  Dias abertos: 6
+  Clientes: 10
+  Clientes: 15
+
+Regras:
+
+  - diasAbertos continua sendo uma constante, com o valor 6;
+  - apague do programa o que não é usado;
+  - a linha da loja deve usar \t, como na aula 01/01;
+  - formate o código com gofmt.

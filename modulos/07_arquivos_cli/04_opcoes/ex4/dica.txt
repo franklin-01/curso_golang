@@ -1,0 +1,3 @@
+Confira -ordem e -formato antes de abrir o arquivo. Comece o resultado
+com []Cidade{} para que o JSON vazio seja [] e não null.
+strings.EqualFold compara sem diferenciar maiúsculas.

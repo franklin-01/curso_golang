@@ -1,0 +1,4 @@
+Um canal com buffer de tamanho limite serve de porta: entrar é um select
+entre porta <- struct{}{} e ctx.Done(). Depois de entrar, confira
+ctx.Err() de novo. O primeiro erro: once.Do(func() { primeiro = err;
+cancel() }).

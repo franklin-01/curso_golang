@@ -1,0 +1,119 @@
+AULA 03/04 - DEFER E FUNÇÕES COMO VALORES
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Garantir que algo aconteça no fim de uma função e tratar funções como
+dados.
+
+DEFER: DEIXAR PARA O FIM
+------------------------------------------------------------------------
+
+O defer (ADIAR) marca uma chamada para ser executada quando a função
+terminar, não importa por qual caminho:
+
+  func visita() {
+      fmt.Println("Abrir a porta")
+      defer fmt.Println("Fechar a porta")
+      fmt.Println("Entrar")
+  }
+
+Mostra Abrir, Entrar, Fechar. A vantagem aparece quando há vários
+return: o "fechar" fica escrito uma vez só, ao lado do "abrir", e nunca
+é esquecido. No módulo 07 vamos usar isso para fechar arquivos.
+
+Duas regras:
+
+  1. Vários defer são executados do ÚLTIMO para o primeiro, como uma
+     pilha de pratos.
+  2. Os argumentos são calculados na hora do defer, e não no fim:
+
+       n := 1
+       defer fmt.Println(n)      // vai mostrar 1
+       n = 2
+
+FUNÇÕES COMO VALORES
+------------------------------------------------------------------------
+
+Em Go, uma função é um valor. Pode ser guardada em uma variável:
+
+  func dobro(n int) int { return n * 2 }
+
+  f := dobro               // sem parenteses: a funcao, e nao a chamada
+  fmt.Println(f(5))        // 10
+
+O tipo de f é func(int) int: recebe um int e devolve um int.
+
+FUNÇÕES QUE RECEBEM FUNÇÕES
+------------------------------------------------------------------------
+
+  func aplicar(n int, f func(int) int) int {
+      return f(n)
+  }
+
+  fmt.Println(aplicar(5, dobro))      // 10
+
+Assim, uma parte do comportamento é escolhida por quem chama.
+
+FUNÇÕES SEM NOME
+------------------------------------------------------------------------
+
+Para algo usado uma vez só, escreva a função ali mesmo:
+
+  fmt.Println(aplicar(5, func(n int) int {
+      return n + 100
+  }))                                 // 105
+
+Ela se chama FUNÇÃO ANÔNIMA.
+
+CLOSURES
+------------------------------------------------------------------------
+
+Uma função anônima enxerga as variáveis de fora e continua ligada a
+elas:
+
+  func novoContador() func() int {
+      total := 0
+      return func() int {
+          total++
+          return total
+      }
+  }
+
+  proximo := novoContador()
+  fmt.Println(proximo(), proximo())      // 1 2
+
+A variável total continua viva, mas só o contador pode mexer nela. Isso
+é uma CLOSURE. É um jeito de guardar um valor entre chamadas sem usar
+variável de pacote.
+
+O VALOR ZERO: NIL
+------------------------------------------------------------------------
+
+Uma variável do tipo função, sem valor, vale nil (nada). Chamar uma
+função nil causa panic. Verifique antes, se houver dúvida:
+
+  if f != nil {
+      f(5)
+  }
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/filtros.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  cannot use dobro(5) (value of type int) as func(int) int value
+      Você chamou a função em vez de passá-la. Tire os parênteses.
+
+  O defer mostrou um valor antigo
+      Os argumentos foram calculados na hora do defer.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 03/04
+  ./curso abrir 03/04/1

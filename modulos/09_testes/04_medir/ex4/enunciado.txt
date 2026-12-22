@@ -1,0 +1,24 @@
+EXERCÍCIO 09/04/4 - DEIXE O COMPUTADOR PROCURAR
+========================================================================
+
+REVISA: 04/04 (runes e bytes), 08/03 (casos difíceis), fuzz
+
+O pacote inverso tem duas funções com defeitos que os testes atuais não
+mostram:
+
+  Inverter(s string) string       "bom" vira "mob"
+  Palindromo(s string) bool       true se o texto é igual ao inverso,
+                                  sem contar espaços e maiúsculas:
+                                  "A base do teto desaba"
+
+1. Crie, em fuzz_test.go, FuzzInverter: para qualquer texto válido,
+   inverter duas vezes devolve o original, e o inverso também é um texto
+   válido (utf8.ValidString).
+2. Crie FuzzPalindromo: para qualquer texto s válido, s seguido do seu
+   inverso é um palíndromo. E a função nunca entra em pânico.
+3. Execute cada um com -fuzz e veja o defeito aparecer. As entradas
+   gravadas em testdata/fuzz fazem parte da entrega.
+4. Corrija inverso.go, e execute de novo por 10 segundos.
+
+Descarte com t.Skip() os textos que não são UTF-8 válido. Ponha entre as
+sementes os casos que você já sabe que são difíceis.

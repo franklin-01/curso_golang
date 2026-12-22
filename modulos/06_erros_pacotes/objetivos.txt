@@ -1,0 +1,22 @@
+MÓDULO 06 - ERROS E PACOTES
+========================================================================
+
+Duração: 3 dias de estudo.
+
+Ao terminar, você será capaz de:
+
+  - criar, devolver e tratar erros do jeito do Go;
+  - reconhecer um erro específico e reagir a ele;
+  - dividir um programa em vários arquivos e pacotes;
+  - criar e organizar módulos.
+
+Tópicos:
+
+  01  Erros
+  02  Erros com contexto
+  03  Pacotes
+  04  Módulos
+  Projeto: agenda refatorada
+
+A partir do tópico 03, os exercícios têm várias pastas. Leia com
+atenção onde cada arquivo deve ficar.

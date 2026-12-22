@@ -1,0 +1,19 @@
+EXERCÍCIO 14/03/3 - ONDE ESTÁ O TEMPO?
+========================================================================
+
+REVISA: 04/03 (maps), 09/04 (benchmark), 13/01/4, pprof
+
+O programa que resume os acessos do site funciona, mas é muito mais
+lento do que poderia ser. O código está em acessos.go. Uma linha é:
+
+  GET /livros 200 15          método, caminho, status, milissegundos
+
+1. Execute o benchmark e tire um perfil de CPU, como na aula.
+2. Escreva, em perfil.txt, as linhas do go tool pprof -top que mostram
+   os culpados, e uma frase sua para cada causa. São pelo menos três.
+3. Conserte uma causa de cada vez, medindo depois de cada uma. Anote os
+   tempos em perfil.txt também.
+
+O resultado de Resumo tem de continuar igual, letra por letra. O
+corretor compara a sua versão com a original, que está copiada em
+original_test.go: ela precisa ficar pelo menos 20 vezes mais rápida.

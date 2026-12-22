@@ -1,0 +1,40 @@
+EXERCÍCIO 07/05/5 - DESAFIO: DIÁRIO PESSOAL
+========================================================================
+
+REVISA: todo o módulo 07
+
+Crie main.go na pasta ex5: um diário em que cada dia é um arquivo de
+texto, em pastas por ano e mês:
+
+  diario/2026/03/2026-03-10.txt
+
+Os subcomandos, com as suas opções:
+
+  escrever [-data D] TEXTO...    acrescenta uma linha ao dia
+  ler [-data D]                  mostra o dia
+  listar                         os dias escritos, com o número de
+                                 linhas, do mais antigo ao mais novo
+  buscar TEXTO                   as linhas que contêm o texto, em
+                                 qualquer caixa, com a data
+
+  $ ./diario escrever -data 2026-03-10 Aprendi sobre datas
+  $ ./diario escrever -data 2026-02-01 Comecei o modulo
+  $ ./diario ler -data 2026-03-10
+  Aprendi sobre datas
+  $ ./diario listar
+  2026-02-01  1 linha(s)
+  2026-03-10  1 linha(s)
+  $ ./diario buscar APRENDI
+  2026-03-10: Aprendi sobre datas
+
+  - sem -data, vale o dia atual;
+  - a pasta é "diario", ou a da variável de ambiente DIARIO_PASTA;
+  - escrever não mostra nada quando dá certo;
+  - erros, no stderr, com o código 1: "Erro: nada escrito em
+    2026-03-11"; "Erro: data invalida: "x""; "Erro: nada encontrado"
+    (em buscar);
+  - listar sem nenhum dia, ou sem a pasta, mostra "Diario vazio", com o
+    código 0;
+  - uso incorreto: "Uso: diario COMANDO [opcoes]" e os comandos, código
+    2;
+  - ignore arquivos que não terminam em .txt.

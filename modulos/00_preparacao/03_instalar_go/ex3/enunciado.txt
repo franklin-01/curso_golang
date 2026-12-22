@@ -1,0 +1,16 @@
+EXERCÍCIO 00/03/3 - FICHA TÉCNICA
+========================================================================
+
+REVISA: 00/02 (cp e editor), go env, uname
+
+Na pasta ex3 há o arquivo modelo.txt, com três campos vazios.
+
+1. Copie modelo.txt para ficha.txt.
+2. Abra ficha.txt no editor e preencha os campos com os dados do seu
+   computador, logo depois do sinal de igual e sem espaços:
+
+     SISTEMA=       o valor de GOOS
+     PROCESSADOR=   o que o comando uname -m mostra
+     PASTA_DO_GO=   o valor de GOROOT
+
+3. Não altere o modelo.txt.

@@ -1,0 +1,127 @@
+AULA 09/04 - MEDIR E EXPLORAR
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Descobrir o que os testes não executam, medir a velocidade, documentar
+com exemplos e deixar o computador procurar defeitos.
+
+COBERTURA
+------------------------------------------------------------------------
+
+  $ go test -cover
+  coverage: 71.4% of statements
+
+Para ver QUAIS linhas ficaram de fora:
+
+  $ go test -coverprofile=c.out
+  $ go tool cover -func=c.out         a cobertura de cada função
+  $ go tool cover -html=c.out         abre no navegador, em cores
+
+A cobertura diz o que foi EXECUTADO, não o que foi conferido. Um teste
+sem nenhum Errorf pode dar 100%. Use-a para achar o que você esqueceu, e
+não como nota. Perseguir 100% em todo lugar custa mais do que ajuda.
+
+EXEMPLOS
+------------------------------------------------------------------------
+
+Uma função Example é documentação que o Go confere:
+
+  func ExampleDobro() {
+      fmt.Println(conta.Dobro(4))
+      // Output: 8
+  }
+
+O go test compara o que foi impresso com o comentário Output. E o go doc
+mostra o exemplo junto da função. Sem o Output, ela é só compilada.
+
+Para um método: ExampleTipo_Metodo. Para o pacote: Example. Quando a
+ordem das linhas varia, use // Unordered output:
+
+BENCHMARK
+------------------------------------------------------------------------
+
+Mede a velocidade:
+
+  func BenchmarkJuntar(b *testing.B) {
+      lista := montar(1000)
+      b.ResetTimer()                  // nao conta a preparacao
+      for i := 0; i < b.N; i++ {
+          Juntar(lista)
+      }
+  }
+
+  $ go test -bench . -benchmem
+  BenchmarkJuntar-8  5000  234123 ns/op  530277 B/op  999 allocs/op
+
+O Go escolhe o b.N, para que a medida dure tempo suficiente. As colunas:
+quantas voltas, tempo por volta, bytes e alocações de memória por volta.
+
+A partir do Go 1.24, há uma forma mais simples, que já desconta a
+preparação:
+
+  for b.Loop() {
+      Juntar(lista)
+  }
+
+Execute várias vezes (-count 5) e desconfie de diferenças pequenas. E
+lembre-se: meça antes de otimizar. Quase sempre o lento não é o que você
+imagina.
+
+FUZZ
+------------------------------------------------------------------------
+
+Nos testes comuns, você escolhe os casos, e só pensa nos que já imagina.
+No FUZZ, o Go inventa entradas, milhares por segundo, procurando uma que
+quebre a sua regra:
+
+  func FuzzInverter(f *testing.F) {
+      f.Add("abc")                    // sementes: por onde comecar
+      f.Add("é")
+      f.Fuzz(func(t *testing.T, s string) {
+          if r := Inverter(Inverter(s)); r != s {
+              t.Errorf("ida e volta de %q deu %q", s, r)
+          }
+      })
+  }
+
+  $ go test                               testa só as sementes
+  $ go test -fuzz FuzzInverter -fuzztime 10s
+
+Como não se sabe a entrada, não dá para comparar com um resultado fixo.
+Confira uma PROPRIEDADE, algo que vale sempre:
+
+  - ida e volta devolve o original;
+  - o resultado está ordenado e tem o mesmo tamanho;
+  - nunca há panic, seja qual for a entrada;
+  - duas implementações concordam.
+
+Ao achar um defeito, o Go grava a entrada em testdata/fuzz. Dali em
+diante, ela é testada sempre. Guarde esse arquivo com o projeto.
+
+Se algumas entradas não interessam, descarte-as com t.Skip().
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/palavras. Experimente os quatro recursos.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  O exemplo não é conferido
+      Falta o comentário // Output: no fim, ou o nome está errado.
+
+  testing: will not fuzz, -fuzz matches more than one fuzz test
+      Diga um só: -fuzz '^FuzzInverter$'
+
+  O benchmark dá 0.3 ns/op
+      O compilador percebeu que o resultado não é usado e tirou a
+      chamada. Guarde-o em uma variável do pacote, ou use b.Loop.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 09/04
+  ./curso abrir 09/04/1

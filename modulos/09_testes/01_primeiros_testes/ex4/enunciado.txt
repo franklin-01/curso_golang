@@ -1,0 +1,22 @@
+EXERCÍCIO 09/01/4 - O DEFEITO QUE VOLTAVA
+========================================================================
+
+REVISA: 02/05 (caça aos erros), 04/01 (slices), 08/04 (generics)
+
+Os usuários reclamam do pacote pagina, que divide uma lista em páginas:
+"às vezes some o último item", "com a lista vazia, o programa quebra".
+
+A regra: Dividir(lista, tamanho) devolve as páginas, todas com o tamanho
+pedido, menos a última, que pode ser menor. Nenhuma página é vazia. Uma
+lista vazia não tem páginas. Um tamanho menor que 1 vale 1.
+
+  Dividir([]int{1, 2, 3, 4, 5}, 2)     [[1 2] [3 4] [5]]
+
+O código tem 3 defeitos. Trabalhe assim, com cada um:
+
+  1. escreva um teste que o mostre, e veja-o falhar;
+  2. corrija o código, e veja o teste passar.
+
+Crie os testes em pagina_test.go, no pacote pagina_test, com pelo menos
+4. O corretor vai pôr os defeitos originais de volta para ver se os seus
+testes os pegam.

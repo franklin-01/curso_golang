@@ -1,0 +1,3 @@
+Para separar o comando do resto: strings.CutPrefix(linha, "escrever ")
+devolve o resto e um bool. Tirar o último: s = s[:len(s)-1]. A pilha
+guarda os textos ANTERIORES; o atual fica em uma variável.

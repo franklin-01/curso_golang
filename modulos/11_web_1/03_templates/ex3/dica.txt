@@ -1,0 +1,4 @@
+Uma struct Pagina { Titulo, Caminho string; Dados any } serve para
+todas. No menu: {{if eq .Caminho "/precos"}} class="atual"{{end}}. Um
+conjunto de templates por página, como na aula. Para os outros
+endereços, use a rota "GET /".

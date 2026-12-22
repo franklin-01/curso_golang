@@ -1,0 +1,9 @@
+EXERCÍCIO 04/05/1 - NOME COMPLETO
+========================================================================
+
+O programa usa fmt.Scan e só pega o primeiro nome. Troque a leitura por
+um bufio.Scanner, para funcionar com nomes completos:
+
+  Nome: Ana Maria Souza
+  Ola, Ana Maria Souza!
+  Partes do nome: 3

@@ -1,0 +1,3 @@
+Leia o vencimento como string e converta depois de carregar. Uma função
+situacao(dias int) string, com switch, separa a conta do texto. Datas
+têm o método Compare, que serve para o SortFunc.

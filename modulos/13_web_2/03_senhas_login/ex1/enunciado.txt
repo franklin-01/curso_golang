@@ -1,0 +1,14 @@
+EXERCÍCIO 13/03/1 - GUARDAR E CONFERIR
+========================================================================
+
+Complete senha.go:
+
+  Validar(nome, senha string) error
+        ErrCurta      menos de 10 caracteres
+        ErrLonga      mais de 72 bytes
+        ErrComum      está na lista comuns, ou é igual ao nome do
+                      usuário; sem diferenciar maiúsculas
+  Gerar(senha string) (string, error)
+        o hash, com o custo padrão
+  Conferir(hash, senha string) (bool, error)
+        senha errada é false, sem erro. Um hash estragado é um erro

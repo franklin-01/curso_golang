@@ -1,0 +1,19 @@
+# Dias de estudo por modulo (3 a 4 horas por dia).
+# Formato: modulo|dias|nome
+00|2|Preparacao
+01|4|Logica e primeiros passos
+02|4|Decisao e repeticao
+03|3|Funcoes
+04|5|Colecoes
+05|4|Structs e ponteiros
+06|3|Erros e pacotes
+07|4|Arquivos e CLI
+08|4|Interfaces e generics
+09|3|Testes
+10|5|Concorrencia
+11|4|Web I
+12|5|Banco e API
+13|4|Web II
+14|3|Go avancado
+15|3|Entrega
+16|5|Projeto final

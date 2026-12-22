@@ -1,0 +1,36 @@
+EXERCÍCIO 04/03/5 - DESAFIO: CAIXA DE MERCADO
+========================================================================
+
+REVISA: módulos 01 a 03, 04/01 a 04/03
+
+Monte o caixa de um mercado. A tabela de preços: arroz 25.00,
+feijao 9.50, cafe 15.00, leite 6.00.
+
+O programa lê comandos:
+
+  passar PRODUTO QTD     coloca no carrinho; o mesmo produto pode ser
+                         passado mais de uma vez
+  tirar PRODUTO          tira o produto todo do carrinho
+  fechar                 mostra o recibo e termina
+
+Exemplo de execução:
+
+  Comando: passar leite 2
+  Comando: passar arroz 1
+  Comando: passar leite 1
+  Comando: passar bolo 1
+  Produto desconhecido
+  Comando: tirar cafe
+  Nao esta no carrinho
+  Comando: fechar
+  arroz       1   25.00
+  leite       3   18.00
+  Total: R$ 43.00
+
+O recibo sai em ordem alfabética: nome com 10 posições à esquerda,
+quantidade com 3 e valor com 8, à direita. Com o carrinho vazio, mostre
+só "Carrinho vazio". Uma quantidade menor que 1 mostra "Quantidade
+invalida"; um comando que não existe, "Comando invalido".
+
+Separe o programa em funções. A main só lê os comandos e chama as
+outras. Não use variáveis de pacote.

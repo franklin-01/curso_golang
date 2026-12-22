@@ -1,0 +1,18 @@
+EXERCÍCIO 10/01/2 - TODOS DE UMA VEZ
+========================================================================
+
+Crie main.go na pasta ex2 com a função genérica:
+
+  Mapear[T, R any](lista []T, f func(T) R) []R
+
+Ela chama f para cada item, cada um em sua goroutine, e devolve os
+resultados na ordem da lista.
+
+A main usa uma função que espera 100 milissegundos e devolve o quadrado,
+com os números de 1 a 5. Mostra os resultados e se levou menos de 300
+milissegundos:
+
+  [1 4 9 16 25]
+  Rapido: true
+
+Em fila, levaria 500.

@@ -1,0 +1,2 @@
+Defina flag.Usage com a sua mensagem e flag.PrintDefaults(). Uma função
+usoErrado() pode chamar flag.Usage() e os.Exit(2) para todos os casos.

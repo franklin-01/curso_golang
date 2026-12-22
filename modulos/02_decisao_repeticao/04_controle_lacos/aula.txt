@@ -1,0 +1,129 @@
+AULA 02/04 - CONTROLE DE LAÇOS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Sair de um laço na hora certa, pular voltas e colocar um laço dentro
+de outro.
+
+O LAÇO INFINITO E O BREAK
+------------------------------------------------------------------------
+
+Um for sem nada repete para sempre. O break encerra o laço na hora:
+
+  for {
+      var n int
+      fmt.Scan(&n)
+      if n == 0 {
+          break
+      }
+      fmt.Println("Dobro:", n*2)
+  }
+  fmt.Println("Fim")
+
+É a forma ideal quando a decisão de parar fica no MEIO do laço: aqui, o
+zero é lido, mas não é usado. Um valor assim, que só avisa para parar,
+se chama SENTINELA.
+
+O CONTINUE
+------------------------------------------------------------------------
+
+O continue pula o resto da volta atual e vai para a próxima:
+
+  for i := 1; i <= 5; i++ {
+      if i == 3 {
+          continue
+      }
+      fmt.Println(i)      // 1 2 4 5
+  }
+
+É útil para descartar logo os casos que não interessam.
+
+PEDIR DE NOVO ATÉ ACERTAR
+------------------------------------------------------------------------
+
+  var nota float64
+  for {
+      fmt.Print("Nota (0 a 10): ")
+      fmt.Scan(&nota)
+      if nota >= 0 && nota <= 10 {
+          break
+      }
+      fmt.Println("Valor invalido")
+  }
+
+LAÇO DENTRO DE LAÇO
+------------------------------------------------------------------------
+
+Para cada volta do laço de fora, o de dentro é executado inteiro:
+
+  for linha := 1; linha <= 2; linha++ {
+      for coluna := 1; coluna <= 3; coluna++ {
+          fmt.Print("*")
+      }
+      fmt.Println()
+  }
+
+Mostra:
+
+  ***
+  ***
+
+O Println vazio fica no laço de fora: ele termina cada linha. Dê nomes
+claros às variáveis; linha e coluna ajudam mais que i e j.
+
+BREAK DENTRO DE SWITCH E DE LAÇOS
+------------------------------------------------------------------------
+
+O break encerra só o bloco mais próximo. Há duas surpresas:
+
+  1. Dentro de um switch, ele encerra o SWITCH, e não o for.
+  2. No laço de dentro, ele não encerra o laço de fora.
+
+Para sair do laço certo, dê a ele um RÓTULO (um nome seguido de :):
+
+  menu:
+      for {
+          var opcao int
+          fmt.Scan(&opcao)
+          switch opcao {
+          case 0:
+              break menu      // encerra o for
+          case 1:
+              fmt.Println("Oi")
+          }
+      }
+
+Outro jeito é usar uma variável bool:
+
+  continuar := true
+  for continuar {
+      ...
+      case 0:
+          continuar = false
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/caixa. Para testar sem digitar:
+
+  $ echo 10 25 -3 8 0 | go run ./exemplos/caixa
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  A opção "sair" não sai
+      O break está encerrando o switch. Use um rótulo.
+
+  unreachable code (aviso do go vet)
+      Há instruções depois de um for infinito sem break.
+
+  O desenho sai todo em uma linha, ou em uma coluna
+      O Println() está no laço errado.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 02/04
+  ./curso abrir 02/04/1

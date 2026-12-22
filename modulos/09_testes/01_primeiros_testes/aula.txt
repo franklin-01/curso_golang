@@ -1,0 +1,139 @@
+AULA 09/01 - PRIMEIROS TESTES
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Escrever código que confere, sozinho, se o seu código funciona.
+
+POR QUE TESTAR
+------------------------------------------------------------------------
+
+Você já testa: executa o programa e olha o resultado. Mas, a cada
+mudança, seria preciso repetir tudo. Um teste automático faz isso em um
+segundo, sempre igual, e avisa quando algo que funcionava quebra.
+
+O PRIMEIRO TESTE
+------------------------------------------------------------------------
+
+Para o arquivo conta.go, crie conta_test.go na mesma pasta:
+
+  package conta
+
+  import "testing"
+
+  func TestDobro(t *testing.T) {
+      r := Dobro(4)
+      if r != 8 {
+          t.Errorf("Dobro(4) = %d; esperado 8", r)
+      }
+  }
+
+  - o arquivo termina em _test.go. Ele não entra no programa final;
+  - a função começa com Test e uma maiúscula, e recebe t *testing.T;
+  - se nada reclamar, o teste passou.
+
+  $ go test                 testa a pasta atual
+  $ go test ./...           testa o módulo todo
+  $ go test -v              mostra o nome de cada teste
+  $ go test -run Dobro      só os que têm Dobro no nome
+
+ERROR OU FATAL
+------------------------------------------------------------------------
+
+  t.Errorf(...)      marca a falha e CONTINUA este teste
+  t.Fatalf(...)      marca a falha e PARA este teste
+
+Use Fatalf quando não faz sentido continuar:
+
+  c, err := Abrir("x")
+  if err != nil {
+      t.Fatalf("Abrir devolveu o erro %v", err)
+  }
+  // daqui para baixo, c pode ser usado
+
+UMA BOA MENSAGEM
+------------------------------------------------------------------------
+
+Quem lê a falha, talvez você daqui a seis meses, precisa entender sem
+abrir o código. Diga a entrada, o que veio e o que era esperado:
+
+  Dobro(4) = 9; esperado 8
+
+O QUE TESTAR
+------------------------------------------------------------------------
+
+  1. Um caso comum.
+  2. Os LIMITES da regra. Se a idade mínima é 18, teste 17 e 18.
+  3. Os casos vazios: zero, "", nil.
+  4. Os erros: a função recusa o que deve recusar?
+
+Para cada caso, pense: que defeito este teste pegaria? Se nenhum, ele é
+desnecessário.
+
+TESTAR ERROS
+------------------------------------------------------------------------
+
+  _, err := Dividir(1, 0)
+  if !errors.Is(err, ErrDivisao) {
+      t.Errorf("Dividir(1, 0) devolveu o erro %v; esperado ErrDivisao",
+          err)
+  }
+
+Confira qual é o erro com errors.Is, e não só se houve algum.
+
+DENTRO OU FORA DO PACOTE
+------------------------------------------------------------------------
+
+O teste pode usar package conta, e enxergar tudo, ou package conta_test,
+e enxergar só o que é exportado:
+
+  package conta_test
+
+  import (
+      "testing"
+
+      "exemplo.com/conta"
+  )
+
+A segunda forma testa o pacote como um usuário o vê. Se você reorganizar
+o código por dentro, os testes continuam valendo. Prefira-a.
+
+O TESTE ANTES DO CÓDIGO
+------------------------------------------------------------------------
+
+Um jeito de trabalhar, conhecido como TDD:
+
+  1. Escreva um teste pequeno e veja-o FALHAR.
+  2. Escreva o mínimo de código para ele passar.
+  3. Melhore o código, com os testes como rede de proteção.
+  4. Repita.
+
+Ver o teste falhar é importante: prova que ele é capaz de falhar.
+
+Achou um defeito? Escreva primeiro um teste que o mostre. Depois,
+corrija. Ele nunca mais voltará sem ser notado.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/frete. Execute go test -v. Depois, estrague a
+função de propósito e veja quais testes percebem.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  ok  conta  0.001s [no tests to run]
+      O nome não começa com Test, ou o arquivo não termina em _test.go.
+
+  O teste passa com o código errado
+      Falta o Errorf, ou você comparou com o próprio resultado.
+
+  Errorf format %d has arg r of wrong type string
+      O go test também executa partes do go vet. Corrija o código %.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 09/01
+  ./curso abrir 09/01/1

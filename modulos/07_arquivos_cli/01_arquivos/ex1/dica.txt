@@ -1,0 +1,2 @@
+Cada linha termina com \n; por isso, strings.Count(texto, "\n") conta as
+linhas. Como o texto já termina com \n, use fmt.Print para mostrá-lo.

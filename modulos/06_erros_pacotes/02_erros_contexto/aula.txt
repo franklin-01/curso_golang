@@ -1,0 +1,134 @@
+AULA 06/02 - ERROS COM CONTEXTO
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Reconhecer um erro específico, guardar a causa original e lidar com
+situações de pânico.
+
+O PROBLEMA
+------------------------------------------------------------------------
+
+Às vezes, a reação depende do erro: se a conta não existe, crie; se não
+há saldo, avise. Comparar mensagens de texto é frágil: basta alguém
+mudar uma palavra para o programa quebrar.
+
+ERROS SENTINELA
+------------------------------------------------------------------------
+
+Crie o erro uma vez, em uma variável de pacote. O nome começa com Err:
+
+  var ErrNaoEncontrado = errors.New("nao encontrado")
+
+  func buscar(m map[string]int, chave string) (int, error) {
+      v, ok := m[chave]
+      if !ok {
+          return 0, ErrNaoEncontrado
+      }
+      return v, nil
+  }
+
+Quem chama compara com errors.Is:
+
+  _, err := buscar(m, "x")
+  if errors.Is(err, ErrNaoEncontrado) {
+      fmt.Println("Nao existe; vamos criar")
+  }
+
+É uma das poucas variáveis de pacote bem-vindas, pois nunca muda.
+
+EMBRULHAR COM %w
+------------------------------------------------------------------------
+
+Ao acrescentar contexto com %v, só o TEXTO do erro é mantido. Com %w
+(de wrap, embrulhar), o erro original vai junto:
+
+  return fmt.Errorf("carregar perfil: %w", err)
+
+errors.Is olha dentro de todos os embrulhos. Já o == compara só o de
+fora, e por isso falha. Regra simples: use %w ao passar um erro
+adiante, e errors.Is para comparar.
+
+UM TIPO DE ERRO SEU
+------------------------------------------------------------------------
+
+Qualquer tipo com o método Error() string é um error. Isso permite
+guardar mais dados:
+
+  type ErroCampo struct {
+      Campo  string
+      Motivo string
+  }
+
+  func (e *ErroCampo) Error() string {
+      return e.Campo + ": " + e.Motivo
+  }
+
+  return &ErroCampo{Campo: "idade", Motivo: "negativa"}
+
+Para recuperar os dados, use errors.As. Ele procura um erro daquele
+tipo, também dentro dos embrulhos, e o guarda na variável:
+
+  var ec *ErroCampo
+  if errors.As(err, &ec) {
+      fmt.Println("Corrija o campo", ec.Campo)
+  }
+
+  errors.Is     "é ESTE erro?"
+  errors.As     "é deste TIPO? então me dê os dados"
+
+VÁRIOS ERROS DE UMA VEZ
+------------------------------------------------------------------------
+
+errors.Join junta erros, um por linha. Se todos forem nil, devolve nil:
+
+  return errors.Join(err1, err2, err3)
+
+PANIC E RECOVER
+------------------------------------------------------------------------
+
+O panic interrompe o programa. O Go o usa em defeitos: índice fora do
+limite, ponteiro nil. Você também pode chamá-lo:
+
+  panic("isto nunca deveria acontecer")
+
+Para problemas esperados, como dado digitado errado ou arquivo que não
+existe, use sempre error.
+
+O recover, dentro de um defer, segura o pânico:
+
+  func protegido(f func()) (err error) {
+      defer func() {
+          if r := recover(); r != nil {
+              err = fmt.Errorf("panico: %v", r)
+          }
+      }()
+      f()
+      return nil
+  }
+
+Aqui, o nome no retorno (err error) é necessário: é o que permite ao
+defer mudar a resposta. Um servidor web faz isso, para que um defeito em
+um pedido não derrube todos os outros.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/cofre.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  errors.Is devolve false, mas a mensagem é a mesma
+      Dois errors.New com o mesmo texto são erros diferentes. Use a
+      mesma variável. Ou alguém embrulhou com %v.
+
+  panic: errors: target must be a non-nil pointer
+      Falta o & , ou o tipo da variável não é o que tem Error().
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 06/02
+  ./curso abrir 06/02/1

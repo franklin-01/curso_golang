@@ -1,0 +1,3 @@
+Passe ao template uma struct com Nome, Site e Interesses. strings.Join
+pode ser feito antes, no Go. O corretor executa o programa em uma pasta
+vazia: por isso o embed é necessário.

@@ -1,0 +1,34 @@
+EXERCÍCIO 12/04/4 - O CLIENTE DA API
+========================================================================
+
+REVISA: 06/01 e 06/02 (erros), 07/02 (JSON), 10/05 (contexto), 12/04
+
+O go.mod (module cliente) já existe na pasta ex4. Crie cliente.go, no
+pacote cliente, para usar a API de contatos do exercício 3 a partir de
+qualquer programa:
+
+  Novo(base string, h *http.Client) *Cliente
+        com h nil, usa um http.Client próprio, com prazo de 10 segundos
+
+  Criar(ctx, nome, email string) (Contato, error)
+  Ver(ctx, id int) (Contato, error)
+  Listar(ctx, busca string) ([]Contato, error)
+  Apagar(ctx, id int) error
+
+  type Contato struct     ID, Nome, Email e Fones
+
+Os erros são o mais importante:
+
+  ErrNaoExiste    o status foi 404
+  *ErroAPI        qualquer outro status que não o esperado. Tem Status
+                  int e Mensagem string, do campo erro do JSON. Se o
+                  corpo não for JSON, a mensagem é o texto do status,
+                  como Bad Gateway. Error() devolve:
+                  a API respondeu 409: email ja cadastrado
+  os outros       rede, prazo ou JSON ilegível, embrulhados com o método
+                  e o caminho: GET /contatos/3: ...
+
+  - a busca pode ter qualquer texto: acento, espaço, &;
+  - base pode terminar com / ou não;
+  - o corpo é sempre fechado, e nunca se lê mais de 1 MB;
+  - o contexto cancela o pedido.

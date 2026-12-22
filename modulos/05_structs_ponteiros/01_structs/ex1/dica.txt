@@ -1,0 +1,2 @@
+Pet{Nome: "Rex", Idade: 4, Peso: 12.5} cria o pet. Para mudar:
+p.Idade = 5

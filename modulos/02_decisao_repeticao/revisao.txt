@@ -1,0 +1,52 @@
+REVISÃO DO MÓDULO 02
+========================================================================
+
+Responda sem consultar as aulas. Depois confira.
+
+PERGUNTAS
+------------------------------------------------------------------------
+
+  1. Quando o bloco do else é executado?
+  2. Em uma sequência de else if, quantos blocos são executados?
+  3. Quando o switch é melhor que o if?
+  4. Quais são as três partes de um for completo?
+  5. O que é um acumulador?
+  6. Qual é a diferença entre break e continue?
+  7. Dentro de um switch que está em um for, o que o break encerra?
+  8. O que é um erro de lógica?
+  9. Para que serve o go vet?
+
+DESCUBRA O RESULTADO (sem executar)
+------------------------------------------------------------------------
+
+  soma := 0
+  for i := 1; i <= 6; i++ {
+      if i%2 == 0 {
+          continue
+      }
+      soma += i
+  }
+  fmt.Println(soma)
+
+EU CONSIGO...
+------------------------------------------------------------------------
+
+  [ ] escrever um if com vários caminhos, na ordem certa
+  [ ] escrever um for que conta, soma ou espera uma condição
+  [ ] acompanhar um laço no papel, passo a passo
+  [ ] achar um erro de lógica mostrando valores na tela
+
+RESPOSTAS
+------------------------------------------------------------------------
+
+  1. Quando nenhuma das condições anteriores é verdadeira.
+  2. No máximo um: o primeiro que tiver condição verdadeira.
+  3. Quando se compara o mesmo valor com várias opções.
+  4. Início, condição e passo.
+  5. Uma variável que guarda um resultado parcial a cada volta.
+  6. break encerra o laço; continue pula para a próxima volta.
+  7. Só o switch. Para sair do for, use um rótulo ou uma variável.
+  8. O programa compila e roda, mas faz a coisa errada.
+  9. Para apontar enganos comuns que o compilador aceita.
+
+  Resultado do programa: 9 (1 + 3 + 5)

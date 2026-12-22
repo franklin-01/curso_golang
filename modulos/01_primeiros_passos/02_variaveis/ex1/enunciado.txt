@@ -1,0 +1,9 @@
+EXERCÍCIO 01/02/1 - QUANTOS ANOS?
+========================================================================
+
+Complete o programa da pasta ex1. Crie as variáveis nome (com o valor
+"Ana") e idade (com o valor 20), e tire as // da última linha.
+
+O resultado deve ser:
+
+  Ana tem 20 anos

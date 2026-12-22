@@ -1,0 +1,24 @@
+EXERCÍCIO 01/04/5 - DESAFIO: RELÓGIO DA MARATONA
+========================================================================
+
+REVISA: módulo 00, 01/01 a 01/03 e tudo o que foi visto nesta aula
+
+Um corredor completou 42 km em 9384 segundos. Crie na pasta ex5 um
+programa que mostre:
+
+  === MARATONA GO ===
+  Corredor:	Ana Souza
+  Tempo:	2 h 36 min 24 s
+  Minutos por km:	3.723809523809524
+  Quebrou o recorde: false
+  Terminou em menos de 3 horas: true
+
+Regras:
+
+  - o nome é montado a partir de duas variáveis, nome e sobrenome;
+  - há constantes para os segundos de um minuto e de uma hora;
+  - o recorde é uma variável com o valor 7235 (segundos);
+  - horas, minutos e segundos são calculados com / e % ;
+  - "Minutos por km" é o tempo em minutos dividido pela distância;
+  - as duas últimas linhas são resultado de comparações;
+  - escreva os passos como comentários e formate com gofmt.

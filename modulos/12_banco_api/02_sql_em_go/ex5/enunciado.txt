@@ -1,0 +1,31 @@
+EXERCÍCIO 12/02/5 - DESAFIO: O ESTOQUE
+========================================================================
+
+REVISA: 06/02 (erros), módulo 09 (testes), 12/01 e 12/02
+
+O go.mod (module estoque) já existe na pasta ex5. Crie estoque.go, no
+pacote estoque. O saldo de um produto não é guardado: ele é a soma dos
+movimentos, e assim sempre se sabe de onde veio.
+
+  Abrir(arquivo string, agora func() time.Time) (*Estoque, error)
+  Fechar() error
+  Criar(codigo, nome string) error        ErrRepetido
+  Entrar(codigo string, n int) error      ErrNaoExiste, ErrQuantidade
+  Sair(codigo string, n int) error        e também ErrFalta, se o saldo
+                                          não bastar
+  Saldo(codigo string) (int, error)       ErrNaoExiste
+  Historico(codigo string) ([]Movimento, error)
+        do mais novo para o mais antigo. Movimento tem Quantidade int,
+        negativa nas saídas, e Quando time.Time, em UTC. ErrNaoExiste
+  Acabando(limite int) ([]Item, error)
+        os produtos com saldo menor ou igual ao limite, do menor saldo
+        para o maior e, no empate, por código. Item tem Codigo, Nome e
+        Saldo. Quem nunca teve movimento tem saldo 0
+
+  - a quantidade precisa ser maior que zero: ErrQuantidade;
+  - Sair confere e grava em UM comando só. Com duas saídas ao mesmo
+    tempo, o saldo nunca fica negativo;
+  - Quando é guardado com a precisão de segundos.
+
+Crie estoque_test.go com pelo menos 8 testes. O corretor vai pôr
+defeitos no código.

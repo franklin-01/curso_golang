@@ -1,0 +1,2 @@
+Não é preciso escrever nada novo: só mude as linhas de lugar. O
+computador executa de cima para baixo.

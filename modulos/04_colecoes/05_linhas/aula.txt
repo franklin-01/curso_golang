@@ -1,0 +1,115 @@
+AULA 04/05 - LENDO LINHAS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Ler linhas inteiras, com espaços, até o fim da entrada, e separar os
+dados de cada uma.
+
+O LIMITE DO FMT.SCAN
+------------------------------------------------------------------------
+
+O fmt.Scan para no espaço. "Ana Souza" vira dois pedaços. Para ler a
+linha toda, use o bufio.Scanner:
+
+  import (
+      "bufio"
+      "fmt"
+      "os"
+  )
+
+  leitor := bufio.NewScanner(os.Stdin)
+  fmt.Print("Nome completo: ")
+  leitor.Scan()
+  nome := leitor.Text()
+
+os.Stdin é a ENTRADA PADRÃO: o teclado, ou o que vier pelo | do
+terminal.
+
+  leitor.Scan()    lê uma linha; devolve false quando não há mais
+  leitor.Text()    devolve a linha lida, sem o Enter
+
+Crie UM leitor só, no começo, e use-o no programa todo. Não misture com
+o fmt.Scan: um pode "engolir" dados que o outro esperava.
+
+LER ATÉ O FIM
+------------------------------------------------------------------------
+
+  for leitor.Scan() {
+      linha := leitor.Text()
+      fmt.Println(linha)
+  }
+
+No teclado, avise que terminou com Ctrl+D em uma linha vazia. Com um
+arquivo, o fim é automático:
+
+  $ go run main.go < dados.txt
+
+O sinal < faz o contrário do > : o arquivo vira a entrada do programa.
+
+SEPARAR AS PARTES
+------------------------------------------------------------------------
+
+  strings.Fields("ana   10  7.5")      // [ana 10 7.5]
+
+Fields separa por espaços, não importa quantos. Para outro separador:
+
+  partes := strings.Split("cafe;2;15.50", ";")      // [cafe 2 15.50]
+
+Antes de usar partes[1], confira se ela existe:
+
+  if len(partes) != 3 {
+      fmt.Println("Linha invalida")
+      continue
+  }
+
+TEXTO PARA NÚMERO
+------------------------------------------------------------------------
+
+Tudo o que vem de uma linha é texto. O pacote strconv converte:
+
+  import "strconv"
+
+  n, err := strconv.Atoi("25")                 // int
+  v, err := strconv.ParseFloat("7.5", 64)      // float64
+
+O segundo valor é um ERRO. Ele vale nil (nada) quando deu certo:
+
+  n, err := strconv.Atoi(partes[1])
+  if err != nil {
+      fmt.Println("Numero invalido:", partes[1])
+      continue
+  }
+
+É a mesma ideia do ok, com mais informação. O módulo 06 é todo sobre
+erros; por enquanto, basta comparar com nil.
+
+Se puder haver espaços em volta, limpe antes com strings.TrimSpace. No
+caminho contrário, strconv.Itoa(25) devolve "25".
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/gastos, com um arquivo de dados. Na pasta do
+tópico:
+
+  $ go run ./exemplos/gastos < exemplos/gastos/dados.txt
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  index out of range ao separar
+      A linha tem menos partes do que você esperava. Confira o len.
+
+  parsing " 25": invalid syntax
+      Há um espaço no texto. Use TrimSpace.
+
+  O programa parece travado
+      Ele espera a entrada. Digite, ou encerre com Ctrl+D.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 04/05
+  ./curso abrir 04/05/1

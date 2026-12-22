@@ -1,0 +1,6 @@
+O erro do MaxBytesReader chega por r.FormFile: errors.As com
+*http.MaxBytesError. Um map liga o tipo à extensão: "image/png": ".png".
+Uma regexp confere os nomes. os.OpenRoot dá OpenFile, Open e Remove que
+não saem da pasta, e fs.ReadDir(raiz.FS(), ".") lista. Para entregar,
+http.ServeFileFS(w, r, raiz.FS(), nome). O pacote mime/multipart também
+serve para CRIAR um envio nos seus testes.

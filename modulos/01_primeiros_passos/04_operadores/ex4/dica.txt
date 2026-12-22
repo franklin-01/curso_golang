@@ -1,0 +1,3 @@
+A conta é: (idade >= 18 && temIngresso) || convidado
+Atenção: a variável com a resposta não se atualiza sozinha. Depois de
+mudar os valores, é preciso fazer a conta de novo.

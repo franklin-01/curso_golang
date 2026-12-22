@@ -1,0 +1,3 @@
+strings.Fields separa, strconv.Atoi converte e err != nil indica o
+inválido. Para juntar os resultados de cada linha:
+todos = append(todos, numeros...). A vírgula vem de strings.Join.

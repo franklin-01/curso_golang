@@ -1,0 +1,2 @@
+AddTrustedOrigin(origem) devolve um erro. A ordem importa: quem põe os
+cabeçalhos fica por fora da proteção contra CSRF.

@@ -1,0 +1,2 @@
+Guarde o resultado de cada passo na própria variável:
+texto = strings.TrimSpace(texto)

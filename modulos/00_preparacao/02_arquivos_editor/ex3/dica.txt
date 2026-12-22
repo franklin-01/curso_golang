@@ -1,0 +1,2 @@
+Copiar é cp, renomear é mv. Faça a cópia ANTES de corrigir o texto: o
+arquivo em backup deve continuar com o erro.

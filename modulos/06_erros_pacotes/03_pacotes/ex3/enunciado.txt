@@ -1,0 +1,27 @@
+EXERCÍCIO 06/03/3 - COFRE FECHADO
+========================================================================
+
+REVISA: 05/03 (métodos), 06/02 (sentinelas), campos privados
+
+O pacote cofre, na pasta ex3, tem os campos expostos, e a main faz algo
+que não deveria: abre o cofre sem senha, mudando um campo. Corrija:
+
+1. No pacote, torne privados todos os campos do Cofre.
+2. Crie a função Novo(senha string) *Cofre.
+3. Crie os métodos:
+
+     Abrir(senha string) error      ErrSenha ("senha incorreta") se a
+                                    senha estiver errada
+     Guardar(item string) error     ErrFechado ("cofre fechado") se não
+                                    estiver aberto
+     Fechar()
+     Quantidade() int               quantos itens há
+
+4. Na main, use só o que é público, para mostrar:
+
+     Erro: cofre fechado
+     Erro: senha incorreta
+     Itens: 1
+
+A main tenta guardar "joia" com o cofre fechado, tenta abrir com "0000",
+abre com "1234", guarda "joia" e mostra a quantidade.

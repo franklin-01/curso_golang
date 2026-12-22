@@ -1,0 +1,23 @@
+EXERCÍCIO 01/01/4 - DOS PASSOS AO CÓDIGO
+========================================================================
+
+REVISA: 00/01 (>), 00/04 (go build, gofmt), comentários
+
+O main.go da pasta ex4 só tem os passos, escritos como comentários.
+
+1. Mantenha os comentários e escreva, embaixo de cada um, as instruções
+   que faltam. O resultado deve ser:
+
+     BILHETE DE ONIBUS
+     -----------------
+     Origem:	Recife
+     Destino:	Natal
+     Poltrona: 12
+     Boa viagem!
+
+   Em "Origem" e "Destino", use \t depois dos dois-pontos. Em
+   "Poltrona", passe o texto e o número 12 separados por vírgula.
+
+2. Formate o código com gofmt.
+3. Compile com o nome bilhete.
+4. Grave o resultado de ./bilhete em bilhete.txt.

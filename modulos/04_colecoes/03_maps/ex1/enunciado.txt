@@ -1,0 +1,12 @@
+EXERCÍCIO 04/03/1 - TABELA DE PREÇOS
+========================================================================
+
+O programa tem um map com dois produtos. Complete-o:
+
+  1. acrescente ao map o produto "bolo", com o preço 22.5;
+  2. mude o preço do "pao" para 9;
+  3. mostre o preço do bolo, o do pão e a quantidade de produtos.
+
+  Bolo: 22.5
+  Pao: 9
+  Produtos: 3

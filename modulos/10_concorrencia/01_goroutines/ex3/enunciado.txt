@@ -1,0 +1,19 @@
+EXERCÍCIO 10/01/3 - DIVIDIR A CONTA
+========================================================================
+
+REVISA: 04/01 (fatias de slices), goroutines, corridas
+
+Crie main.go na pasta ex3 com a função:
+
+  SomarEmPartes(numeros []int, partes int) int
+
+Ela divide a lista em partes de tamanho parecido e soma cada uma em uma
+goroutine. Depois, junta as somas. Não pode haver corrida, nem uma
+goroutine por número.
+
+  - partes menor que 1 vale 1;
+  - se houver mais partes do que números, tudo continua certo.
+
+A main soma os números de 1 a 1000000, em 4 partes:
+
+  500000500000

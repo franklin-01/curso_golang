@@ -1,0 +1,22 @@
+EXERCÍCIO 13/03/2 - O CADASTRO
+========================================================================
+
+O go.mod (module contas) já existe na pasta ex2. Crie, do zero,
+contas.go, no pacote contas, que guarda as contas na memória:
+
+  Novo(custo int) *Contas                 o custo do bcrypt
+  (c *Contas) Cadastrar(nome, senha string) error
+  (c *Contas) Entrar(nome, senha string) error
+  (c *Contas) TrocarSenha(nome, atual, nova string) error
+
+  - o nome tem de 3 a 20 caracteres, só com letras de a a z, algarismos
+    e _. As maiúsculas viram minúsculas, no cadastro e na entrada.
+    Senão: ErrNome;
+  - a senha tem pelo menos 10 caracteres e até 72 bytes. Senão:
+    ErrSenha;
+  - um nome já usado: ErrExiste;
+  - Entrar e TrocarSenha devolvem ErrLogin para nome desconhecido e para
+    senha errada, sem dizer qual foi, e demoram o mesmo nos dois casos;
+  - uma troca que falha não muda nada;
+  - pode ser usado por várias goroutines. O bcrypt é lento: não segure o
+    mutex enquanto ele trabalha, ou um login faz todos esperarem.

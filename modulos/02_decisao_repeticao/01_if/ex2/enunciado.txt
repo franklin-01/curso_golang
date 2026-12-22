@@ -1,0 +1,9 @@
+EXERCÍCIO 02/01/2 - POSITIVO, NEGATIVO OU ZERO
+========================================================================
+
+Crie na pasta ex2 um programa que leia um número inteiro e mostre uma
+destas linhas:
+
+  Positivo
+  Negativo
+  Zero

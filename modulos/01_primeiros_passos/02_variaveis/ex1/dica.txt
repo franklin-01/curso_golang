@@ -1,0 +1,3 @@
+O jeito curto de criar é: nome := "Ana"
+Número não leva aspas. As variáveis precisam ser criadas ANTES da linha
+que as usa.

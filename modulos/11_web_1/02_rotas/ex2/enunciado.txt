@@ -1,0 +1,22 @@
+EXERCÍCIO 11/02/2 - FILTRAR O CATÁLOGO
+========================================================================
+
+Crie main.go na pasta ex2, usando os produtos de produtos.go, que já
+está pronto. Uma rota só, em rotas() http.Handler:
+
+  GET /produtos       um por linha, como: cafe: 15
+
+E as opções, que podem vir juntas:
+
+  ?busca=ca           só os nomes que contêm o texto, sem diferenciar
+                      maiúsculas
+  ?maximo=20          só os que custam até esse preço
+  ?ordem=preco        por preço, e, no empate, por nome. O padrão é
+                      nome
+  ?limite=2           no máximo tantas linhas
+
+Uma opção inválida (maximo ou limite que não é um número, ou é negativo;
+ordem desconhecida) dá 400, com o nome da opção na mensagem: "maximo
+invalido". Uma opção vazia, como ?maximo=, é o mesmo que não mandar.
+
+Nenhum produto encontrado: status 200 e o corpo vazio.

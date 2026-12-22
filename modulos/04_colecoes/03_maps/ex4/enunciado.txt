@@ -1,0 +1,26 @@
+EXERCÍCIO 04/03/4 - CONSULTA DE PREÇOS
+========================================================================
+
+REVISA: 02/01 (if), 02/04 (laços), 03/02 (ok), 03/03 (escopo)
+
+Crie main.go na pasta ex4 com:
+
+  buscarPreco(precos map[string]float64, produto string,
+              quantidade int) (float64, bool)
+
+Ela devolve o valor de várias unidades. A partir de 10 unidades, há 10%
+de desconto. Devolve false se o produto não existir ou se a quantidade
+for menor que 1.
+
+A main tem a tabela: cafe 15.00, pao 8.00, leite 6.00. Ela lê consultas
+(produto e quantidade) até a palavra "fim". No fim, mostra quantas
+consultas falharam:
+
+  Consulta: cafe 2
+  R$ 30.00
+  Consulta: pao 10
+  R$ 72.00
+  Consulta: bolo 1
+  Consulta invalida
+  Consulta: fim
+  Falhas: 1

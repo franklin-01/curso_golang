@@ -1,0 +1,3 @@
+Estando na pasta ex5, você pode executar com go run cartao/main.go.
+Grave o resultado só no fim: se mudar o programa depois, o cartao.txt
+fica diferente e precisa ser gravado de novo.

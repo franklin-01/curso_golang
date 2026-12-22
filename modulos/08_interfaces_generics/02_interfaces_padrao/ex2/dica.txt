@@ -1,0 +1,2 @@
+Use bufio.NewScanner(r) e utf8.RuneCountInString. Para distinguir "ainda
+não há nenhuma" de uma linha vazia, confira se o número ainda é 0.

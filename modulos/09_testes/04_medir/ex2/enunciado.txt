@@ -1,0 +1,17 @@
+EXERCÍCIO 09/04/2 - AS LINHAS ESQUECIDAS
+========================================================================
+
+O pacote multa calcula multas de uma biblioteca e está certo. Os testes
+que já existem passam, mas a cobertura é baixa.
+
+1. Veja quais linhas não são executadas, com -coverprofile e go tool
+   cover -func (ou -html).
+2. Grave a saída inicial de go tool cover -func=c.out em antes.txt.
+3. Complete os testes até a cobertura chegar a 100%.
+
+As regras: até 0 dias, não há multa. São 2 por dia até o décimo dia, e 3
+por dia a partir do décimo primeiro. Alunos pagam metade. A multa máxima
+é 50, depois da metade do aluno. Uma pessoa bloqueada devolve
+ErrBloqueado.
+
+Chegar a 100% não basta: os testes precisam CONFERIR os resultados.

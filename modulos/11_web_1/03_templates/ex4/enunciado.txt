@@ -1,0 +1,30 @@
+EXERCÍCIO 11/03/4 - BOLETIM DA TURMA
+========================================================================
+
+REVISA: 07/01 (arquivos), 08/04 (agrupar), 11/02 (rotas), templates
+
+Crie main.go e as páginas na pasta ex4. O programa lê notas.csv ao
+começar, com as colunas aluno, materia e nota:
+
+  rotas(notas io.Reader) (http.Handler, error)
+      um erro se o CSV estiver errado, com a linha: linha 3: ...
+
+  GET /                 a tabela dos alunos, em ordem alfabética, com a
+                        média e a situação:
+      <tr class="aprovado"><td><a href="/alunos/Ana">Ana</a></td>
+      <td>8.5</td></tr>
+                        a classe é aprovado, com média 6 ou mais, ou
+                        reprovado
+  GET /alunos/{nome}    <h1>Ana</h1> e uma <li> por matéria, na ordem do
+                        arquivo: <li>Matematica: 9.0</li>
+                        aluno desconhecido: 404
+
+CSV é um texto com uma linha por registro e vírgulas entre as colunas. O
+pacote encoding/csv lê tudo: csv.NewReader(r).ReadAll() devolve um
+[][]string e um erro. Ele cuida até das vírgulas dentro de aspas.
+
+As notas vão de 0 a 10 e aparecem com uma casa decimal. Um nome com
+espaço também funciona: o link é protegido pelo template, e o PathValue
+já vem decodificado.
+
+(No corretor, os espaços e as quebras entre as marcações são ignorados.)

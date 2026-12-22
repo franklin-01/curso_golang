@@ -1,0 +1,38 @@
+EXERCÍCIO 14/02/3 - UM LEITOR DE CONFIGURAÇÃO
+========================================================================
+
+REVISA: 04/04 (textos), 06/02 (errors.Join), 08/03, etiquetas e Set
+
+  # servidor
+  porta = 9000
+  nome = Minha loja
+  prazo = 30s
+  banco.arquivo = loja.db
+
+O go.mod (module conf) já existe na pasta ex3. Crie o pacote conf:
+
+  Ler(texto string, destino any) error
+
+  type Config struct {
+      Porta int           `conf:"porta" padrao:"8080"`
+      Nome  string        `conf:"nome,obrigatorio"`
+      Prazo time.Duration `conf:"prazo"`
+      Tags  []string      `conf:"tags"`
+      Banco struct {
+          Arquivo string  `conf:"arquivo"`
+      }                   `conf:"banco"`
+  }
+
+  - ignora linhas vazias e as que começam com #; o valor vai até o fim
+    da linha, sem os espaços das pontas;
+  - tipos: string, int, bool, float64, time.Duration e []string
+    (separado por vírgulas, sem os espaços em volta; vazio é nenhum);
+  - uma struct dentro de outra usa nomes com ponto, em qualquer
+    profundidade;
+  - campos sem a etiqueta conf são ignorados. Um campo com a etiqueta e
+    um tipo sem suporte é um erro;
+  - sem a chave no texto, vale o padrao. Sem padrao, o campo fica como
+    está; com obrigatorio, é um erro;
+  - junte TODOS os erros com errors.Join. Cada um diz a chave ou a
+    linha: linha sem =, chave repetida, chave desconhecida, valor
+    inválido, chave que falta.

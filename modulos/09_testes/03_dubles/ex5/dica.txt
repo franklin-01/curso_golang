@@ -1,0 +1,4 @@
+Para testar a ORDEM entre dublês diferentes, faça todos anotarem no
+mesmo diário: um *[]string compartilhado, com linhas como "reservar voo"
+e "cancelar H1". No código, errors.Join junta a causa com as falhas dos
+cancelamentos.

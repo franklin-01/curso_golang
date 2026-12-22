@@ -1,0 +1,3 @@
+Execute go run main.go, vá até a linha indicada e conserte só o
+primeiro erro. Repita. Um dos erros é uma letra trocada de tamanho
+(maiúscula ou minúscula). Para compilar: go build -o conserto main.go

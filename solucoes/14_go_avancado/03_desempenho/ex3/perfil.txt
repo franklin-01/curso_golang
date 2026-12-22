@@ -1,0 +1,16 @@
+go test -bench Resumo -cpuprofile cpu.out
+go tool pprof -top -cum cpu.out
+
+      flat  flat%   sum%        cum   cum%
+     0.01s  0.71%  0.71%      0.98s 69.50%  acessos.Resumo
+         0     0%  0.71%      0.84s 59.57%  regexp.MustCompile
+     0.04s  2.84% 46.10%      0.05s  3.55%  acessos.acrescentar
+
+Causas:
+  1. regexp.MustCompile dentro do laco: compila a cada linha.
+  2. acrescentar ordena todos os tempos a cada acesso.
+  3. a rota e procurada em um slice, um por um.
+  4. o texto de saida cresce com +=.
+
+Tempos do benchmark: 17.3 ms no inicio; 1.9 ms com a regexp fora do
+laco; 1.6 ms ordenando so no fim; 0.26 ms com um map e sem regexp.

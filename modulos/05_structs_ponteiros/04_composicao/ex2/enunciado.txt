@@ -1,0 +1,17 @@
+EXERCÍCIO 05/04/2 - VEÍCULOS
+========================================================================
+
+Crie main.go na pasta ex2 com:
+
+  type Veiculo struct             Marca (string), Velocidade (int)
+  (v *Veiculo) Acelerar(n int)    soma n à velocidade
+  (v Veiculo) Descrever() string  "Fusca a 40 km/h"
+  type Caminhao struct            embute Veiculo; tem Carga (int, em
+                                  toneladas)
+
+O Caminhao tem o próprio Descrever, que usa o do Veiculo e acrescenta a
+carga. A main cria um Veiculo Fusca e um Caminhao Volvo com carga 20,
+acelera os dois em 40 e mostra:
+
+  Fusca a 40 km/h
+  Volvo a 40 km/h com 20 toneladas

@@ -1,0 +1,119 @@
+AULA 04/03 - MAPS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Guardar pares de chave e valor e encontrar qualquer um deles na hora.
+
+O QUE É UM MAP
+------------------------------------------------------------------------
+
+Em um dicionário, você procura a palavra e acha o significado. Um MAP
+funciona assim: cada CHAVE leva a um VALOR.
+
+  precos := map[string]float64{
+      "cafe": 15.5,
+      "pao":  8,
+  }
+  fmt.Println(precos["cafe"])      // 15.5
+
+O tipo é map[TIPO DA CHAVE]TIPO DO VALOR. A vírgula depois do último
+item é obrigatória quando o } fica na linha de baixo.
+
+Em um slice, para achar "cafe" seria preciso olhar item por item. No
+map, a resposta é direta, mesmo com milhões de itens.
+
+MUDAR O CONTEÚDO
+------------------------------------------------------------------------
+
+  precos["leite"] = 6          // cria
+  precos["pao"] = 9            // muda, porque ja existe
+  delete(precos, "cafe")       // apaga; se nao existir, nada acontece
+  len(precos)                  // quantos pares
+
+Para começar vazio, use make:
+
+  estoque := make(map[string]int)
+
+Cuidado: var estoque map[string]int cria um map nil. Ler dele funciona,
+mas escrever causa panic.
+
+A CHAVE EXISTE?
+------------------------------------------------------------------------
+
+Uma chave que não existe devolve o VALOR ZERO, sem erro:
+
+  fmt.Println(precos["bolo"])      // 0
+
+Mas o bolo é grátis ou não existe? Para saber, peça o segundo valor:
+
+  preco, ok := precos["bolo"]
+  if !ok {
+      fmt.Println("Produto nao encontrado")
+  }
+
+CONTAR COM UM MAP
+------------------------------------------------------------------------
+
+O valor zero ajuda muito aqui. Contar quantas vezes cada item aparece
+leva três linhas:
+
+  contagem := make(map[string]int)
+  for _, fruta := range []string{"uva", "kiwi", "uva"} {
+      contagem[fruta]++
+  }
+  fmt.Println(contagem["uva"])      // 2
+
+PERCORRER
+------------------------------------------------------------------------
+
+  for produto, preco := range precos {
+      fmt.Println(produto, preco)
+  }
+
+A ORDEM É IMPREVISÍVEL e muda a cada execução. Para uma ordem fixa,
+junte as chaves em um slice, ordene e percorra o slice:
+
+  var nomes []string
+  for nome := range precos {
+      nomes = append(nomes, nome)
+  }
+  slices.Sort(nomes)
+  for _, nome := range nomes {
+      fmt.Println(nome, precos[nome])
+  }
+
+MAP EM FUNÇÕES
+------------------------------------------------------------------------
+
+Como o slice, o map não é copiado: se uma função muda o map recebido,
+quem chamou vê a mudança.
+
+Um map[string]bool serve como CONJUNTO: vistos["ana"] = true.
+
+SLICE OU MAP?
+------------------------------------------------------------------------
+
+  Importa a ordem, ou há repetidos          slice
+  Procura-se por um nome ou código          map
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/votos. Execute várias vezes.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  panic: assignment to entry in nil map
+      O map não foi criado. Use make, ou {} com os valores.
+
+  A saída muda de ordem a cada execução
+      É o normal do map. Ordene as chaves.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 04/03
+  ./curso abrir 04/03/1

@@ -1,0 +1,3 @@
+Para o maior, "olhar e depois gravar" tem um buraco no meio. Repita:
+atual := m.maior.Load(); se valor <= atual, acabou; se
+m.maior.CompareAndSwap(atual, valor), acabou; senão, tente de novo.

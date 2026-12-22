@@ -1,0 +1,2 @@
+Ponha mu sync.Mutex na struct. Em TODOS os métodos, inclusive nos que só
+leem: c.mu.Lock() e defer c.mu.Unlock().

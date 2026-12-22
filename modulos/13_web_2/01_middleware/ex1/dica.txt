@@ -1,0 +1,3 @@
+Write devolve quantos bytes escreveu: some ao tamanho. Um sync.Mutex em
+volta do Fprintf, criado em Registrar, fora do handler. d.Round(
+time.Millisecond) arredonda, e %v mostra 12ms.

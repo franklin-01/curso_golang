@@ -1,0 +1,7 @@
+receita;salario;500000
+despesa;aluguel;120000
+despesa;mercado;45050
+doacao;ong;100
+
+despesa;mercado;abc
+despesa;mercado;22000

@@ -1,0 +1,2 @@
+A última linha é inicio + linhas - 1. Dentro do laço, use return quando
+o número chegar nela. A função de mostrar recebe um *bufio.Scanner.

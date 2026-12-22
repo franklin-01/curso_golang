@@ -1,0 +1,3 @@
+Não dá para escrever m[cidade].Total += valor. Tire a struct do map,
+mude os dois campos e guarde de volta. Se a cidade ainda não existe, a
+struct vem zerada, que é o que queremos.

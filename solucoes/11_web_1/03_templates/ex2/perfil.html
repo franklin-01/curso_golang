@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head><meta charset="utf-8"><title>{{.Nome}}</title></head>
+<body>
+  <h1>{{.Nome}}</h1>
+  {{with .Site}}<a href="{{.}}">site</a>{{end}}
+  {{with .Interesses}}<p>{{len .}} interesse(s): {{juntar .}}</p>{{end}}
+</body>
+</html>

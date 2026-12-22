@@ -1,0 +1,5 @@
+[
+  { "vendedor": "Rui", "mes": 2, "valor": 80 },
+  { "vendedor": "Ana", "mes": 1, "valor": 50.5 },
+  { "vendedor": "Ana", "mes": 2, "valor": 300 }
+]

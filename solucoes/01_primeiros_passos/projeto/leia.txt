@@ -1,0 +1,7 @@
+Conversor de medidas
+
+Para compilar:  go build -o conversor main.go
+Para executar:  ./conversor
+
+O programa pede tres numeros: a distancia em quilometros, a temperatura
+em graus Celsius e o peso em quilos. Use ponto nas casas decimais.

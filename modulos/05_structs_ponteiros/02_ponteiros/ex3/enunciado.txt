@@ -1,0 +1,22 @@
+EXERCÍCIO 05/02/3 - PROMOÇÃO
+========================================================================
+
+REVISA: 05/01 (structs e slices de structs), ponteiros
+
+Crie main.go na pasta ex3 com:
+
+  type Produto struct                      Nome (string), Preco
+                                           (float64), Promocao (bool)
+  aplicarDesconto(p *Produto, percentual float64) bool
+      baixa o preço e marca Promocao; só aceita percentual maior que 0 e
+      até 90; senão, não muda nada e devolve false
+  maisCaro(produtos []Produto) *Produto
+      o endereço do item MAIS CARO, dentro do slice; nil se vazio
+
+A main tem caneta 2.00, mochila 120.00 e caderno 15.00. Dá 25% de
+desconto no mais caro, tenta dar 95% e mostra a lista:
+
+  Desconto recusado
+  caneta 2.00 false
+  mochila 90.00 true
+  caderno 15.00 false

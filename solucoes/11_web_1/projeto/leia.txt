@@ -1,0 +1,7 @@
+Mural de recados
+
+Para compilar:   go build -o mural .
+Para executar:   ./mural -porta 8080 -arquivo mural.json
+Para testar:     go test -race ./...
+
+O pacote mural tem as regras e o arquivo; o pacote web, as paginas.

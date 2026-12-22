@@ -1,0 +1,150 @@
+AULA 10/01 - GOROUTINES
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Fazer várias coisas ao mesmo tempo, e esperar que todas terminem.
+
+O QUE É CONCORRÊNCIA
+------------------------------------------------------------------------
+
+Um cozinheiro põe a água para ferver e, enquanto espera, corta os
+legumes. Ele não faz tudo em fila. Um programa também passa muito tempo
+esperando: a rede, o disco, outro programa. E o computador tem vários
+núcleos, que podem trabalhar juntos.
+
+A PALAVRA GO
+------------------------------------------------------------------------
+
+  go baixar("a.txt")       começa e NÃO espera terminar
+  fmt.Println("segue")
+
+Uma GOROUTINE é uma função que executa junto com o resto. Ela é muito
+leve: um programa pode ter milhares. A main também é uma.
+
+Duas consequências importantes:
+
+  1. Quando a main termina, o programa acaba, e as outras goroutines são
+     interrompidas no meio.
+  2. A ordem entre elas não é garantida, e muda a cada execução.
+
+ESPERAR: WAITGROUP
+------------------------------------------------------------------------
+
+  var wg sync.WaitGroup
+  for _, nome := range nomes {
+      wg.Add(1)                    // mais uma para esperar
+      go func() {
+          defer wg.Done()          // esta terminou
+          baixar(nome)
+      }()
+  }
+  wg.Wait()                        // para aqui ate todas terminarem
+
+  - o Add fica ANTES do go, e não dentro da goroutine;
+  - o Done vai com defer, para valer mesmo com um return ou um panic;
+  - para passar um WaitGroup a uma função, passe um ponteiro.
+
+A partir do Go 1.25, wg.Go(func() { ... }) faz o Add, o go e o Done de
+uma vez. Você verá as duas formas por aí.
+
+Cada volta do laço tem a sua própria variável nome. Antes do Go 1.22 não
+era assim, e códigos antigos têm uma linha nome := nome por isso.
+
+DEVOLVER RESULTADOS
+------------------------------------------------------------------------
+
+Uma goroutine não devolve valores com return. O jeito mais simples é dar
+a cada uma o seu lugar em um slice:
+
+  resultados := make([]int, len(nomes))
+  for i, nome := range nomes {
+      wg.Add(1)
+      go func() {
+          defer wg.Done()
+          resultados[i] = tamanho(nome)
+      }()
+  }
+  wg.Wait()
+  // so agora leia os resultados
+
+Funciona porque cada uma escreve em um lugar diferente, e a leitura
+acontece depois do Wait. E a ordem fica certa.
+
+CORRIDA DE DADOS
+------------------------------------------------------------------------
+
+  total := 0
+  for ... {
+      go func() { total += 1 }()       // ERRADO
+  }
+
+Somar 1 são três passos: ler, somar e gravar. Se duas goroutines leem 5
+ao mesmo tempo, as duas gravam 6, e uma soma se perde. É uma CORRIDA DE
+DADOS. O append no mesmo slice e a escrita no mesmo map têm o mesmo
+problema.
+
+O Go sabe encontrá-las durante a execução:
+
+  $ go run -race .
+  WARNING: DATA RACE
+  Read at 0x00c0000140a8 by goroutine 8:
+    main.main.func1()
+        /home/ana/main.go:14 +0x2c
+  Previous write at 0x00c0000140a8 by goroutine 7:
+    ...
+
+Leia as duas posições: são os dois acessos em conflito. Corrija toda
+corrida, mesmo que o resultado pareça certo.
+
+PAUSA E CRONÔMETRO
+------------------------------------------------------------------------
+
+  time.Sleep(50 * time.Millisecond)      pausa esta goroutine
+  inicio := time.Now()
+  time.Since(inicio)                     quanto tempo passou
+
+Use o Sleep para simular um trabalho demorado, nunca para "esperar as
+goroutines terminarem". Quanto tempo bastaria? Ninguém sabe. Use Wait.
+
+PANIC EM UMA GOROUTINE
+------------------------------------------------------------------------
+
+Um panic em qualquer goroutine derruba o programa inteiro, e o recover
+da main não o pega. Cada goroutine precisa do seu próprio defer com
+recover.
+
+VALE A PENA?
+------------------------------------------------------------------------
+
+Se o trabalho é esperar (rede, disco), quase sempre. Se é calcular,
+ajuda até o número de núcleos, runtime.NumCPU(). Se é minúsculo, criar a
+goroutine custa mais do que o trabalho. Comece simples e meça.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/cozinha. Execute várias vezes e observe a
+ordem mudar.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  O programa termina sem mostrar nada
+      Faltou o wg.Wait().
+
+  fatal error: all goroutines are asleep - deadlock!
+      O Wait espera por um Done que nunca vem.
+
+  panic: sync: negative WaitGroup counter
+      Há mais Done do que Add.
+
+  fatal error: concurrent map writes
+      Duas goroutines escrevem no mesmo map. Veja a aula 04.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 10/01
+  ./curso abrir 10/01/1

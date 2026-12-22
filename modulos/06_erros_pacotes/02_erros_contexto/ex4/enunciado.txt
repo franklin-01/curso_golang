@@ -1,0 +1,25 @@
+EXERCÍCIO 06/02/4 - ALMOXARIFADO
+========================================================================
+
+REVISA: 02/02 (switch), 04/03 (map), 04/05 (linhas), 05/03 (métodos)
+
+Crie main.go na pasta ex4 com:
+
+  ErrItemDesconhecido                "item desconhecido"
+  type ErroFalta struct              Item (string), Tem, Pediu (int); a
+                                     mensagem é "faltam 3 de parafuso"
+  type Almoxarifado struct           com um map de quantidades
+  Novo() *Almoxarifado
+  (a *Almoxarifado) Guardar(item string, n int)
+  (a *Almoxarifado) Retirar(item string, n int) error
+      os erros vêm embrulhados: retirar: faltam 3 de parafuso
+
+A main lê linhas "guardar ITEM N" e "retirar ITEM N". Depois de uma
+retirada com erro, ela REAGE conforme a causa, com um switch:
+
+  item desconhecido     mostra "Cadastre o item prego"
+  falta                 mostra "Compre 3 parafuso" e retira o que há,
+                        deixando o item com 0
+
+Uma retirada certa mostra "Retirado: 5 parafuso". No fim, mostra
+"Tipos de item: N". As linhas virão sempre no formato certo.

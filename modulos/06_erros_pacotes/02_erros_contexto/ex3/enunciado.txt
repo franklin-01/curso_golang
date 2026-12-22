@@ -1,0 +1,26 @@
+EXERCÍCIO 06/02/3 - FORMULÁRIO
+========================================================================
+
+REVISA: 05/01 (structs), 05/03 (métodos), 06/01, errors.As e Join
+
+Crie main.go na pasta ex3 com:
+
+  type ErroCampo struct             Campo, Motivo (string); a mensagem é
+                                    "campo: motivo"
+  type Cadastro struct              Nome, Email (string), Idade (int)
+  (c Cadastro) Validar() error      junta com errors.Join TODOS os
+                                    problemas, na ordem: nome, email,
+                                    idade; nil se estiver tudo certo
+
+As regras: nome não vazio (motivo "obrigatorio"), e-mail com @ (motivo
+"invalido") e idade a partir de 18 (motivo "menor de 18").
+
+A main valida Cadastro{"Ana", "ana@x", 20} e Cadastro{"", "x", 10} e,
+para o segundo, mostra também o primeiro campo a corrigir, obtido com
+errors.As:
+
+  Cadastro valido
+  nome: obrigatorio
+  email: invalido
+  idade: menor de 18
+  Comece por: nome

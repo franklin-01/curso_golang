@@ -1,0 +1,23 @@
+EXERCÍCIO 02/03/5 - DESAFIO: BOLETIM DA TURMA
+========================================================================
+
+REVISA: módulo 01, 02/01 a 02/03
+
+Leia a quantidade de alunos e, depois, a nota de cada um (float64).
+Mostre um resumo:
+
+  Quantos alunos: 4
+  Nota 1: 8
+  Nota 2: 5.5
+  Nota 3: 10
+  Nota 4: 3
+  Media: 6.62
+  Maior: 10.00
+  Menor: 3.00
+  Aprovados: 2 (50.0%)
+  Turma: regular
+
+  - é aprovado quem tem 7 ou mais;
+  - a turma é "otima" com média 8 ou mais, "regular" com média 5 ou
+    mais, e "fraca" abaixo disso;
+  - se a quantidade for zero ou negativa, mostre só: Nenhuma nota

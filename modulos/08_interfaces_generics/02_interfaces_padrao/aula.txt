@@ -1,0 +1,135 @@
+AULA 08/02 - INTERFACES DA BIBLIOTECA PADRÃO
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Usar io.Reader e io.Writer para que o seu código funcione com arquivos,
+terminal, textos e, em breve, a rede.
+
+AS DUAS MAIS IMPORTANTES
+------------------------------------------------------------------------
+
+  type Writer interface {
+      Write(p []byte) (n int, err error)
+  }
+
+  type Reader interface {
+      Read(p []byte) (n int, err error)
+  }
+
+Elas ficam no pacote io. Um método cada, e meio mundo as satisfaz:
+
+  io.Writer      os.Stdout, os.Stderr, um arquivo criado,
+                 *strings.Builder, *bytes.Buffer, a resposta de um
+                 servidor web
+  io.Reader      os.Stdin, um arquivo aberto, strings.NewReader("..."),
+                 *bytes.Buffer, o corpo de um pedido web
+
+ESCREVER EM QUALQUER LUGAR
+------------------------------------------------------------------------
+
+O fmt.Fprintln que você já usa recebe um io.Writer. Faça o mesmo:
+
+  func relatorio(w io.Writer, nomes []string) {
+      for _, n := range nomes {
+          fmt.Fprintln(w, "-", n)
+      }
+  }
+
+  relatorio(os.Stdout, nomes)           // na tela
+  relatorio(arquivo, nomes)             // em um arquivo
+
+  var texto strings.Builder
+  relatorio(&texto, nomes)              // em um texto, para testar
+  fmt.Println(texto.String())
+
+LER DE QUALQUER LUGAR
+------------------------------------------------------------------------
+
+  func contarLinhas(r io.Reader) (int, error) {
+      leitor := bufio.NewScanner(r)
+      ...
+  }
+
+  contarLinhas(os.Stdin)
+  contarLinhas(strings.NewReader("a\nb\n"))
+
+Agora fica claro por que bufio.NewScanner aceita tanto os.Stdin quanto
+um arquivo: ele só pede um io.Reader.
+
+FERRAMENTAS PRONTAS
+------------------------------------------------------------------------
+
+  io.Copy(destino, origem)       copia tudo, aos poucos
+  io.ReadAll(r)                  lê tudo para a memória
+  io.MultiWriter(a, b)           escreve nos dois ao mesmo tempo
+  io.TeeReader(r, w)             lê de r e copia para w
+  io.LimitReader(r, n)           lê no máximo n bytes
+  io.Discard                     um Writer que joga tudo fora
+
+io.Copy copia um arquivo de 10 GB com pouca memória, porque trabalha em
+pedaços.
+
+EMBRULHAR UM WRITER
+------------------------------------------------------------------------
+
+A grande ideia: um Writer pode ficar em volta de outro e acrescentar
+algo. Este conta os bytes que passam:
+
+  type Contador struct {
+      destino io.Writer
+      Total   int
+  }
+
+  func (c *Contador) Write(p []byte) (int, error) {
+      n, err := c.destino.Write(p)
+      c.Total += n
+      return n, err
+  }
+
+As regras do Write:
+
+  - devolver quantos bytes de p foram aceitos;
+  - se for menos do que len(p), devolver também um erro;
+  - não mudar nem guardar o p.
+
+Quem usa não sabe que há um contador no meio. É assim que funcionam a
+compressão, a criptografia e os registros de log.
+
+COMO O READ FUNCIONA
+------------------------------------------------------------------------
+
+  buf := make([]byte, 4096)
+  n, err := r.Read(buf)
+
+Ele preenche o começo de buf, diz quantos bytes pôs (n), e avisa do fim
+com o erro especial io.EOF (end of file). Trate buf[:n] ANTES de olhar o
+erro, porque os dois podem vir juntos.
+
+Você quase nunca chamará Read diretamente: Scanner, Copy e ReadAll fazem
+isso. Mas poderá ESCREVER um Read, para embrulhar outro.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/embrulho.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  cannot use texto (variable of struct type strings.Builder) as
+  io.Writer value ...
+      Passe o endereço: &texto.
+
+  short write
+      O seu Write devolveu um número menor que len(p), sem erro.
+
+  O arquivo fica incompleto
+      Se você usou um bufio.Writer, faltou o Flush().
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 08/02
+  ./curso abrir 08/02/1

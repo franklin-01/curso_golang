@@ -1,0 +1,3 @@
+No 1, dois JOIN seguidos. No 2, COUNT(m.aluno_id) com LEFT JOIN:
+COUNT(*) contaria 1 para o curso vazio. No 3, HAVING. No 4, LEFT JOIN e
+WHERE ... IS NULL. No 5, dois LEFT JOIN e COALESCE.

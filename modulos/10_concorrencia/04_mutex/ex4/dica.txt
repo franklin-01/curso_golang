@@ -1,0 +1,4 @@
+Guarde em um map um *entrada { pronto chan struct{}; valor V; err error
+}. Quem cria a entrada busca e depois fecha o canal pronto; os outros
+soltam a chave e esperam em <-e.pronto. Com erro, quem criou tira a
+entrada do map.

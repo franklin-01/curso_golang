@@ -1,0 +1,3 @@
+Salvar e depois Carregar deve devolver o mesmo perfil: == não funciona,
+porque há um slice, mas reflect.DeepEqual, sim. t.Setenv(nome, "") serve
+para testar Caminho() sem a variável.

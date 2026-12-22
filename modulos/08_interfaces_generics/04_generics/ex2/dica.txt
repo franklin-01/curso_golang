@@ -1,0 +1,2 @@
+func Reduzir[T, A any](lista []T, inicio A, f func(A, T) A) A. Filtrar
+precisa de um tipo; Mapear e Reduzir, de dois.

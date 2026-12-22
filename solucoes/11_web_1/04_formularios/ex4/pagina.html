@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head><meta charset="utf-8"><title>Inscricao</title></head>
+<body>
+  <h1>Inscricao</h1>
+  <form method="post" action="/inscricao">
+    <p><label>Nome <input name="nome" value="{{.Nome}}"></label></p>
+    {{with .Erros.nome}}<p class="erro">{{.}}</p>{{end}}
+    <p><label>Email <input name="email" value="{{.Email}}"></label></p>
+    {{with .Erros.email}}<p class="erro">{{.}}</p>{{end}}
+    <p><label>Nascimento <input name="nascimento" placeholder="2000-12-31" value="{{.Nascimento}}"></label></p>
+    {{with .Erros.nascimento}}<p class="erro">{{.}}</p>{{end}}
+    {{range .TodosTemas}}
+    <label><input type="checkbox" name="tema" value="{{.}}"{{if $.Marcado .}} checked{{end}}> {{.}}</label>
+    {{end}}
+    {{with .Erros.tema}}<p class="erro">{{.}}</p>{{end}}
+    <button>Enviar</button>
+  </form>
+</body>
+</html>

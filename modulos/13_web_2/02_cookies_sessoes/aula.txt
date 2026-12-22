@@ -1,0 +1,119 @@
+AULA 13/02 - COOKIES E SESSÕES
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Lembrar de um visitante entre um pedido e outro.
+
+O HTTP NÃO TEM MEMÓRIA
+------------------------------------------------------------------------
+
+Cada pedido chega sozinho. Para ligar dois pedidos à mesma pessoa, o
+servidor manda um COOKIE, um texto pequeno que o navegador guarda e
+devolve em todos os pedidos seguintes ao mesmo site:
+
+  resposta:  Set-Cookie: tema=escuro; Path=/; Max-Age=3600
+  pedido:    Cookie: tema=escuro
+
+Em Go:
+
+  http.SetCookie(w, &http.Cookie{
+      Name:     "tema",
+      Value:    "escuro",
+      Path:     "/",          // vale para o site todo
+      MaxAge:   3600,         // em segundos
+      HttpOnly: true,
+      Secure:   true,
+      SameSite: http.SameSiteLaxMode,
+  })
+
+  c, err := r.Cookie("tema")  // http.ErrNoCookie, se não veio
+  c.Value
+
+  - sem MaxAge, o cookie some quando o navegador fecha;
+  - MaxAge: -1 apaga. Repita o mesmo Name e o mesmo Path;
+  - SetCookie escreve um cabeçalho: chame-a antes de escrever o corpo;
+  - o valor não pode ter acentos nem ; nem aspas. Use url.QueryEscape,
+    ou guarde só números e códigos.
+
+As três proteções:
+
+  HttpOnly   o JavaScript da página não consegue ler
+  Secure     só viaja por HTTPS (os navegadores abrem uma exceção para
+             localhost)
+  SameSite   Lax: não vai em formulários enviados por outros sites
+
+NUNCA CONFIE EM UM COOKIE
+------------------------------------------------------------------------
+
+Quem manda o cookie é o visitante, e ele escreve o que quiser:
+
+  curl -H 'Cookie: usuario=admin; desconto=100' ...
+
+Um cookie serve para preferências, sempre conferidas. Para o que
+importa, use uma sessão.
+
+SESSÕES
+------------------------------------------------------------------------
+
+O cookie leva só um código impossível de adivinhar, e o servidor guarda
+os dados daquele código:
+
+  código (cookie)          dados (servidor)
+  K7QW...                  usuario 5, carrinho [1, 3], vence às 15:00
+
+  import "crypto/rand"
+  token := rand.Text()     // 26 letras e números, com 128 bits
+
+É o crypto/rand, e não o math/rand, que é previsível.
+
+  - toda sessão vence. Vale renovar o prazo a cada uso, com um limite;
+  - sair é apagar a sessão no servidor. Apagar só o cookie não basta;
+  - o código vale como uma senha: não o escreva no log nem em endereços.
+
+ONDE GUARDAR
+------------------------------------------------------------------------
+
+Em um map com mutex: simples, mas todos saem quando o servidor reinicia.
+Em uma tabela: continua valendo. Na tabela, guarde o HASH do código:
+
+  import "crypto/sha256"
+  soma := sha256.Sum256([]byte(token))      // [32]byte
+  hash := hex.EncodeToString(soma[:])       // encoding/hex
+
+Um hash é uma conta sem volta: do texto se chega ao hash, mas não o
+contrário. Quem roubar uma cópia do banco não consegue entrar na conta
+de ninguém. Para procurar, calcule o hash do código que chegou.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/apelido. Abra no navegador, diga um apelido,
+e olhe o cookie nas ferramentas do navegador (F12). Com o curl:
+
+  curl -c potes.txt -d apelido=Ana http://localhost:8080/
+  curl -b potes.txt http://localhost:8080/
+
+-c guarda os cookies recebidos em um arquivo; -b os manda.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  http: named cookie not present
+      O cookie não veio. É o normal na primeira visita.
+
+  net/http: invalid byte 'Ã' in Cookie.Value; dropping invalid bytes
+      O valor tem caracteres proibidos, e eles foram tirados.
+
+  O cookie não chega em outra página
+      Faltou Path: "/".
+
+  O cookie não é gravado, sem nenhum erro
+      SetCookie foi chamada depois do primeiro Write.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 13/02
+  ./curso abrir 13/02/1

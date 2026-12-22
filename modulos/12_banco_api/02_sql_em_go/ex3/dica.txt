@@ -1,0 +1,5 @@
+Junte dois slices: condicoes []string e valores []any, sempre no mesmo
+passo. No fim: "WHERE " + strings.Join(condicoes, " AND "). Para as
+categorias: strings.Repeat("?, ", n-1) + "?". Para o LIKE, há a cláusula
+ESCAPE '\': troque \, % e _ por \\, \% e \_ com strings.NewReplacer. Ou
+use instr(nome, ?) > 0, que não tem curingas.

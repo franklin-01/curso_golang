@@ -1,0 +1,2 @@
+Os meses com 30 dias são 4, 6, 9 e 11: case 4, 6, 9, 11:
+Os outros, menos fevereiro, têm 31.

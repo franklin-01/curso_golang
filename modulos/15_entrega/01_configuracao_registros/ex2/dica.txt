@@ -1,0 +1,4 @@
+Tudo cabe em um ReplaceAttr. O campo da hora tem a chave slog.TimeKey, e
+só é o da hora quando não está em um grupo: len(grupos) == 0. Um campo
+seu, com o nome time, pode não ter uma hora dentro: confira
+a.Value.Kind() == slog.KindTime.

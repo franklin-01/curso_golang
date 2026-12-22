@@ -1,0 +1,4 @@
+Em Novo, gere um hash de mentira, com o mesmo custo. Quando o nome não
+existe, compare com ele e ignore o resultado. Como o mutex é solto
+durante o bcrypt, confira de novo, na hora de gravar, se o nome continua
+livre.

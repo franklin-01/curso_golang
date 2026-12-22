@@ -1,0 +1,115 @@
+AULA 03/03 - ESCOPO
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Saber onde cada variável existe e evitar confusões com nomes iguais.
+
+O QUE É ESCOPO
+------------------------------------------------------------------------
+
+ESCOPO é o trecho do programa em que um nome vale. A regra: uma
+variável existe do ponto em que foi criada até a chave } que fecha o
+bloco onde ela nasceu.
+
+  func main() {
+      a := 1
+      if a > 0 {
+          b := 2
+          fmt.Println(a, b)      // os dois existem aqui
+      }
+      fmt.Println(a)             // b nao existe mais
+  }
+
+Um bloco de dentro enxerga o de fora. O contrário não vale. O mesmo
+acontece com for, switch e funções.
+
+CADA FUNÇÃO TEM AS SUAS VARIÁVEIS
+------------------------------------------------------------------------
+
+  func calcular() int {
+      total := 10
+      return total
+  }
+
+  func main() {
+      total := 5
+      calcular()
+      fmt.Println(total)      // 5
+  }
+
+São duas variáveis diferentes, com o mesmo nome. Uma função não enxerga
+as variáveis da outra. Para passar um dado, use PARÂMETRO; para trazer
+um resultado, use RETURN.
+
+SOMBREAMENTO
+------------------------------------------------------------------------
+
+Este é um dos erros mais traiçoeiros do Go:
+
+  total := 0
+  if temCupom {
+      total := 50              // cria OUTRA variavel total!
+      fmt.Println(total)       // 50
+  }
+  fmt.Println(total)           // 0
+
+O := dentro do bloco criou uma variável nova, que esconde (faz SOMBRA
+em) a de fora. O certo é total = 50, com = .
+
+  :=   cria
+  =    muda
+
+Se um valor "não muda" depois de um if ou for, procure um := a mais.
+
+NOMES DE PACOTE
+------------------------------------------------------------------------
+
+O que é criado fora das funções vale para todas elas:
+
+  const taxaEntrega = 5.90
+
+  func totalComEntrega(valor float64) float64 {
+      return valor + taxaEntrega
+  }
+
+Para CONSTANTES, isso é ótimo. Para variáveis, evite:
+
+  var saldo float64      // qualquer funcao pode mudar
+
+Quando qualquer função pode mudar um valor, fica difícil descobrir quem
+o deixou errado. Prefira parâmetros e retornos. Uma função que só
+depende dos parâmetros é fácil de entender e de testar.
+
+Fora das funções, := não funciona: use var ou const.
+
+ESCOPO PEQUENO É MELHOR
+------------------------------------------------------------------------
+
+Crie a variável perto do lugar em que ela é usada, no menor bloco
+possível. Quem lê tem menos coisas para lembrar.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/sombra. Tente prever os cinco números antes
+de executar.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  undefined: total
+      A variável está em outro bloco ou em outra função.
+
+  declared and not used: total (dentro de um if)
+      Sinal de sombreamento: você criou uma nova sem querer.
+
+  syntax error: non-declaration statement outside function body
+      Há um := , ou outra instrução, fora das funções.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 03/03
+  ./curso abrir 03/03/1

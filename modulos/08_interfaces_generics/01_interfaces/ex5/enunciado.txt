@@ -1,0 +1,34 @@
+EXERCÍCIO 08/01/5 - DESAFIO: EXPORTADOR
+========================================================================
+
+REVISA: módulos 04 a 07 e interfaces
+
+Crie main.go na pasta ex5: um comando que lê livros.json e os mostra no
+formato pedido.
+
+  $ ./exportar -formato texto
+  Dom Casmurro (1899) - Machado de Assis
+  Vidas Secas (1938) - Graciliano Ramos
+
+  $ ./exportar -formato csv
+  titulo;autor;ano
+  Dom Casmurro;Machado de Assis;1899
+  Vidas Secas;Graciliano Ramos;1938
+
+  $ ./exportar -formato html
+  <ul>
+    <li>Dom Casmurro, 1899</li>
+    <li>Vidas Secas, 1938</li>
+  </ul>
+
+Regras:
+
+  - cada formato é um tipo que satisfaz uma interface Exportador; a
+    função que escolhe o formato não usa switch nem if para cada um:
+    ela procura em um map;
+  - o formato padrão é texto; -arquivo muda o arquivo de entrada;
+  - formato desconhecido, no stderr, com código 2 e a lista em ordem
+    alfabética, montada a partir do map:
+      Erro: formato desconhecido: "pdf" (use csv, html, texto)
+  - no HTML, os textos passam por html.EscapeString, do pacote html;
+  - outros erros: "Erro: " e o erro, código 1.

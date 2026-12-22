@@ -1,0 +1,13 @@
+EXERCÍCIO 11/03/1 - O CARDÁPIO
+========================================================================
+
+O programa da pasta ex1 está pronto; falta o template, em cardapio.html.
+Complete-o para que a página tenha:
+
+  - o título do cardápio dentro de <h1>;
+  - uma <li> para cada prato, como: <li>Feijoada: 40</li>
+  - ao lado dos pratos sem carne, o texto (vegetariano), assim:
+      <li>Salada: 20 (vegetariano)</li>
+  - se não houver pratos, <p>Fechado hoje.</p> no lugar da lista <ul>.
+
+Veja a página em http://localhost:8080 e em /vazio.

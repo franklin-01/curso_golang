@@ -1,0 +1,17 @@
+EXERCÍCIO 07/05/2 - CONTEÚDO DA PASTA
+========================================================================
+
+Crie main.go na pasta ex2: um comando que mostra o que há em uma pasta.
+Sem argumento, usa a pasta atual (".").
+
+  $ ./conteudo projetos
+         -  docs/
+       120  main.go
+        35  notas.txt
+  2 arquivo(s), 1 pasta(s), 155 bytes
+
+O tamanho ocupa 10 posições, seguido de dois espaços e do nome. As
+pastas aparecem com - no lugar do tamanho e uma / no fim. A ordem é a do
+os.ReadDir. Não entre nas subpastas.
+
+Uma pasta que não existe: "Erro: " e o erro, no stderr, com o código 1.

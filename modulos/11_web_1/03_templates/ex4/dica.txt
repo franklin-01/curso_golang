@@ -1,0 +1,4 @@
+Calcule tudo ao carregar: um []Aluno, já ordenado, com Nome, Media,
+Notas e um método Situacao(). No
+csv.Reader, FieldsPerRecord = 3 recusa linhas com outro tamanho. O
+número da linha é i + 1, contando o cabeçalho. {{printf "%.1f" .Media}}.

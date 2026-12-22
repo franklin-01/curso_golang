@@ -1,0 +1,17 @@
+EXERCÍCIO 11/02/1 - CALCULADORA NO ENDEREÇO
+========================================================================
+
+O servidor da pasta ex1 já faz a soma. Acrescente:
+
+  GET /dividir/{a}/{b}      a divisão de inteiros. Por zero: status 400
+                            e "divisao por zero"
+  GET /repetir/{texto}/{n}  o texto n vezes, junto. n vai de 1 a 100;
+                            fora disso, 400
+
+Nos três, um número inválido é 400, com o texto: numero invalido: abc
+(a soma ainda não faz isso; corrija).
+
+  $ curl http://localhost:8080/somar/2/3
+  5
+  $ curl http://localhost:8080/repetir/go/3
+  gogogo

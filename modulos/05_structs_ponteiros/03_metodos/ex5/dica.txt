@@ -1,0 +1,4 @@
+Guarde as vagas em um slice de structs Vaga{Placa string; Entrada int};
+a placa vazia significa livre. Um método procurar(placa) int, que
+devolve o índice ou -1, serve para achar um carro e também uma vaga
+livre (placa "").

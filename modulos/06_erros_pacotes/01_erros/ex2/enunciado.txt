@@ -1,0 +1,20 @@
+EXERCÍCIO 06/01/2 - NOTA VÁLIDA
+========================================================================
+
+Crie main.go na pasta ex2 com a função:
+
+  lerNota(texto string) (float64, error)
+
+As mensagens de erro, com o valor recebido:
+
+  nota invalida: "abc"          não é um número
+  nota fora de 0 a 10: 11.5     use %v para o número
+
+A main lê uma nota (uma palavra) e pede de novo até ela ser válida:
+
+  Nota: abc
+  Erro: nota invalida: "abc"
+  Nota: 11.5
+  Erro: nota fora de 0 a 10: 11.5
+  Nota: 9
+  Nota aceita: 9.0

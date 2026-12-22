@@ -1,0 +1,12 @@
+EXERCÍCIO 08/02/1 - SAÍDA LIVRE
+========================================================================
+
+A função recibo só sabe escrever na tela. Mude-a para receber um
+io.Writer como primeiro parâmetro. A main deve mostrar o recibo na tela
+E gravá-lo no arquivo recibo.txt, usando a mesma função:
+
+  cafe: 2 x 15 = 30
+  pao: 1 x 8 = 8
+  Total: 38
+
+O arquivo fica com o mesmo conteúdo da tela.

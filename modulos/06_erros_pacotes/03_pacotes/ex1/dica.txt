@@ -1,0 +1,2 @@
+A primeira linha do arquivo novo é package saudacao. A função precisa
+começar com maiúscula: func Para(nome string) string.

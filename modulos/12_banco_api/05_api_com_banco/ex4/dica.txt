@@ -1,0 +1,4 @@
+Divida: buscarPagina, uma tentativa; comTentativas; baixarTudo; e
+gravar, com a transação. Para apagar os que sumiram: leia os ids e
+preços atuais em um map, e tire dele cada item que chegou; o que sobrar
+é para apagar. A pausa é um select entre time.After e ctx.Done.

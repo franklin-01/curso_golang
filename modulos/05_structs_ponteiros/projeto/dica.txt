@@ -1,0 +1,4 @@
+Um map[string]Contato, com o nome como chave, torna quase tudo simples.
+Listar junta os valores em um slice e ordena com SortFunc; Buscar pode
+filtrar o resultado de Listar, que já vem em ordem. Confira os erros
+nesta ordem: nome vazio, email inválido, contato já existe.

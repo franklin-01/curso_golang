@@ -1,0 +1,22 @@
+EXERCÍCIO 11/04/2 - CONVERSOR DE TEMPERATURA
+========================================================================
+
+Crie main.go na pasta ex2, com rotas() http.Handler e uma página só, em
+GET /, com o formulário:
+
+  <input name="valor">
+  <select name="para">
+    <option value="f">...  <option value="c">...
+
+Como converter não muda nada no servidor, o formulário usa method="get",
+e o resultado aparece na mesma página:
+
+  /?valor=100&para=f        <p>100 C = 212.0 F</p>
+  /?valor=212&para=c        <p>212 F = 100.0 C</p>
+
+  - sem valor, só o formulário, com status 200;
+  - um valor que não é número: 422 e "valor invalido"; para diferente de
+    f e c: 422 e "escala invalida";
+  - os campos voltam preenchidos com o que foi mandado, inclusive a
+    opção escolhida, que tem selected: <option value="c" selected>;
+  - a vírgula também serve: 36,6.

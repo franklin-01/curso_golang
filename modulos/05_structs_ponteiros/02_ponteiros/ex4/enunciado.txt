@@ -1,0 +1,29 @@
+EXERCÍCIO 05/02/4 - TRANSFERÊNCIAS
+========================================================================
+
+REVISA: 02/04 (laços), 03/02 (retornos), 04/01 (slices), 04/05 (linhas)
+
+Crie main.go na pasta ex4 com:
+
+  type Conta struct                          Dono (string), Saldo (int)
+  buscar(contas []Conta, dono string) *Conta      nil se não achar
+  transferir(origem, destino *Conta, valor int) string
+      devolve "" se deu certo, ou o motivo da recusa:
+        "conta nao encontrada"      um dos ponteiros é nil
+        "valor invalido"            valor menor que 1
+        "saldo insuficiente"
+
+Se a transferência for recusada, nenhum saldo muda. A main tem três
+contas: Ana com 100, Rui com 50 e Bia com 0. Cada linha da entrada é um
+pedido: origem, destino e valor. No fim, mostra os saldos:
+
+  Ana Bia 70
+  Rui Leo 10
+  Ana Rui 31
+  Recusada (Rui Leo 10): conta nao encontrada
+  Recusada (Ana Rui 31): saldo insuficiente
+  Ana 30
+  Rui 50
+  Bia 70
+
+As linhas estarão sempre no formato certo.

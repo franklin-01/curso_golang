@@ -1,0 +1,37 @@
+EXERCÍCIO 11/04/5 - DESAFIO: ENQUETES
+========================================================================
+
+REVISA: 07/02 (JSON), módulo 09 (testes), 10/04, 11/01 a 11/04
+
+O go.mod (module enquete) já existe na pasta ex5. Crie enquete.go, no
+pacote enquete, e as páginas que quiser:
+
+  Novo(arquivo string) (http.Handler, error)
+      carrega as enquetes do arquivo JSON, que pode não existir ainda.
+      Corrompido: erro. Cada mudança é gravada na hora
+
+  GET /                 um link para cada enquete, das mais novas para
+                        as mais antigas:
+                        <a href="/enquetes/1">Cafe ou cha?</a>
+  GET /nova             o formulário
+  POST /enquetes        pergunta, e opcoes: uma por linha, em um
+                        <textarea>. Redireciona para a enquete
+  GET /enquetes/{id}    a pergunta, em um <h1>; as opções, para votar; e
+                        o resultado: <li>Cafe: 3 voto(s), 75%</li>
+  POST /enquetes/{id}/votos    o campo opcao tem o texto da opção.
+                               Redireciona para a enquete
+
+As regras:
+
+  - a pergunta é obrigatória: "informe a pergunta";
+  - são de 2 a 5 opções diferentes, sem contar as linhas em branco:
+    "informe de 2 a 5 opcoes" ou "opcoes repetidas";
+  - com erros, 422, com a página e os campos preenchidos;
+  - votar em uma opção que não existe: 422 e "opcao invalida". Uma
+    enquete que não existe: 404;
+  - a porcentagem é arredondada para o inteiro mais próximo. Sem votos,
+    0%;
+  - os ids começam em 1 e continuam depois de reabrir o arquivo.
+
+Crie enquete_test.go, no pacote enquete_test, com pelo menos 8 testes.
+Use t.TempDir() para o arquivo.

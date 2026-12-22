@@ -1,0 +1,41 @@
+EXERCÍCIO 08/03/5 - DESAFIO: ÁRVORE DE CONTAS
+========================================================================
+
+REVISA: módulos 05 e 06, interfaces e recursão
+
+Uma conta pode ser vista como uma árvore: em (2 + x) * 3, a raiz é a
+multiplicação, com uma soma de um lado e o 3 do outro. Crie main.go na
+pasta ex5 com:
+
+  type Expr interface
+      Calcular(valores map[string]float64) (float64, error)
+      String() string
+  três tipos que a satisfazem: um número, uma variável e uma operação
+      com dois lados, que também são Expr
+  Ler(texto string) (Expr, error)
+
+Para simplificar a leitura, a operação vem ANTES dos dois lados, e tudo
+é separado por espaços:
+
+  * + 2 x 3          significa ((2 + x) * 3)
+
+String() devolve a forma comum, com parênteses em cada operação. As
+operações são + - * e /. Variáveis são palavras feitas só de letras de
+a a z. Os erros:
+
+  expressao incompleta               faltam partes: "+ 2"
+  sobrou texto: 4                    há partes a mais: "+ 1 2 4"
+  simbolo invalido: "$"
+  variavel sem valor: y              em Calcular
+  divisao por zero                   em Calcular
+
+A main lê linhas. "x = 5" guarda um valor; as outras são expressões:
+
+  x = 5
+  * + 2 x 3
+  / 1 y
+
+Resultado:
+
+  ((2 + x) * 3) = 21
+  Erro: variavel sem valor: y

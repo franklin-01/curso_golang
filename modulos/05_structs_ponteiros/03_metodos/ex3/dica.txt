@@ -1,0 +1,2 @@
+Reais: d/100; centavos: d%100. O modelo "R$ %d,%02d" completa com zero.
+Trate o negativo antes: guarde um sinal "-" e troque d por -d.

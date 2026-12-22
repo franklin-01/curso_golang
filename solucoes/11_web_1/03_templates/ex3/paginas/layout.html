@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <title>{{.Titulo}} - Oficina</title>
+  <link rel="stylesheet" href="/estatico/site.css">
+</head>
+<body>
+  <nav>
+    <a href="/"{{if eq .Caminho "/"}} class="atual"{{end}}>Inicio</a>
+    <a href="/precos"{{if eq .Caminho "/precos"}} class="atual"{{end}}>Precos</a>
+  </nav>
+  <main>{{block "conteudo" .}}{{end}}</main>
+  <footer>Oficina do Go</footer>
+</body>
+</html>

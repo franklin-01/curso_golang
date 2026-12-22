@@ -1,0 +1,7 @@
+No arquivo de teste:
+
+  var atualizar = flag.Bool("atualizar", false, "...")
+
+O go test já faz o Parse. Escreva em um strings.Builder e leia o arquivo
+com os.ReadFile. Escolha preços com centavos e quantidades diferentes de
+1.

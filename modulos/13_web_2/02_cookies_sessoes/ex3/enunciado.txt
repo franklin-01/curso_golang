@@ -1,0 +1,25 @@
+EXERCÍCIO 13/02/3 - UM GERENTE DE SESSÕES
+========================================================================
+
+REVISA: 08/04 (generics), 10/04 (mutex), cookies, crypto/rand
+
+O go.mod (module sessao) já existe na pasta ex3. Crie o pacote sessao,
+que guarda na memória um valor de qualquer tipo para cada visitante:
+
+  Novo[T any](prazo time.Duration, agora func() time.Time) *Gerente[T]
+
+  (g *Gerente[T]) Criar(w http.ResponseWriter, valor T)
+        cria uma sessão e manda o cookie "sessao", com um código de
+        rand.Text. Sem MaxAge
+  (g *Gerente[T]) Ler(r *http.Request) (T, bool)
+        o valor da sessão do pedido. Cada leitura renova o prazo
+  (g *Gerente[T]) Mudar(r *http.Request, f func(*T)) bool
+        chama f com o valor da sessão, sem que ninguém mais mexa nele ao
+        mesmo tempo. Também renova. false, se não há sessão
+  (g *Gerente[T]) Encerrar(w http.ResponseWriter, r *http.Request)
+        apaga a sessão e o cookie. Sem sessão, só apaga o cookie
+  (g *Gerente[T]) Limpar() int
+        joga fora as vencidas e diz quantas eram
+
+Uma sessão vence quando fica prazo sem uso. Vencida, é como se não
+existisse, mesmo antes do Limpar.

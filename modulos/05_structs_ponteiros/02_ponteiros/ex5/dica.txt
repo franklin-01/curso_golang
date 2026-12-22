@@ -1,0 +1,4 @@
+Percorra com: for v := trem; v != nil; v = v.Proximo { ... }. Para
+soltar um vagão do meio, o anterior passa a apontar para o seguinte:
+anterior.Proximo = v.Proximo. Desenhe as setas! O primeiro vagão é um
+caso à parte.

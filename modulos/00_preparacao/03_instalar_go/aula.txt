@@ -1,0 +1,137 @@
+AULA 00/03 - INSTALANDO O GO
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Instalar o Go no Linux, conferir a instalação e consultar a ajuda.
+
+O QUE VAMOS INSTALAR
+------------------------------------------------------------------------
+
+Um PROGRAMA é uma lista de instruções. Nós escrevemos em uma linguagem
+que pessoas entendem (Go), e uma ferramenta traduz para a linguagem da
+máquina. Essa ferramenta é o COMPILADOR.
+
+Ao instalar o Go, você recebe o compilador, a biblioteca padrão
+(milhares de funções prontas) e o comando go, que reúne tudo.
+
+JÁ ESTÁ INSTALADO?
+------------------------------------------------------------------------
+
+  $ go version
+
+Se aparecer algo como "go version go1.27.5 linux/amd64" e o número for
+1.26 ou maior, está pronto: pule para "Conhecendo a instalação".
+
+QUAL É O MEU PROCESSADOR?
+------------------------------------------------------------------------
+
+  $ uname -m
+
+  x86_64     a maioria dos PCs; o Go chama de amd64
+  aarch64    processadores ARM; o Go chama de arm64
+
+INSTALAR PELO SITE OFICIAL
+------------------------------------------------------------------------
+
+1. Abra https://go.dev/dl/ no navegador e baixe o arquivo para Linux
+   do seu processador. O nome é parecido com este:
+
+     go1.27.5.linux-amd64.tar.gz
+
+   Nos comandos abaixo, use o nome do arquivo que você baixou.
+
+2. No terminal, vá até a pasta do download:
+
+     $ cd ~/Downloads
+
+3. Confira se o arquivo chegou inteiro. O código mostrado deve ser
+   igual ao "SHA256 Checksum" da página:
+
+     $ sha256sum go1.27.5.linux-amd64.tar.gz
+
+4. Se houver uma versão antiga instalada deste mesmo jeito, apague-a.
+   Leia o caminho com atenção antes de apertar Enter:
+
+     $ sudo rm -rf /usr/local/go
+
+5. Extraia o arquivo em /usr/local:
+
+     $ sudo tar -C /usr/local -xzf go1.27.5.linux-amd64.tar.gz
+
+   O sudo executa o comando como administrador e pede a sua senha.
+   Nada aparece enquanto você digita a senha; é normal.
+
+6. Diga ao terminal onde o Go está. Este comando acrescenta uma linha ao
+   seu arquivo de configuração. Use >>, e não >, que apagaria o resto:
+
+     $ echo 'export PATH=$PATH:/usr/local/go/bin' >> ~/.profile
+
+   Confira se a linha está no fim:
+
+     $ cat ~/.profile
+
+   PATH é a lista de pastas onde o terminal procura os comandos.
+
+7. Aplique a mudança neste terminal:
+
+     $ . ~/.profile
+
+   Se outros terminais não acharem o go, saia da sessão e entre de
+   novo no sistema.
+
+POR QUE NÃO USAR O APT?
+------------------------------------------------------------------------
+
+O comando sudo apt install golang-go também instala o Go, mas costuma
+trazer uma versão antiga: a do Linux Mint 22 é a 1.22, e o curso precisa
+da 1.26 ou mais nova. Se você já instalou por ele, remova antes, para
+não ter duas versões misturadas:
+
+  $ sudo apt remove golang-go
+  $ sudo apt autoremove
+
+CONHECENDO A INSTALAÇÃO
+------------------------------------------------------------------------
+
+  $ go version               a versão instalada
+  $ go env GOOS              o sistema (linux)
+  $ go env GOARCH            o processador (amd64 ou arm64)
+  $ go env GOROOT            a pasta onde o Go está instalado
+  $ go env GOOS GOARCH       várias respostas, uma por linha
+
+A AJUDA DO GO
+------------------------------------------------------------------------
+
+O comando go doc explica qualquer parte da biblioteca, sem internet:
+
+  $ go doc fmt               explica o pacote fmt
+  $ go doc fmt.Println       explica a função Println
+
+Os textos são em inglês. Não se preocupe em entender tudo agora; o
+importante é saber que essa ajuda existe.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+  $ go version
+  $ go env GOOS GOARCH
+  $ go env GOROOT
+  $ go doc fmt.Println
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  "go: comando não encontrado"
+      O PATH não foi configurado, ou o terminal ainda não leu a
+      mudança. Refaça os passos 6 e 7.
+
+  "cannot execute binary file"
+      O arquivo baixado é de outro processador. Veja uname -m.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 00/03
+  ./curso abrir 00/03/1

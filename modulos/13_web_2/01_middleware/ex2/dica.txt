@@ -1,0 +1,3 @@
+Para saber se a resposta já começou, use um gravador, como o do
+exercício
+1. debug.Stack() devolve a pilha. registro.Printf escreve no log.Logger.

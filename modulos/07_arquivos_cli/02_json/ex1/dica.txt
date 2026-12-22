@@ -1,0 +1,2 @@
+Use `json:"titulo"`, `json:"-"` para a senha e omitempty para o autor.
+As etiquetas ficam entre crases.

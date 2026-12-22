@@ -1,0 +1,140 @@
+AULA 06/04 - MÓDULOS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Criar os seus próprios módulos, organizá-los e usar código de outros.
+
+O QUE É UM MÓDULO
+------------------------------------------------------------------------
+
+  arquivo      um texto .go
+  PACOTE       uma pasta com arquivos .go
+  MÓDULO       um conjunto de pacotes, com um go.mod na raiz
+
+Para criar um, vá até a pasta do projeto e escolha um nome:
+
+  $ mkdir ola
+  $ cd ola
+  $ go mod init exemplo.com/ola
+
+O go.mod criado:
+
+  module exemplo.com/ola
+
+  go 1.27
+
+O nome costuma ser o endereço de onde o código poderá ser baixado, como
+github.com/ana/ola. Se o projeto é só seu, qualquer nome serve. O
+domínio exemplo.com aqui é só ilustração.
+
+Os pacotes de dentro são importados a partir desse nome:
+
+  import "exemplo.com/ola/saudacao"
+
+COMANDOS QUE VALEM PARA O MÓDULO TODO
+------------------------------------------------------------------------
+
+Os três pontos significam "esta pasta e todas as de dentro":
+
+  $ go build ./...
+  $ go vet ./...
+  $ go test ./...
+
+UMA ORGANIZAÇÃO QUE FUNCIONA
+------------------------------------------------------------------------
+
+Projeto pequeno: main.go na raiz e um ou dois pacotes ao lado.
+
+Com mais de um programa, use a pasta cmd, com uma pasta para cada
+programa. Cada uma tem o seu package main:
+
+  notas/
+    go.mod
+    cmd/
+      media/main.go
+      relatorio/main.go
+    internal/
+      boletim/boletim.go       usado pelos dois
+
+  $ go run ./cmd/media
+  $ go build -o media ./cmd/media
+
+Comece simples. Só crie pastas quando houver um motivo.
+
+USAR CÓDIGO DE OUTRAS PESSOAS
+------------------------------------------------------------------------
+
+(Precisa de internet. É só para conhecer; não há exercício.)
+
+  $ go get rsc.io/quote@v1.5.2
+
+O go get baixa o módulo e anota a versão no go.mod:
+
+  require rsc.io/quote v1.5.2
+
+Aparece também o go.sum, com códigos que conferem se o que foi baixado
+é o esperado. Guarde os dois arquivos junto com o projeto.
+
+As versões seguem o formato v1.5.2: MAIOR.MENOR.CORREÇÃO. A primeira
+muda quando algo pode deixar de funcionar para quem usa.
+
+  $ go mod tidy      ajusta o go.mod ao que o código realmente importa
+
+Antes de adotar uma dependência, pense: a biblioteca padrão já não
+resolve? Cada módulo de fora é código em que você precisa confiar.
+
+DOIS MÓDULOS NO SEU COMPUTADOR
+------------------------------------------------------------------------
+
+Se um módulo seu usa outro que ainda não foi publicado, diga onde ele
+está, com replace:
+
+  $ go mod edit -replace exemplo.com/texto=../texto
+  $ go mod tidy
+
+No go.mod aparece:
+
+  replace exemplo.com/texto => ../texto
+
+DOCUMENTAÇÃO
+------------------------------------------------------------------------
+
+O comentário logo acima de um nome exportado vira documentação. Ele
+começa com o próprio nome:
+
+  // Formatar devolve o valor em reais.
+  func Formatar(centavos int) string {
+
+E pode ser lido como o de qualquer pacote:
+
+  $ go doc ./moeda
+  $ go doc -all ./moeda
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/tempo, com dois programas em cmd. Entre na
+pasta e execute:
+
+  $ go run ./cmd/relogio 3661
+  $ go run ./cmd/segundos
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  go: go.mod file not found in current directory or any parent ...
+      Não há go.mod nesta pasta nem nas de cima. Use go mod init.
+
+  go.mod already exists
+      O módulo já foi criado.
+
+  no required module provides package ...
+      Falta um go get, um replace, ou o caminho está errado.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 06/04
+  ./curso abrir 06/04/1

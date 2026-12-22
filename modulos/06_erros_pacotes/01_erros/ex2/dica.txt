@@ -1,0 +1,2 @@
+Leia como string e converta com strconv.ParseFloat dentro de lerNota.
+Se der erro, crie a sua mensagem com fmt.Errorf e %q.

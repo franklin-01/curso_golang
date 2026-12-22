@@ -1,0 +1,3 @@
+Descrever(nil) recebe um any vazio, e reflect.ValueOf(nil).IsValid() é
+false. Para o resto, uma função recursiva com reflect.Value. v.Type()
+dentro do Printf, com %s, já mostra o nome completo.

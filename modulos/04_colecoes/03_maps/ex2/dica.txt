@@ -1,0 +1,2 @@
+Comece com estoque := make(map[string]int). Na entrada, += funciona
+mesmo quando o produto ainda não existe, porque o valor zero é 0.

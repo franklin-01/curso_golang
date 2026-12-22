@@ -1,0 +1,2 @@
+Palavra 4: linux
+Agora monte o arquivo frase.txt na pasta ex5.

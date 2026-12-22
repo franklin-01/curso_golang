@@ -1,0 +1,37 @@
+EXERCÍCIO 04/04/5 - DESAFIO: SENHA FORTE
+========================================================================
+
+REVISA: módulos 02 e 03, 04/01 a 04/04
+
+Crie main.go na pasta ex5. O programa avalia senhas, até ser digitada a
+palavra "sair". A função principal é:
+
+  problemas(senha string) []string
+
+Ela devolve uma lista com os problemas encontrados, NESTA ordem:
+
+  "tem menos de 8 caracteres"
+  "falta letra maiuscula"
+  "falta letra minuscula"
+  "falta numero"
+  "falta simbolo"                       nem letra nem número
+  "tem 3 caracteres iguais seguidos"
+  "contem uma palavra proibida"         senha, admin ou 123, sem
+                                        diferenciar maiúsculas
+
+Exemplo de execução:
+
+  Senha: Golang
+  Fraca:
+  - tem menos de 8 caracteres
+  - falta numero
+  - falta simbolo
+  Senha: G0lang#Curso
+  Forte!
+  Senha: sair
+  Avaliadas: 2
+  Fortes: 1
+
+Use pelo menos uma função que recebe outra função, por exemplo:
+
+  tem(texto string, condicao func(rune) bool) bool

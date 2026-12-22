@@ -1,0 +1,5 @@
+Comece pelo pacote mural, com os testes. Depois, o web com uma página
+feia, e só então o visual. Para tirar os ErroCampo de dentro do
+errors.Join: uma interface com Unwrap() []error, ou faça Validar
+devolver um tipo seu que é um slice de erros e tem Unwrap() []error. O
+corretor só usa errors.As e errors.Is.

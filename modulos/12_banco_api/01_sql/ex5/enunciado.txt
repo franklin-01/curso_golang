@@ -1,0 +1,36 @@
+EXERCÍCIO 12/01/5 - DESAFIO: O CINEMA
+========================================================================
+
+REVISA: 05/01 (pensar nos dados), todo o tópico 12/01
+
+Projete o banco de um cinema. Crie, na pasta ex5, esquema.sql, com as
+tabelas e uma visão, e as consultas pedidas. Os nomes das tabelas e das
+colunas precisam ser estes, mas os tipos e as restrições são com você.
+
+  filmes      id, titulo, minutos
+  sessoes     id, filme_id, sala, inicio, preco, lugares
+  ingressos   id, sessao_id, lugar, meia
+
+  - inicio é um texto, como 2026-03-10 19:30. preco é em centavos;
+  - tudo é obrigatório. O título não se repete. minutos, preco e lugares
+    são maiores que zero;
+  - na mesma sala, não há duas sessões com o mesmo início;
+  - o mesmo lugar não é vendido duas vezes na mesma sessão, e os lugares
+    começam em 1;
+  - meia é 0 ou 1, e o padrão é 0;
+  - não há sessão sem filme nem ingresso sem sessão. Apagar uma sessão
+    apaga os ingressos dela; apagar um filme que tem sessões é proibido.
+
+A visão bilheteria tem uma linha por sessão, inclusive as sem ingressos:
+
+  sessao_id, titulo, inicio, vendidos, livres, renda
+
+A meia paga metade do preço, sem os centavos quebrados.
+
+E as consultas, que podem usar a visão:
+
+  1.sql   titulo e renda total de cada filme, da maior para a menor; no
+          empate, por título. Filmes sem sessão aparecem com 0
+  2.sql   titulo e inicio das sessões lotadas, em ordem de início
+  3.sql   para cada dia, os ingressos vendidos: 2026-03-10|12, em ordem
+          de dia, só dos dias com alguma venda

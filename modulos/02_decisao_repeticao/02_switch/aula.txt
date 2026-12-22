@@ -1,0 +1,91 @@
+AULA 02/02 - DECISÃO COM SWITCH
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Escolher entre muitas opções de um jeito fácil de ler.
+
+O SWITCH
+------------------------------------------------------------------------
+
+Quando um mesmo valor é comparado com várias opções, o switch é mais
+claro que uma fila de else if:
+
+  switch opcao {
+  case 1:
+      fmt.Println("Cafe")
+  case 2:
+      fmt.Println("Suco")
+  default:
+      fmt.Println("Opcao invalida")
+  }
+
+O valor de opcao é comparado com cada case (CASO), de cima para baixo.
+Quando um combina, as instruções dele são executadas e o switch
+termina. O default é executado quando nenhum combina; ele é opcional.
+
+Cada case pode ter várias instruções. Não é preciso usar chaves nem
+encerrar cada um: o Go não passa para o próximo case sozinho.
+
+VÁRIOS VALORES NO MESMO CASO
+------------------------------------------------------------------------
+
+  switch dia {
+  case "sabado", "domingo":
+      fmt.Println("Descanso")
+  default:
+      fmt.Println("Trabalho")
+  }
+
+O switch funciona com números, textos e outros tipos comparáveis. Os
+valores dos cases precisam ter o mesmo tipo do valor testado.
+
+SWITCH SEM VALOR
+------------------------------------------------------------------------
+
+Sem nada depois da palavra switch, cada case é uma condição, como em
+um if. É ótimo para faixas:
+
+  switch {
+  case nota >= 9:
+      fmt.Println("A")
+  case nota >= 7:
+      fmt.Println("B")
+  default:
+      fmt.Println("C")
+  }
+
+Como no else if, a primeira condição verdadeira vence.
+
+IF OU SWITCH?
+------------------------------------------------------------------------
+
+  Um ou dois caminhos                         if
+  Um valor comparado com várias opções        switch valor
+  Muitas faixas                               switch sem valor
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/lanchonete. Acrescente um produto novo ao
+cardápio e uma nova faixa de desconto.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  duplicate case 1 (constant of type int) in expression switch
+      O mesmo valor aparece em dois cases.
+
+  cannot convert "1" (untyped string constant) to type int
+      O case é um texto, e a variável é um número. Tire as aspas.
+
+  Um case nunca é executado
+      No switch sem valor, uma condição de cima já pega o caso. Reveja
+      a ordem.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 02/02
+  ./curso abrir 02/02/1

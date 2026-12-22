@@ -1,0 +1,7 @@
+EXERCÍCIO 02/05/1 - NÃO COMPILA
+========================================================================
+
+O programa conta quantos números de 1 a 10 são maiores que 6, mas tem 3
+erros de compilação. Corrija um de cada vez. O resultado deve ser:
+
+  Encontrados: 4

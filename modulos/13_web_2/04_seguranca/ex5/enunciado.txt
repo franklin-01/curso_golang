@@ -1,0 +1,39 @@
+EXERCÍCIO 13/04/5 - DESAFIO: A TRANCA DO LOGIN
+========================================================================
+
+REVISA: 04/03 (maps), 07/05 (tempo), módulo 09, 10/04 (mutex), 13/04
+
+Quem quer entrar na conta dos outros testa milhares de senhas. O go.mod
+(module tranca) já existe na pasta ex5. Crie tranca.go, no pacote
+tranca:
+
+  Nova(maximo int, agora func() time.Time) *Tranca
+
+  (t *Tranca) Espera(nome, ip string) time.Duration
+        quanto falta para poder tentar; 0: pode tentar agora
+  (t *Tranca) Falhou(nome, ip string)
+  (t *Tranca) Acertou(nome, ip string)
+  (t *Tranca) Tamanho() int
+        quantos pares e IPs estão na memória, somados
+
+Por par (nome e IP):
+
+  - a quinta falha seguida tranca o par por 1 minuto. Cada falha
+    seguinte tranca pelo dobro da anterior: 2, 4, 8... até no máximo 1
+    hora;
+  - Acertou zera a contagem do par;
+  - 24 horas depois da última falha, ela também é esquecida;
+  - Ana e " ana " são o mesmo nome. Outro IP não é afetado: ninguém pode
+    trancar a conta de outra pessoa.
+
+Por IP, para quem tenta poucas senhas em muitas contas:
+
+  - a primeira falha abre uma janela de 10 minutos. Com 20 falhas nela,
+    de quaisquer nomes, o IP fica trancado até a janela acabar;
+  - Acertou não muda essa conta.
+
+Vale a maior das duas esperas. Com mais de maximo pares, ou mais de
+maximo IPs, saem os de falha mais antiga: o atacante não pode encher a
+memória. Tudo pode ser usado por várias goroutines.
+
+Crie tranca_test.go com pelo menos 8 testes.

@@ -1,0 +1,30 @@
+EXERCÍCIO 13/02/4 - O CARRINHO DE COMPRAS
+========================================================================
+
+REVISA: 04/03 (maps), 11/03 (templates), 11/04 (formulários), 13/02/3
+
+O go.mod (module loja) já existe na pasta ex4. Crie o pacote loja. Copie
+para ela o seu sessao.go do exercício 3, trocando o nome do pacote.
+
+  type Produto struct    ID int; Nome string; Preco int (centavos)
+
+  Nova(produtos []Produto, agora func() time.Time) http.Handler
+
+  GET /                    os produtos, na ordem recebida, cada um com o
+                           nome e o preço como R$ 15,90; e o texto
+                           "Carrinho: 3 itens" (a soma das quantidades)
+  POST /carrinho           os campos produto (ID) e quantidade. Soma à
+                           que já havia. 303 para /carrinho
+  GET /carrinho            uma <li> por produto, na ordem da loja,
+                           assim:
+                               2 x cafe = R$ 31,80
+                           e o texto "Total: R$ 31,80". Vazio: "Carrinho
+                           vazio"
+  POST /carrinho/esvaziar  encerra a sessão. 303 para /
+
+  - produto desconhecido, ou quantidade que não vai de 1 a 99: 422. A
+    soma de um produto também não passa de 99: 422, e nada muda;
+  - a sessão só é criada no primeiro POST que dá certo: quem só olha não
+    ganha cookie;
+  - as sessões vencem depois de 2 horas sem uso;
+  - o carrinho de um visitante nunca aparece para outro.

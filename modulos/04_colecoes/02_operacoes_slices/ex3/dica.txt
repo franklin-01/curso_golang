@@ -1,0 +1,3 @@
+slices.Contains e slices.Index fazem a procura. Para remover sem mudar
+a original, monte outra lista com append(novo, lista[:i]...) e depois
+append(novo, lista[i+1:]...).

@@ -1,0 +1,3 @@
+Quatro variáveis bastam: timeA, golsA, timeB e golsB. A linha do placar
+é sempre fmt.Println(timeA, golsA, "x", golsB, timeB). Na troca de
+campo, primeiro troque timeA com timeB, depois golsA com golsB.

@@ -1,0 +1,20 @@
+EXERCÍCIO 15/02/2 - PARAR COM EDUCAÇÃO
+========================================================================
+
+O go.mod (module servir) já existe na pasta ex2. Crie, do zero,
+servir.go, no pacote servir:
+
+  Servir(ctx context.Context, l net.Listener, h http.Handler,
+      prazo time.Duration) error
+
+  - atende em l até o ctx ser cancelado. O servidor tem os quatro prazos
+    da aula 12/05;
+  - depois, não aceita pedidos novos, e espera os que estão em andamento
+    por até prazo. Todos terminaram: devolve nil;
+  - passou do prazo: corta as conexões que sobraram, para que o contexto
+    desses pedidos seja cancelado, e devolve um erro que contém
+    context.DeadlineExceeded;
+  - se o servidor falhar antes, por exemplo, porque l foi fechado,
+    devolve o erro na hora;
+  - só volta quando tudo terminou, e o ctx cancelado não cancela os
+    pedidos em andamento.

@@ -1,0 +1,2 @@
+somar(filtrar(contar(1, 10), func(n int) bool { return n%3 == 0 })). Em
+filtrar, a goroutine faz um range na entrada, e o defer close(saida).

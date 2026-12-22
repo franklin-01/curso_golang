@@ -1,0 +1,3 @@
+Um dos erros é um valor que deveria ser bool, mas está entre aspas. Os
+outros são misturas de int com float64: na soma, use float64(...); para
+tirar as casas decimais, use int(...).

@@ -1,0 +1,19 @@
+Medidas com 20 mil linhas (go run ./gerar -n 20000), no meu computador:
+o menor tempo de 5 execucoes. Inicio: 303 ms.
+
+1. O perfil mostrava runtime.memmove, chamada por main.ler: o texto
+   inteiro era copiado a cada 512 bytes. Troquei por io.ReadAll.
+                                                         303 -> 231 ms
+2. regexp.compile, chamada por main.interpretar: duas expressoes
+   regulares compiladas por linha. Conferi os numeros com um laco.
+                                                         231 -> 110 ms
+3. main.ordenar: as listas eram ordenadas a cada venda. Agora, so no
+   fim.                                                   110 -> 17 ms
+4. Guardar o arquivo todo passava dos 40 MB. Passei a ler uma linha por
+   vez, com []byte no lugar de strings, maps nos totais, e cada data
+   conferida uma vez so.                                    17 -> 3 ms
+
+Com 1 milhao de linhas: 95 ms e 7 MB.
+
+Parei aqui: ja esta 100 vezes mais rapido, e dividir entre processadores
+complicaria o codigo para ganhar poucos milesimos.

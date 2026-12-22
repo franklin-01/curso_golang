@@ -1,0 +1,2 @@
+Em caso de erro, devolva Produto{}, false. A struct vazia Produto{} tem
+todos os campos zerados.

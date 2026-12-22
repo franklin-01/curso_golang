@@ -1,0 +1,6 @@
+Em etapas, cada uma funcionando: (1) os recados no banco, sem contas;
+(2) cadastro, entrada e saída; (3) recados com autor e permissões; (4)
+troca de senha e administradores; (5) as proteções. Nos testes do pacote
+web, um banco em t.TempDir() é mais simples que um dublê. Para o bcrypt
+não deixar os testes lentos, receba o custo como parâmetro. Uma função
+pode (conta, recado) bool decide quem apaga, no template e no handler.

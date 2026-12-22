@@ -1,0 +1,2 @@
+Declare as opções antes do flag.Parse() e use *n para ler o valor. O
+texto é strings.Join(flag.Args(), " ").

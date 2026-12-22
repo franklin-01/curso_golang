@@ -1,0 +1,4 @@
+Olhe a coluna cum. Compilar uma expressão regular é caro: faça uma vez
+só, ou não use nenhuma. Procurar em um slice a cada linha, ordenar a
+cada inserção: quantas vezes isso acontece com 5 mil linhas? O percentil
+só é necessário no fim.

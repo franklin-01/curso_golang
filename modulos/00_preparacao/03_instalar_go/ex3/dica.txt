@@ -1,0 +1,3 @@
+Descubra os três valores primeiro, cada um com um comando. Depois
+digite-os no editor. Atenção: aqui o processador é o nome dado pelo
+uname (como x86_64), e não o do Go (amd64).

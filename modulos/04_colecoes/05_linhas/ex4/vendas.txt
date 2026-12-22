@@ -1,0 +1,7 @@
+caneta;4;2.50
+caderno;2;12.50
+caneta;abc;2.50
+borracha;1
+caderno ; 1 ; 12.50
+caneta;0;2.50
+caneta;2;2.00

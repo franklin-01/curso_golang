@@ -1,0 +1,3 @@
+compila
+testa_go ./...
+exata "Bom dia, Ana!"

@@ -1,0 +1,21 @@
+EXERCÍCIO 01/02/3 - COPOS TROCADOS
+========================================================================
+
+REVISA: 01/01 (ordem dos passos, comentários)
+
+Dois copos estão com as bebidas trocadas. O programa da pasta ex3 já
+mostra o "antes". Troque os valores das variáveis e mostre o "depois":
+
+  Antes
+  Copo 1: suco
+  Copo 2: agua
+
+  Depois
+  Copo 1: agua
+  Copo 2: suco
+
+Regras:
+
+  - não escreva "suco" nem "agua" de novo no código: troque os valores
+    usando as próprias variáveis;
+  - escreva um comentário explicando o passo da troca.

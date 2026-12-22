@@ -1,0 +1,37 @@
+EXERCÍCIO 14/03/5 - DESAFIO: MILHÕES DE MEDIÇÕES
+========================================================================
+
+REVISA: 07/01 (arquivos), módulo 09, 10/01 a 10/04, 14/03
+
+Um arquivo tem milhões de linhas, uma por medição de temperatura, sempre
+com uma casa decimal:
+
+  Recife;28.4
+  São Joaquim;-3.1
+
+O go.mod (module medicoes) já existe na pasta ex5. Crie medicoes.go, no
+pacote medicoes:
+
+  type Cidade struct    Nome string; Min, Max int; Soma int64;
+                        Quantas int      as temperaturas são em décimos:
+                                         28.4 é 284
+
+  Processar(r io.ReaderAt, tamanho int64, partes int) ([]Cidade, error)
+        em ordem de nome. Divide o arquivo em partes pedaços, e cuida de
+        cada um em uma goroutine
+
+  - o *os.File e o strings.Reader são io.ReaderAt: várias goroutines
+    podem ler, cada uma no seu lugar;
+  - os pedaços quase nunca terminam no fim de uma linha: nenhuma linha
+    pode ser perdida nem contada duas vezes, com qualquer valor de
+    partes, até com mais partes que linhas;
+  - a última linha pode não ter a quebra;
+  - uma linha errada (sem ;, sem nome, temperatura fora do formato) é um
+    erro, que mostra a linha. Linhas vazias também são erradas;
+  - as temperaturas vão de -99.9 a 99.9. Não use strconv.ParseFloat:
+    escreva a sua conversão, que lê os algarismos;
+  - o corretor compara com uma versão simples, com Scanner,
+    strings.Split e ParseFloat: a sua precisa ser pelo menos 2 vezes
+    mais rápida.
+
+Crie medicoes_test.go com pelo menos 8 testes.

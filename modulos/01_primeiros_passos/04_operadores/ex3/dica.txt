@@ -1,0 +1,2 @@
+Se a média deu 7, a divisão foi entre inteiros. Some as notas, converta
+a soma com float64(...) e só então divida por 2.

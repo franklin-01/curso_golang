@@ -1,0 +1,17 @@
+EXERCÍCIO 12/04/1 - AS MOEDAS
+========================================================================
+
+A API da pasta ex1 já lista as moedas, em GET /moedas. As funções
+responder e falhar também estão prontas. Acrescente:
+
+  GET /moedas/{sigla}     uma moeda: {"sigla": "USD", "centavos": 545}
+                          ou 404, com {"erro": "moeda nao encontrada"}
+  PUT /moedas/{sigla}     o corpo é {"centavos": 550}. Cria (201) ou
+                          troca (200), e responde a moeda
+
+No PUT:
+
+  - um JSON errado, ou com um campo desconhecido, é 400;
+  - centavos que não são maiores que zero: 422.
+
+A sigla vale em minúsculas também: /moedas/usd é a USD.

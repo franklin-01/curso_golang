@@ -1,0 +1,4 @@
+Monte tudo em um só []byte. Um make com uma estimativa de tamanho (some
+len(it.Nome) + 40 por item) evita que ele cresça. strconv.AppendInt e
+append(b, texto...) escrevem nele. A conversão final para string é a
+segunda alocação. Os centavos com dois algarismos: '0'+n/10 e '0'+n%10.

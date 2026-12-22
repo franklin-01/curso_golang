@@ -1,0 +1,145 @@
+AULA 08/03 - TIPOS DINÂMICOS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Descobrir, durante a execução, o que há dentro de uma interface, e
+percorrer estruturas aninhadas com recursão.
+
+ANY
+------------------------------------------------------------------------
+
+O tipo any é a interface sem nenhum método. Como ela não exige nada,
+QUALQUER valor serve. É o que o Println recebe:
+
+  var v any
+  v = 10
+  v = "texto"
+  v = []int{1, 2}
+
+O preço: o compilador não sabe mais o que há ali. v + 1 não compila,
+mesmo que v guarde um número.
+
+ASSERÇÃO DE TIPO
+------------------------------------------------------------------------
+
+Para recuperar o valor com o seu tipo:
+
+  n := v.(int)               panic, se não for um int
+  n, ok := v.(int)           ok diz se era; se não, n vale 0
+
+Prefira a segunda forma. É o mesmo "vírgula ok" dos maps.
+
+TYPE SWITCH
+------------------------------------------------------------------------
+
+Para várias possibilidades:
+
+  func descrever(v any) string {
+      switch x := v.(type) {
+      case nil:
+          return "nada"
+      case int:
+          return fmt.Sprintf("inteiro %d", x)      // x e um int aqui
+      case string:
+          return fmt.Sprintf("texto de %d bytes", len(x))
+      case int64, float64:
+          return fmt.Sprint("outro numero ", x)    // x continua any
+      default:
+          return fmt.Sprintf("nao conheco %T", x)
+      }
+  }
+
+O %T do Printf mostra o nome do tipo.
+
+INTERFACE OPCIONAL
+------------------------------------------------------------------------
+
+A asserção também serve para perguntar "você sabe fazer MAIS isto?":
+
+  func fechar(r io.Reader) {
+      if f, ok := r.(io.Closer); ok {
+          f.Close()
+      }
+  }
+
+Quem sabe fechar é fechado; quem não sabe passa direto.
+
+JSON SEM STRUCT
+------------------------------------------------------------------------
+
+Quando você não conhece o formato de um JSON, decodifique para any:
+
+  var v any
+  err := json.Unmarshal(dados, &v)
+
+O que virá:
+
+  objeto       map[string]any
+  lista        []any
+  texto        string
+  número       float64 (sempre!)
+  true/false   bool
+  null         nil
+
+RECURSÃO
+------------------------------------------------------------------------
+
+Um objeto JSON pode ter objetos dentro de objetos, sem limite. Para
+percorrer isso, a função chama A SI MESMA para cada parte:
+
+  func contar(v any) int {
+      switch x := v.(type) {
+      case []any:
+          total := 0
+          for _, item := range x {
+              total += contar(item)       // a mesma funcao!
+          }
+          return total
+      default:
+          return 1                        // aqui ela para
+      }
+  }
+
+Toda função recursiva precisa de duas coisas:
+
+  1. um CASO BASE, que responde sem chamar a si mesma;
+  2. chamadas com um problema MENOR, que se aproximam do caso base.
+
+Para entender uma, não siga todas as voltas de cabeça. Confie que a
+chamada menor funciona e confira só este nível. Faltando o caso base, o
+programa morre com "stack overflow".
+
+USE COM MODERAÇÃO
+------------------------------------------------------------------------
+
+any joga fora a ajuda do compilador. Se você sabe quais são os tipos,
+prefira uma interface com métodos, ou generics, que veremos a seguir.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/arvore: ele mostra um JSON qualquer com
+recuo.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  panic: interface conversion: interface {} is string, not int
+      Use a forma com ok.
+
+  Um número do JSON não entra no case int
+      Ele é float64.
+
+  invalid operation: v + 1 (mismatched types any and untyped int)
+      Faça antes a asserção de tipo.
+
+  runtime: goroutine stack exceeds 1000000000-byte limit
+      Recursão sem fim: falta o caso base.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 08/03
+  ./curso abrir 08/03/1

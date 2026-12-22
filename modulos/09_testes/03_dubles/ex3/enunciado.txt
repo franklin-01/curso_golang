@@ -1,0 +1,21 @@
+EXERCÍCIO 09/03/3 - COTAÇÃO COM PLANO B
+========================================================================
+
+REVISA: 06/02 (sentinelas), 08/01 (interfaces), funções como dublês
+
+O pacote cambio converte dólares em reais. A cotação vem de uma Fonte
+(na vida real, da internet). O código está certo:
+
+  Novo(fonte Fonte, agora func() time.Time) *Conversor
+  (c *Conversor) EmReais(dolares float64) (float64, error)
+
+  - pergunta à fonte e guarda a cotação por 1 hora. Durante esse tempo,
+    não pergunta de novo. Completada 1 hora exata, pergunta;
+  - se a fonte falhar e houver uma cotação guardada, ainda que velha,
+    usa-a, sem erro. Na próxima chamada, tenta a fonte de novo;
+  - se falhar e não houver nenhuma, devolve um erro que embrulha
+    ErrSemCotacao;
+  - uma cotação que não seja maior que zero conta como falha.
+
+Crie cambio_test.go, no pacote cambio_test, com pelo menos 5 testes. Não
+faça o teste esperar de verdade (com time.Sleep): controle o relógio.

@@ -1,0 +1,4 @@
+Faça em passos pequenos, sempre com o programa funcionando: 1) crie o
+módulo; 2) mova os tipos para contatos; 3) troque string e bool por
+error; 4) mova a interpretação para comandos, trocando cada Println por
+um return. Várias linhas de resposta: strings.Join(linhas, "\n").

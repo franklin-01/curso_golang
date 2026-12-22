@@ -1,0 +1,16 @@
+EXERCÍCIO 06/03/2 - GEOMETRIA
+========================================================================
+
+A pasta ex2 já tem o go.mod (module formas). Crie:
+
+  geometria/retangulo.go     tipo Retangulo (Largura, Altura float64),
+                             com o método Area() float64
+  geometria/circulo.go       tipo Circulo (Raio float64), com o método
+                             Area() float64. Use math.Pi
+  main.go                    usa os dois
+
+Os dois arquivos da pasta geometria são do mesmo pacote. A main mostra
+a área de um retângulo de 3 por 4 e de um círculo de raio 1:
+
+  Retangulo: 12.00
+  Circulo: 3.14

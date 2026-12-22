@@ -1,0 +1,23 @@
+EXERCÍCIO 13/01/4 - QUAIS ROTAS SÃO LENTAS?
+========================================================================
+
+REVISA: 04/03 (maps), 04/02 (ordenar), 10/04 (mutex), 11/02 (rotas)
+
+O go.mod (module medidor) já existe na pasta ex4. Crie o pacote medidor:
+
+  Novo(agora func() time.Time) *Medidor
+  (m *Medidor) Medir(h http.Handler) http.Handler
+  (m *Medidor) ServeHTTP(w, r)       mostra o relatório, em texto puro
+
+O relatório tem uma linha por rota, da que gastou mais tempo no total
+para a que gastou menos; no empate, por nome:
+
+  GET /livros/{id} pedidos=3 erros=1 media=20ms maior=30ms
+  POST /livros pedidos=1 erros=0 media=5ms maior=5ms
+
+  - a rota é r.Pattern, que o ServeMux preenche. Sem rota (404), use
+    (sem rota): senão, um curioso que pede endereços ao acaso encheria a
+    memória;
+  - erros conta só os status 500 ou maiores;
+  - um panic conta como erro, e continua subindo depois de anotado;
+  - vários pedidos ao mesmo tempo contam certo.

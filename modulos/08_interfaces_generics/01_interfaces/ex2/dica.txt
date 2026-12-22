@@ -1,0 +1,2 @@
+Para cortar por caracteres, converta: r := []rune(mensagem). Só corte se
+len(r) > 10.

@@ -1,0 +1,3 @@
+Uma função registrar(tabela map[string]Time, nome string, feitos,
+sofridos int) atualiza UM time; chame-a duas vezes por jogo, com os
+gols invertidos. A leitura pode devolver uma struct Jogo e um bool.

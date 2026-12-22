@@ -1,0 +1,4 @@
+bytes.IndexByte acha o próximo separador. scanner.Buffer aumenta o
+limite das linhas (aula 04/05), e scanner.Bytes não cria uma string.
+strconv.ParseInt(string(b), 10, 64) não aloca com números curtos: o
+compilador usa a pilha.

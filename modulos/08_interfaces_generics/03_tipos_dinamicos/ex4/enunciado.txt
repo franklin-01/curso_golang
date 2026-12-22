@@ -1,0 +1,25 @@
+EXERCÍCIO 08/03/4 - ACHATAR UM JSON
+========================================================================
+
+REVISA: 04/03 (chaves em ordem), 07/02 (JSON), 07/03 (argumentos),
+        recursão
+
+Crie main.go na pasta ex4: um comando que mostra cada valor de um JSON
+em uma linha, com o caminho até ele. Assim, fica fácil procurar com o
+grep.
+
+  $ ./achatar loja.json
+  aberta = true
+  dono.nome = "Ana"
+  dono.telefone = null
+  itens[0].nome = "cafe"
+  itens[0].preco = 15.5
+  itens[1] = {}
+  notas = []
+
+  - as chaves de cada objeto aparecem em ordem alfabética;
+  - textos aparecem entre aspas (%q);
+  - objetos e listas vazios aparecem como {} e [];
+  - se o JSON inteiro for um valor só, o caminho é "." : . = 5
+  - sem argumento, lê a entrada; com erro, "Erro: " e o erro no stderr,
+    código 1.

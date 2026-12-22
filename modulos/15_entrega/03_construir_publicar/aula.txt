@@ -1,0 +1,194 @@
+AULA 15/03 - CONSTRUIR E PUBLICAR
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Gerar um executável que sabe a própria versão, instalá-lo como um
+serviço do Linux, e guardar os dados com segurança.
+
+O EXECUTÁVEL
+------------------------------------------------------------------------
+
+  $ export CGO_ENABLED=0
+  $ go build -trimpath -ldflags "-s -w -X main.versao=1.2.0" -o loja .
+
+  CGO_ENABLED=0   não depende das bibliotecas do sistema: funciona em
+                  qualquer Linux. O SQLite que usamos permite isso
+  -trimpath       não guarda os caminhos do seu computador
+  -s -w           sem as tabelas do depurador: um arquivo menor
+  -X              dá um valor a uma variável string do pacote main
+
+No código:
+
+  var versao = "desenvolvimento"
+
+Para outro computador, diga o sistema e o processador:
+
+  $ GOOS=linux GOARCH=arm64 go build ...
+
+Os mais comuns são amd64 (quase todos) e arm64 (Raspberry Pi, e muitos
+servidores baratos). go version -m loja mostra como um executável foi
+feito; dentro do programa, debug.ReadBuildInfo() dá os mesmos dados, e
+até a revisão do git.
+
+UM SCRIPT PARA NÃO ESQUECER
+------------------------------------------------------------------------
+
+Um script de shell é um arquivo com comandos do terminal. Chame-o de
+construir.sh:
+
+  #!/bin/sh
+  set -eu
+  versao=$1
+  go vet ./...
+  go test ./...
+  for arq in amd64 arm64; do
+      echo "construindo para $arq"
+      GOARCH=$arq go build -o "dist/loja-$arq" .
+  done
+
+  #!/bin/sh        a primeira linha diz quem executa o arquivo
+  set -eu          para no primeiro comando que falhar (-e), e quando
+                   usar uma variável que não existe (-u). Nunca se
+                   esqueça
+  $1, $#           o primeiro argumento, e quantos são
+  "$versao"        sempre entre aspas: um espaço dividiria o valor
+
+  if [ $# -ne 1 ]; then
+      echo "uso: $0 VERSAO" >&2       # >&2 escreve no stderr
+      exit 1
+  fi
+
+  $ chmod +x construir.sh             # permite executar; uma vez só
+  $ ./construir.sh 1.2.0
+
+Outros comandos úteis: mkdir -p pasta, rm -rf pasta, sha256sum arquivos
+> SHA256SUMS, e sha256sum -c SHA256SUMS, que confere as somas.
+
+UM SERVIÇO DO LINUX
+------------------------------------------------------------------------
+
+O systemd começa o programa com o computador, reinicia-o se ele cair, e
+guarda os seus registros. O serviço é descrito em um arquivo,
+/etc/systemd/system/loja.service:
+
+  [Unit]
+  Description=Loja
+  Wants=network-online.target
+  After=network-online.target
+
+  [Service]
+  ExecStart=/opt/loja/loja
+  EnvironmentFile=/etc/loja/loja.env
+  DynamicUser=yes
+  StateDirectory=loja
+  Restart=on-failure
+  RestartSec=2
+  TimeoutStopSec=30
+  NoNewPrivileges=yes
+  ProtectSystem=strict
+  ProtectHome=yes
+  PrivateTmp=yes
+
+  [Install]
+  WantedBy=multi-user.target
+
+  DynamicUser      um usuário só dele, sem poderes. Nunca use o root
+  StateDirectory   cria /var/lib/loja, onde ele pode escrever. O resto
+                   do sistema é só para leitura (ProtectSystem)
+  EnvironmentFile  linhas NOME=valor. Permissão 600: há segredos nele
+
+  # systemctl daemon-reload            depois de mudar a unidade
+  # systemctl enable --now loja        começa, agora e sempre
+  # systemctl status loja
+  # journalctl -u loja -f              os registros
+
+(O # indica que é preciso ser o administrador: use sudo.)
+
+HTTPS NA FRENTE
+------------------------------------------------------------------------
+
+O seu programa escuta só em localhost. Na porta 443, um intermediário
+cuida do certificado. Com o Caddy, o arquivo inteiro é este:
+
+  loja.exemplo.com.br {
+      reverse_proxy localhost:8080
+  }
+
+Ele consegue e renova o certificado sozinho, se o nome apontar para o
+servidor. O endereço do visitante passa a vir no X-Forwarded-For; só
+confie nele se o pedido veio do intermediário.
+
+CONTÊINERES
+------------------------------------------------------------------------
+
+Como o executável não depende de nada, a imagem pode ter só ele:
+
+  FROM scratch
+  COPY loja /loja
+  USER 65534
+  ENTRYPOINT ["/loja"]
+
+Dentro de um contêiner, localhost é o próprio contêiner: escute em
+:8080. Os dados vão em um volume, ou somem com ele. Para um programa em
+Go com um banco SQLite, o systemd já basta.
+
+CÓPIAS DE SEGURANÇA
+------------------------------------------------------------------------
+
+O arquivo do SQLite não pode ser copiado com cp enquanto o programa o
+usa. Este comando faz uma cópia inteira e certa, sem parar nada:
+
+  db.ExecContext(ctx, "VACUUM INTO ?", "copia.db")
+
+O destino não pode existir. Confira a cópia com PRAGMA integrity_check,
+guarde-a em OUTRO computador, e ensaie a recuperação: uma cópia que
+nunca foi testada é só uma esperança.
+
+PUBLICAR UMA VERSÃO
+------------------------------------------------------------------------
+
+  /opt/loja/versoes/1.1.0/loja
+  /opt/loja/versoes/1.2.0/loja
+  /opt/loja/atual -> versoes/1.2.0      um link simbólico
+
+  1. copie a versão nova para a pasta dela;
+  2. troque o link, de uma vez só: crie outro, e mude o nome;
+  3. reinicie, e confira o /pronto;
+  4. deu errado? O link volta para a anterior.
+
+Em Go: os.Symlink(alvo, nome) cria, os.Readlink(nome) lê, e os.Rename
+troca. Escreva por cima de um executável em uso e verá "text file busy".
+
+As mudanças no banco precisam funcionar com a versão anterior também, ou
+não há como voltar: primeiro acrescente a coluna; só apague a velha na
+versão seguinte.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo em exemplos/pacote tem um programa e um construir.sh.
+Execute-o, olhe a pasta dist, e compare os tamanhos com e sem -s -w.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  cannot execute binary file: Exec format error
+      O executável é para outro processador.
+
+  Permission denied, ao executar um script
+      Faltou o chmod +x.
+
+  A versão continua "desenvolvimento"
+      O -X precisa do nome completo do pacote: main.versao. Ele não
+      avisa quando a variável não existe.
+
+  attempt to write a readonly database
+      O banco está fora do StateDirectory.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 15/03
+  ./curso abrir 15/03/1

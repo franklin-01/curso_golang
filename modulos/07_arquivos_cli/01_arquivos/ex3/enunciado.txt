@@ -1,0 +1,22 @@
+EXERCÍCIO 07/01/3 - NUMERAR LINHAS
+========================================================================
+
+REVISA: 06/02 (%w), os.Open, os.Create, defer
+
+Crie main.go na pasta ex3 com a função:
+
+  numerar(origem, destino string) (int, error)
+
+Ela lê o arquivo de origem linha por linha e grava o de destino com o
+número na frente (3 posições e dois espaços). Devolve a quantidade de
+linhas:
+
+    1  package main
+    2
+    3  import "fmt"
+
+Se a origem não abrir, o destino NÃO pode ser criado, e o erro é
+embrulhado: numerar: open x: no such file or directory
+
+A main numera entrada.txt em numerado.txt e mostra "Linhas: 3", ou
+"Erro: " e o erro.

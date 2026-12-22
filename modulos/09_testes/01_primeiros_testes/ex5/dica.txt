@@ -1,0 +1,3 @@
+Lembre-se de testar o que NÃO muda: depois de um Guardar com erro, o
+Total é o mesmo. E a ordem: guardar depois de quebrar, quebrar duas
+vezes, guardar além da meta.

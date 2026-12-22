@@ -1,0 +1,13 @@
+EXERCÍCIO 07/02/1 - ETIQUETAS
+========================================================================
+
+O programa mostra um livro em JSON, mas o resultado é este:
+
+  {"Titulo":"Iracema","Paginas":120,"Senha":"abc"}
+
+Acrescente as etiquetas na struct para que ele mostre:
+
+  {"titulo":"Iracema","paginas":120}
+
+A senha nunca deve aparecer. Crie também o campo Autor (string), que só
+aparece quando não está vazio: a chave é "autor".

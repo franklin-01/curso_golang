@@ -1,0 +1,3 @@
+O comentário do pacote começa com "Package estatistica" e fica logo
+acima da linha package. Na Moda, conte com um map e depois compare a
+contagem; no empate, fique com o menor valor.

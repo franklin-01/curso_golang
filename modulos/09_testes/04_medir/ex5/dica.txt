@@ -1,0 +1,4 @@
+Compactar uma sequência de mais de 1000000 iguais: divida em partes. Em
+Descompactar, junte os dígitos em um número, mas pare assim que passar
+do limite, antes de multiplicar de novo. Teste a quantidade exata do
+limite e a seguinte.

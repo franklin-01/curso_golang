@@ -1,0 +1,12 @@
+EXERCÍCIO 13/02/1 - O TEMA DO SITE
+========================================================================
+
+Complete tema.go:
+
+  GET /        a página, com o tema do cookie "tema": claro ou escuro.
+               Sem cookie, ou com outro valor qualquer: claro
+  POST /tema   o campo tema. Grava o cookie por um ano e redireciona
+               para /, com 303. Um tema desconhecido: 422, sem cookie
+
+O cookie vale para o site todo, não pode ser lido por JavaScript e não
+acompanha formulários de outros sites.

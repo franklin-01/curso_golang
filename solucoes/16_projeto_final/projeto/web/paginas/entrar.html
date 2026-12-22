@@ -1,0 +1,8 @@
+{{define "conteudo"}}
+<h1>Entrar</h1>
+<form method="post" action="/entrar">
+  <p><label>Nome <input name="nome" value="{{.Nome}}" autocomplete="username"></label></p>
+  <p><label>Senha <input name="senha" type="password" autocomplete="current-password"></label></p>
+  <button>Entrar</button>
+</form>
+{{end}}

@@ -1,0 +1,19 @@
+EXERCÍCIO 06/03/4 - MUDANÇA DE CASA
+========================================================================
+
+REVISA: 04/04 e 04/05 (textos e linhas), 05/01 (structs), 06/01 (erros)
+
+O programa da pasta ex4 funciona, mas está todo na main.go. Divida-o,
+sem mudar o resultado:
+
+  ex4/
+    go.mod                     module turma (já existe)
+    main.go                    só lê a entrada e mostra os resultados
+    aluno/aluno.go             o tipo Aluno, com os campos Nome e
+                               Notas, o método Media() float64 e a
+                               função Ler(linha string) (Aluno, error)
+    relatorio/relatorio.go     Linha(a aluno.Aluno) string, que monta
+                               uma linha do relatório
+
+A main.go deve ficar com no máximo 30 linhas, e os pacotes aluno e
+relatorio não devem mostrar nada na tela.

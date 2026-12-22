@@ -1,0 +1,5 @@
+[
+  { "nome": "Moqueca", "preco": 45.9, "disponivel": true },
+  { "nome": "Vatapa", "preco": 32.5, "disponivel": false },
+  { "nome": "Feijoada", "preco": 38, "disponivel": true }
+]

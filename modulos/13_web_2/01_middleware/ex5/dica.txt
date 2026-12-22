@@ -1,0 +1,4 @@
+Um ResponseWriter que repassa e também junta o corpo em um bytes.Buffer.
+No WriteHeader, guarde w.Header().Clone(). Escreva o X-Cache antes de
+chamar o handler. Com um map e a hora de cada cópia, a mais antiga é a
+de menor hora; com um slice de chaves em ordem, também dá.

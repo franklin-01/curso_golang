@@ -1,0 +1,10 @@
+EXERCÍCIO 14/03/1 - MENOS ALOCAÇÕES
+========================================================================
+
+Recibo, em recibo.go, funciona, mas faz milhares de alocações para um
+recibo de mil itens:
+
+  go test -bench . -benchmem
+
+Reescreva-a para fazer no máximo 2, com qualquer quantidade de itens. O
+texto produzido não pode mudar em nada.

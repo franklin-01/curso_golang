@@ -1,0 +1,18 @@
+EXERCÍCIO 02/05/3 - O QUE O VET VIU
+========================================================================
+
+REVISA: 2>, go vet, 01/05 (códigos do Printf)
+
+O programa compila, mas mostra coisas estranhas.
+
+1. Execute-o e veja o resultado.
+2. Guarde os avisos do go vet em avisos.txt (use 2>).
+3. Corrija o programa. Para Ana, 3 e 7.5, o resultado deve ser:
+
+     Aluno: Ana
+     Faltas: 3
+     Media: 7.5
+     Presenca: 85%
+
+   A presença é 100 menos 5 por falta.
+4. Confira: o go vet não deve mostrar mais nada.

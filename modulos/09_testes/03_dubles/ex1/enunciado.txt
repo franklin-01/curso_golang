@@ -1,0 +1,13 @@
+EXERCÍCIO 09/03/1 - RELÓGIO DE MENTIRA
+========================================================================
+
+O pacote loja diz se a loja está aberta, conforme um Relogio: de segunda
+a sexta, das 9h às 17h59; sábado, das 9h às 12h59; domingo, nunca.
+O código está certo.
+
+Em loja_test.go já há o começo: o tipo relogioFixo, sem o método. Crie o
+método Agora e complete a tabela com pelo menos 8 casos, que cubram os
+limites. Os dias úteis de referência:
+
+  2026-03-06  sexta       2026-03-07  sábado
+  2026-03-08  domingo     2026-03-09  segunda

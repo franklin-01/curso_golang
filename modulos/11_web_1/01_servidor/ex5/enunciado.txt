@@ -1,0 +1,28 @@
+EXERCÍCIO 11/01/5 - DESAFIO: SERVIR UMA PASTA
+========================================================================
+
+REVISA: 07/05 (pastas), 08/02 (io.Copy), 11/01
+
+Crie main.go na pasta ex5: um servidor que mostra uma pasta do
+computador, sem usar http.FileServer nem http.ServeFile.
+
+  $ ./servir -porta 8080 -pasta site
+
+  /                a lista de nomes, em ordem, um por linha. As pastas
+                   terminam com /
+  /docs/           a lista da pasta docs
+  /docs            redireciona (301) para /docs/
+  /nota.txt        o conteúdo do arquivo, com o Content-Type conforme a
+                   extensão (mime.TypeByExtension); sem um conhecido,
+                   application/octet-stream
+
+  - nomes que começam com ponto não aparecem na lista, e pedi-los dá
+    404, também dentro de pastas ocultas;
+  - o que não existe dá 404;
+  - só GET e HEAD são aceitos. Outros métodos: 405, com o cabeçalho
+    Allow: GET, HEAD;
+  - SEGURANÇA: ninguém pode ler nada fora da pasta, nem com
+    /../segredo.txt, nem por um link simbólico que aponte para fora;
+  - um arquivo de 1 GB não pode ir inteiro para a memória.
+
+Se a pasta não existe: "Erro: " e o erro, código 1.

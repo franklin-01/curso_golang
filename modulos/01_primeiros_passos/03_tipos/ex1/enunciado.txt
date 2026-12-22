@@ -1,0 +1,12 @@
+EXERCÍCIO 01/03/1 - O TIPO CERTO
+========================================================================
+
+No programa da pasta ex1, troque cada TIPO pelo tipo correto: int,
+float64, string ou bool.
+
+O resultado deve ser:
+
+  Nome: Rex
+  Idade: 4
+  Peso: 12.5
+  Vacinado: true

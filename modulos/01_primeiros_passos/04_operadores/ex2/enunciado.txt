@@ -1,0 +1,15 @@
+EXERCÍCIO 01/04/2 - TODAS AS CONTAS
+========================================================================
+
+Crie na pasta ex2 um programa com as variáveis a := 17 e b := 5 e
+mostre:
+
+  Soma: 22
+  Subtracao: 12
+  Multiplicacao: 85
+  Divisao inteira: 3
+  Resto: 2
+  a maior que b: true
+  a igual a b: false
+
+Todos os resultados devem ser calculados pelo programa.

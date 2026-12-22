@@ -1,0 +1,36 @@
+MÓDULO 12 - BANCO DE DADOS E API
+========================================================================
+
+Duração: 5 dias de estudo.
+
+Ao terminar, você será capaz de:
+
+  - criar tabelas e fazer consultas com SQL;
+  - usar um banco SQLite em um programa Go;
+  - proteger os dados com transações e restrições;
+  - criar uma API que fala JSON;
+  - escrever um programa que consome uma API.
+
+Tópicos:
+
+  01  SQL
+  02  Banco de dados em Go
+  03  Transações e migrações
+  04  API com JSON
+  05  API com banco
+  Projeto: API de tarefas
+
+O QUE INSTALAR
+------------------------------------------------------------------------
+
+O comando sqlite3, para o tópico 01 e para olhar os seus bancos:
+
+  $ sudo apt install sqlite3
+
+A partir do tópico 02, os programas usam um pacote de fora da biblioteca
+padrão, o modernc.org/sqlite. O go.mod dos exercícios já o pede, e o Go
+o baixa sozinho. Por isso, na primeira vez é preciso ter internet, e a
+compilação pode demorar alguns minutos. Depois, fica tudo guardado, e
+funciona sem rede.
+
+Esse pacote exige o Go 1.26 ou mais novo. Confira com: go version

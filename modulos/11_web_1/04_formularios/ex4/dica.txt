@@ -1,0 +1,4 @@
+Uma struct Formulario com os textos digitados e Erros map[string]string.
+A idade: anos de diferença, menos 1 se ainda não fez aniversário; ou
+nascimento.AddDate(16, 0, 0).After(hoje). {{range $t := .TodosTemas}} e
+um método Marcado(tema) bool ajudam nos checkbox.

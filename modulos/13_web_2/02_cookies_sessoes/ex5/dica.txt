@@ -1,0 +1,3 @@
+Colunas: hash, usuario, criada, usada; as horas como INTEGER (Unix), que
+são fáceis de comparar. Uma condição só para "vale", usada em todas as
+consultas: usada > ? AND criada > ?, com agora - 30min e agora - 24h.

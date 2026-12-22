@@ -1,0 +1,14 @@
+EXERCÍCIO 02/04/3 - FIZZBUZZ
+========================================================================
+
+REVISA: 02/01 (ordem das condições), 02/02 (switch), 02/03 (for)
+
+Este é um exercício clássico em entrevistas. Leia um número n e
+percorra de 1 até n:
+
+  - múltiplo de 3: mostre Fizz no lugar do número;
+  - múltiplo de 5: mostre Buzz;
+  - múltiplo dos dois: mostre FizzBuzz;
+  - múltiplo de 7: não mostre nada, pule para o próximo (use continue).
+    Esta regra vale mais que as outras;
+  - senão, mostre o número.

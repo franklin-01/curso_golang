@@ -1,0 +1,11 @@
+EXERCÍCIO 10/02/1 - O PROGRAMA TRAVADO
+========================================================================
+
+Execute o programa da pasta ex1: ele para com "all goroutines are asleep
+- deadlock!". Descubra por quê e conserte, sem mudar o canal (continua
+sem buffer). O resultado:
+
+  Recebi: 1
+  Recebi: 2
+  Recebi: 3
+  Fim

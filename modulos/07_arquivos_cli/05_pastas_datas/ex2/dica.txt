@@ -1,0 +1,2 @@
+item.Info() devolve o tamanho em Size(), que é um int64. O modelo da
+pasta é "%10s  %s/\n", e o do arquivo, "%10d  %s\n".

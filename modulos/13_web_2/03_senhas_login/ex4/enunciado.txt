@@ -1,0 +1,33 @@
+EXERCÍCIO 13/03/4 - CADA UM COM OS SEUS DOCUMENTOS
+========================================================================
+
+REVISA: 12/02 (SQL), 12/03 (upsert), 12/04 e 12/05 (API), autorização
+
+O go.mod (module documentos) já existe na pasta ex4. Crie o pacote
+documentos, uma API em que cada documento tem um dono, que pode
+compartilhá-lo:
+
+  Novo(arquivo string, quem func(*http.Request) string) (*API, error)
+        um http.Handler, com Fechar. quem diz o nome de quem fez o
+        pedido, ou "": o login já foi resolvido em outro lugar
+
+  POST /documentos        {"texto": "oi"}: 201
+  GET /documentos         os que a pessoa pode ver, em ordem de id
+  GET /documentos/{id}
+        {"id": 1, "dono": "ana", "texto": "oi", "papel": "dono"}
+        papel é o de quem pediu: dono, editor ou leitor
+  PUT /documentos/{id}    {"texto": "novo"}: 200, com o documento. Para
+                          dono e editor
+  DELETE /documentos/{id}                     204. Só para o dono
+  PUT /documentos/{id}/pessoas/{nome}         {"papel": "leitor"} ou
+                          "editor": 204. Só para o dono. Vale também
+                          para trocar o papel
+  DELETE /documentos/{id}/pessoas/{nome}      204. O dono tira qualquer
+                          um; os outros, só a si mesmos
+
+  - sem login: 401;
+  - quem não pode nem ver o documento recebe 404, igual ao de um que não
+    existe;
+  - quem pode ver, mas não pode fazer aquilo: 403;
+  - papel inválido, texto vazio, ou compartilhar com o próprio dono:
+    422. JSON errado: 400. Tirar alguém que não está na lista: 404.

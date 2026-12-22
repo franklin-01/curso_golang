@@ -1,0 +1,30 @@
+EXERCÍCIO 01/03/5 - DESAFIO: FICHA DO LIVRO
+========================================================================
+
+REVISA: módulo 00, 01/01, 01/02 e tudo o que foi visto nesta aula
+
+Uma biblioteca quer imprimir a ficha dos livros. Crie na pasta ex5 um
+programa que mostre:
+
+  +--- BIBLIOTECA GO ---+
+  Titulo:	Vidas Secas
+  Autor:	Graciliano Ramos
+  Paginas:	176
+  Nota:	4.7
+  Emprestado:	false
+
+  Codigo: Vidas Secas-176
+  Letras no titulo: 11
+  Estrelas: 4
+  Emprestado: true
+
+Regras:
+
+  - o nome da biblioteca é uma constante;
+  - use os quatro tipos da aula, um para cada tipo de informação;
+  - as cinco primeiras informações usam \t depois dos dois-pontos;
+  - "Codigo" junta o título, um traço e o texto "176". Use uma variável
+    string para o código, montada com + ;
+  - "Letras no titulo" e "Estrelas" são calculadas pelo programa;
+  - no fim, o livro é emprestado: mude o valor da variável;
+  - separe as partes com comentários e formate com gofmt.

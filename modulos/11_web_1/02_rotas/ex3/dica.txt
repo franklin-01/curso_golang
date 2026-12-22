@@ -1,0 +1,3 @@
+lerTexto(w, r) (string, bool) lê, com http.MaxBytesReader, e já responde
+quando há um erro. Uma linha é o que o bufio.Scanner contaria: o texto
+"a\nb" tem 2.

@@ -1,0 +1,11 @@
+EXERCÍCIO 02/04/1 - SOMAR ATÉ O ZERO
+========================================================================
+
+O programa deve ler números inteiros e somá-los até o usuário digitar
+zero. Por enquanto, ele para no primeiro número. Coloque o break no
+lugar certo, com um if.
+
+  Numero: 5
+  Numero: 8
+  Numero: 0
+  Soma: 13

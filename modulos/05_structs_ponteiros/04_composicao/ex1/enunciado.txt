@@ -1,0 +1,7 @@
+EXERCÍCIO 05/04/1 - ENDEREÇO
+========================================================================
+
+Complete o programa: a struct Pessoa deve ter um campo Endereco, do
+tipo Endereco. Preencha a cidade com Natal e o estado com RN, e mostre:
+
+  Ana mora em Natal - RN

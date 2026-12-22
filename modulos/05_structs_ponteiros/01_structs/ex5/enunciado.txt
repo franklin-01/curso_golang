@@ -1,0 +1,30 @@
+EXERCÍCIO 05/01/5 - DESAFIO: CAMPEONATO
+========================================================================
+
+REVISA: módulos 02 a 04 e structs
+
+Crie main.go na pasta ex5. Cada linha da entrada é o resultado de um
+jogo, no formato:
+
+  Gatos 2 x 1 Patos
+
+Calcule a classificação: vitória vale 3 pontos; empate, 1. Mostre a
+tabela em ordem de pontos; no empate, pelo saldo de gols; depois, em
+ordem alfabética:
+
+  Time       P  J  V  E  D  SG
+  Gatos      4  2  1  1  0   1
+  Ratos      1  1  0  1  0   0
+  Patos      0  1  0  0  1  -1
+  Linhas ignoradas: 0
+
+P são os pontos; J, os jogos; V, E e D, vitórias, empates e derrotas;
+SG, o saldo de gols (feitos menos sofridos).
+
+  - use uma struct Time para cada linha da tabela;
+  - o modelo das linhas é "%-10s%2d%3d%3d%3d%3d%4d\n";
+  - ignore as linhas que não tiverem 5 partes, o "x" no meio e gols
+    válidos (inteiros, a partir de zero), ou em que um time joga contra
+    ele mesmo;
+  - separe em funções: uma lê a linha, uma registra o jogo e outra
+    ordena.

@@ -1,0 +1,3 @@
+É o novoContador da aula, com um texto no retorno:
+fmt.Sprintf("%s%03d", letra, total). Cada chamada de novaFila cria uma
+variável total separada.

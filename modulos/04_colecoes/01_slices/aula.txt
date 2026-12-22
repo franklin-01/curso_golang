@@ -1,0 +1,126 @@
+AULA 04/01 - LISTAS COM SLICES
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Guardar vários valores do mesmo tipo e percorrê-los.
+
+O PROBLEMA
+------------------------------------------------------------------------
+
+Para guardar 30 notas, ninguém quer criar nota1, nota2... até nota30.
+Um SLICE é uma lista: uma variável com muitos valores do mesmo tipo.
+
+  notas := []float64{7.5, 8, 6}
+  nomes := []string{"Ana", "Rui", "Bia"}
+
+O tipo é [] seguido do tipo dos itens.
+
+ÍNDICES
+------------------------------------------------------------------------
+
+Cada item tem uma posição, o ÍNDICE, que começa em ZERO:
+
+  nomes[0]                 // Ana
+  nomes[2]                 // Bia
+  nomes[1] = "Leo"         // troca o segundo item
+  len(nomes)               // 3, a quantidade de itens
+  nomes[len(nomes)-1]      // o ultimo item
+
+Usar um índice que não existe para o programa:
+
+  panic: runtime error: index out of range [3] with length 3
+
+PERCORRER COM RANGE
+------------------------------------------------------------------------
+
+  for i, nome := range nomes {
+      fmt.Println(i, nome)
+  }
+
+A cada volta, i recebe o índice e nome recebe uma CÓPIA do valor. Se
+não precisar de um deles:
+
+  for _, nome := range nomes {      // so o valor
+  for i := range nomes {            // so o indice
+
+Como nome é uma cópia, para mudar o item use o índice:
+
+  for i := range notas {
+      notas[i] += 1
+  }
+
+ACRESCENTAR ITENS
+------------------------------------------------------------------------
+
+  var numeros []int                 // slice vazio
+  numeros = append(numeros, 10)
+  numeros = append(numeros, 20, 30)
+  fmt.Println(numeros)              // [10 20 30]
+
+O append devolve o slice atualizado. É preciso guardar a resposta na
+mesma variável.
+
+Um slice criado com var e sem valor vale nil, tem len 0 e já aceita
+append. Não é preciso preparar nada.
+
+A RECEITA DO FILTRO
+------------------------------------------------------------------------
+
+Criar um slice novo só com parte dos itens é muito comum:
+
+  func positivos(numeros []int) []int {
+      var resultado []int
+      for _, n := range numeros {
+          if n > 0 {
+              resultado = append(resultado, n)
+          }
+      }
+      return resultado
+  }
+
+LER UMA LISTA
+------------------------------------------------------------------------
+
+  var n int
+  fmt.Scan(&n)
+  var notas []float64
+  for range n {
+      var nota float64
+      fmt.Scan(&nota)
+      notas = append(notas, nota)
+  }
+
+E OS ARRAYS?
+------------------------------------------------------------------------
+
+  var dias [7]string
+
+O ARRAY tem tamanho fixo, que faz parte do tipo. Ele é copiado inteiro
+ao ser passado para uma função. No dia a dia, usamos quase sempre
+slices. Por trás de cada slice, há um array que guarda os dados.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/notas.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  index out of range
+      O último índice é len(s)-1. Confira a condição do for, ou use
+      range, que nunca passa do limite.
+
+  append(numeros, 1) (value of type []int) is not used
+      Faltou guardar: numeros = append(numeros, 1)
+
+  O range não muda os itens
+      Você mudou a cópia. Use o índice: s[i] = ...
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 04/01
+  ./curso abrir 04/01/1

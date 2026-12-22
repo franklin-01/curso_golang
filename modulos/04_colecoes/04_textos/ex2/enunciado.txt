@@ -1,0 +1,17 @@
+EXERCÍCIO 04/04/2 - RAIO X DE UMA PALAVRA
+========================================================================
+
+Crie main.go na pasta ex2 com a função:
+
+  analisar(texto string) (letras, digitos, vogais int)
+
+As vogais são a, e, i, o, u, maiúsculas ou minúsculas, sem acento. Uma
+vogal também conta como letra. A main lê uma palavra e mostra:
+
+  Palavra: Golang2026
+  Caracteres: 10
+  Letras: 6
+  Digitos: 4
+  Vogais: 2
+
+Os caracteres devem ser contados certo, mesmo com acentos.

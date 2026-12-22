@@ -1,0 +1,25 @@
+EXERCÍCIO 03/02/4 - CRONÔMETRO
+========================================================================
+
+REVISA: 01/04 (/ e %), 02/01 (if), 02/03 (for), 02/04 (sentinela)
+
+Crie main.go na pasta ex4 com:
+
+  separar(total int) (h, m, s int, ok bool)
+      divide um total de segundos em horas, minutos e segundos; ok é
+      false se o total for negativo
+  formatar(total int) string
+      devolve o tempo como "02:36:24", ou "tempo invalido"
+
+A main lê os tempos das voltas de um corredor, em segundos, até ser
+digitado 0. Mostra cada volta e, no fim, o total. Voltas inválidas
+aparecem, mas não entram no total:
+
+  Volta: 95
+  Volta 1: 00:01:35
+  Volta: -4
+  Volta 2: tempo invalido
+  Volta: 3600
+  Volta 3: 01:00:00
+  Volta: 0
+  Total: 01:01:35

@@ -1,0 +1,22 @@
+EXERCÍCIO 04/01/3 - EXTREMOS E POSIÇÕES
+========================================================================
+
+REVISA: 03/02 (vários retornos e ok), range com índice
+
+Crie main.go na pasta ex3 com:
+
+  extremos(numeros []int) (menor, maior int, ok bool)
+      ok é false quando a lista está vazia
+  posicao(numeros []int, procurado int) int
+      o índice da PRIMEIRA vez que ele aparece, ou -1
+
+A main lê uma quantidade, os números e um número a procurar:
+
+  Quantidade: 4
+  Numeros: 7 3 9 3
+  Procurar: 3
+  Menor: 3
+  Maior: 9
+  Posicao: 1
+
+Com quantidade 0, mostre só "Lista vazia", sem pedir mais nada.

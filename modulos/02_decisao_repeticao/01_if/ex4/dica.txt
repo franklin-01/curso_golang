@@ -1,0 +1,3 @@
+Crie desconto := 0.0 antes do if. Para o frete, crie uma variável que
+começa com o valor da constante e vira 0 se a compra merecer. 5% de um
+valor é valor * 0.05.

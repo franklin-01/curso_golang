@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head><meta charset="utf-8"><title>Festa</title></head>
+<body>
+  <h1>Convidados</h1>
+  <ul>{{range .Lista}}<li>{{.Nome}} ({{.Pessoas}})</li>{{else}}<li>Ninguem ainda.</li>{{end}}</ul>
+  <form method="post" action="/convidados">
+    <p><label>Nome <input name="nome" value="{{.Form.Nome}}"></label> {{.Form.Erros.nome}}</p>
+    <p><label>Pessoas <input name="pessoas" value="{{.Form.Pessoas}}"></label> {{.Form.Erros.pessoas}}</p>
+    <button>Confirmar</button>
+  </form>
+</body>
+</html>

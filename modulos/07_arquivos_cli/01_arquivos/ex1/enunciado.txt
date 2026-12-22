@@ -1,0 +1,16 @@
+EXERCÍCIO 07/01/1 - LER UM POEMA
+========================================================================
+
+O programa lê poema.txt e mostra o conteúdo, mas ignora o erro. Faça
+duas mudanças:
+
+1. Se a leitura falhar, mostre "Erro: " e o erro, e termine.
+2. No fim, mostre a quantidade de linhas do arquivo.
+
+  O gopher acorda cedo,
+  compila sem reclamar,
+  e guarda no disco o segredo
+  que amanha vai recordar.
+  Linhas: 4
+
+Para testar o erro, execute o programa em uma pasta sem o poema.

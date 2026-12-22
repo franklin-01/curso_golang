@@ -1,0 +1,132 @@
+AULA 05/01 - STRUCTS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Juntar dados que pertencem à mesma coisa em um tipo criado por você.
+
+O PROBLEMA
+------------------------------------------------------------------------
+
+No desafio 04/01/5, usamos um slice de nomes e outro de vendas. Se um
+deles for ordenado, os dados se misturam. O ideal é manter juntos o
+nome e a venda de cada pessoa. Para isso existe a STRUCT:
+
+  type Produto struct {
+      Nome       string
+      Preco      float64
+      Quantidade int
+  }
+
+Isso cria um TIPO novo, chamado Produto, com três CAMPOS. É um molde:
+nenhum produto existe ainda. O type costuma ficar fora das funções.
+
+CRIAR E USAR
+------------------------------------------------------------------------
+
+  p := Produto{Nome: "Cafe", Preco: 15.5, Quantidade: 2}
+
+  fmt.Println(p.Nome)          // Cafe
+  p.Quantidade = 5             // muda um campo
+  total := p.Preco * float64(p.Quantidade)
+
+Campos não informados ficam com o valor zero. var p Produto cria um
+produto com todos os campos zerados.
+
+Os nomes começam com maiúscula por um motivo que veremos no módulo 06.
+Por enquanto, use sempre maiúscula no tipo e nos campos.
+
+MOSTRAR
+------------------------------------------------------------------------
+
+  fmt.Printf("%v\n", p)       // {Cafe 15.5 5}
+  fmt.Printf("%+v\n", p)      // {Nome:Cafe Preco:15.5 Quantidade:5}
+
+O %+v é ótimo para depurar.
+
+COPIAR E COMPARAR
+------------------------------------------------------------------------
+
+Atribuir uma struct COPIA todos os campos:
+
+  q := p
+  q.Nome = "Cha"               // p.Nome continua "Cafe"
+
+Duas structs são iguais (==) quando todos os campos são iguais. Isso só
+funciona se nenhum campo for slice, map ou função.
+
+STRUCTS E FUNÇÕES
+------------------------------------------------------------------------
+
+  func valorTotal(p Produto) float64 {
+      return p.Preco * float64(p.Quantidade)
+  }
+
+É comum ter uma função que cria a struct já conferindo os dados. O nome
+costuma começar com Novo (ou New, em inglês):
+
+  func NovoProduto(nome string, preco float64) (Produto, bool) {
+      if nome == "" || preco < 0 {
+          return Produto{}, false
+      }
+      return Produto{Nome: nome, Preco: preco}, true
+  }
+
+MUITAS STRUCTS
+------------------------------------------------------------------------
+
+  produtos := []Produto{
+      {Nome: "Cafe", Preco: 15.5},
+      {Nome: "Pao", Preco: 8},
+  }
+
+  for _, p := range produtos {
+      fmt.Println(p.Nome, p.Preco)
+  }
+
+Lembre-se: p é uma cópia. Para mudar os itens, use o índice:
+
+  produtos[0].Preco = 16
+  for i := range produtos {
+      produtos[i].Preco *= 1.10
+  }
+
+Ordenar por um campo:
+
+  slices.SortFunc(produtos, func(a, b Produto) int {
+      return strings.Compare(a.Nome, b.Nome)
+  })
+
+Para números, cmp.Compare(a.Preco, b.Preco), do pacote cmp.
+
+Um map também guarda structs: map[string]Produto. Mas não dá para mudar
+só um campo dentro dele; tire, mude e guarde de volta:
+
+  p := m["cafe"]
+  p.Preco = 20
+  m["cafe"] = p
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/filmes.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  p.nome undefined (type Produto has no field or method nome, ...)
+      Maiúsculas importam: o campo é Nome.
+
+  cannot assign to struct field m["cafe"].Preco in map
+      Use uma variável intermediária, como mostrado acima.
+
+  syntax error: unexpected newline in composite literal; possibly
+  missing comma or }
+      Falta a vírgula depois do último campo ou item.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 05/01
+  ./curso abrir 05/01/1

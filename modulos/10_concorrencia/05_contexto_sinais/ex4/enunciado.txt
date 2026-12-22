@@ -1,0 +1,27 @@
+EXERCÍCIO 10/05/4 - CONTINUAR DE ONDE PAROU
+========================================================================
+
+REVISA: 07/02 (JSON), 07/04 (flag.Duration), 06/02 (erros), sinais
+
+Crie main.go na pasta ex4: uma contagem que sobrevive ao Ctrl+C.
+
+  $ ./contagem -ate 5 -intervalo 1s
+  1
+  2
+  ^C
+  Pausado em 2
+  $ ./contagem -ate 5 -intervalo 1s
+  3
+  4
+  5
+  Terminado
+
+  - cada número aparece depois de um intervalo. O padrão é 1s;
+  - com SIGINT ou SIGTERM, grava em progresso.json {"atual": 2}, mostra
+    "Pausado em 2" e sai com código 0, na hora, sem esperar o intervalo;
+  - ao começar, continua do que está em progresso.json;
+  - ao terminar, apaga o progresso.json;
+  - -ate é obrigatório: menor que 1, "Erro: -ate deve ser maior que
+    zero", código 2;
+  - progresso.json corrompido: "Erro: " e o erro, código 1, sem apagar o
+    arquivo.

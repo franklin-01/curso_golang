@@ -1,0 +1,18 @@
+EXERCÍCIO 01/04/3 - MÉDIA DO ALUNO
+========================================================================
+
+REVISA: 01/02 (constantes), 01/03 (conversão)
+
+Crie na pasta ex3 um programa com:
+
+  - as variáveis nota1 := 7 e nota2 := 8, do tipo int;
+  - a constante minima, com o valor 7.
+
+O programa deve calcular a média e mostrar:
+
+  Media: 7.5
+  Aprovado: true
+  Media sem casas decimais: 7
+
+"Aprovado" é o resultado de uma comparação: a média é maior ou igual à
+mínima?

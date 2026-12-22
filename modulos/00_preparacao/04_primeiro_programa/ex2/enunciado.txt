@@ -1,0 +1,10 @@
+EXERCÍCIO 00/04/2 - DO ZERO
+========================================================================
+
+Na pasta ex2 não há nenhum programa. Crie o arquivo main.go e escreva,
+sem copiar, um programa completo que mostre estas duas linhas:
+
+  Estou aprendendo Go
+  no Linux
+
+Tente lembrar as partes do programa antes de voltar à aula.

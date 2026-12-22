@@ -1,0 +1,29 @@
+EXERCÍCIO 07/02/4 - DE PLANILHA PARA JSON
+========================================================================
+
+REVISA: 04/02 (SortFunc), 04/03 (map), 05/04 (composição), 06/01 (erros
+        com o número da linha)
+
+Planilhas costumam exportar dados em CSV, com separadores. O arquivo
+vendas.csv usa ponto e vírgula, e a primeira linha é o cabeçalho.
+
+Crie main.go na pasta ex4, que lê vendas.csv e grava vendas.json,
+agrupado por vendedor, em ordem alfabética, com recuo de 2 espaços:
+
+  [
+    {
+      "vendedor": "Ana",
+      "total": 350,
+      "itens": [
+        {
+          "produto": "mesa",
+          "valor": 300
+        },
+        ...
+
+Os itens ficam na ordem do arquivo. Na tela, mostre: Vendedores: 2
+
+Uma linha errada interrompe tudo, sem gravar o JSON. As mensagens:
+
+  Erro: linha 3: formato invalido
+  Erro: linha 3: valor invalido: "abc"

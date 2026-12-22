@@ -1,0 +1,148 @@
+AULA 06/03 - PACOTES
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Dividir um programa em vários arquivos e pastas, cada um com a sua
+responsabilidade.
+
+VÁRIOS ARQUIVOS, UM PACOTE
+------------------------------------------------------------------------
+
+Um programa pode ter vários arquivos na mesma pasta. Se todos começam
+com package main, eles se enxergam, como se fossem um só:
+
+  loja/
+    main.go          package main
+    carrinho.go      package main
+
+Agora, go run main.go não basta: ele compila só aquele arquivo. Use a
+PASTA inteira:
+
+  $ go run .
+  $ go build -o loja .
+
+CRIAR UM PACOTE
+------------------------------------------------------------------------
+
+Cada pasta é um pacote. Este programa tem dois:
+
+  loja/
+    go.mod
+    main.go              package main
+    preco/
+      preco.go           package preco
+
+O arquivo preco/preco.go:
+
+  // Package preco calcula descontos.
+  package preco
+
+  // ComDesconto tira um percentual do valor.
+  func ComDesconto(valor, percentual float64) float64 {
+      return valor - valor*percentual/100
+  }
+
+E a main o importa pelo caminho: o nome do módulo, uma barra e a pasta.
+
+  import (
+      "fmt"
+
+      "loja/preco"
+  )
+
+  func main() {
+      fmt.Println(preco.ComDesconto(200, 10))
+  }
+
+O nome do módulo está na primeira linha do go.mod: module loja. Nos
+exercícios deste tópico, o go.mod já vem pronto. O próximo tópico
+mostra como criá-lo.
+
+MAIÚSCULA É PÚBLICO
+------------------------------------------------------------------------
+
+Este é o motivo das maiúsculas que usamos desde o módulo 05:
+
+  ComDesconto     começa com maiúscula: visível fora do pacote
+  calcular        começa com minúscula: só dentro do pacote
+
+Vale para funções, tipos, campos, métodos, variáveis e constantes. O
+que é visível se diz EXPORTADO.
+
+Exporte o mínimo. O que é interno pode mudar à vontade; o que é público
+vira uma promessa para quem usa.
+
+PROTEGER OS CAMPOS
+------------------------------------------------------------------------
+
+  package conta
+
+  type Conta struct {
+      Dono  string
+      saldo int          // ninguem de fora mexe
+  }
+
+  func Nova(dono string) *Conta {
+      return &Conta{Dono: dono}
+  }
+
+  func (c *Conta) Saldo() int { return c.saldo }
+
+Fora do pacote, c.saldo = 1000 nem compila. As regras ficam garantidas.
+
+BONS NOMES
+------------------------------------------------------------------------
+
+  - curtos, em minúsculas, sem _ : preco, estoque, relatorio;
+  - quem lê vê pacote.Nome: prefira conta.Nova a conta.NovaConta;
+  - evite nomes vagos, como util ou coisas.
+
+COMO DIVIDIR
+------------------------------------------------------------------------
+
+  main           lê os dados, chama os pacotes, mostra o resultado
+  os outros      cada um cuida de um assunto, sem Println nem Scan
+
+Um pacote não pode importar quem o importa: se preco importa estoque,
+estoque não pode importar preco. O Go recusa com "import cycle not
+allowed". Quando isso acontecer, mova a parte comum para um terceiro
+pacote.
+
+PASTA INTERNAL
+------------------------------------------------------------------------
+
+Um pacote dentro de uma pasta chamada internal só pode ser importado
+por código que esteja na pasta que contém a internal. É o lugar para o
+que não é da conta de mais ninguém:
+
+  loja/internal/desconto      só o módulo loja pode usar
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/loja. Entre na pasta e execute go run .
+Depois, tente usar na main algo que começa com minúscula.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  undefined: preco.calcular
+  ou name calcular not exported by package preco
+      O nome começa com minúscula.
+
+  package preco is not in std
+      O caminho do import não começa com o nome do módulo.
+
+  found packages preco (a.go) and outro (b.go) in ...
+      Há dois pacotes diferentes na mesma pasta.
+
+  undefined: somar, mas a função existe em outro arquivo
+      Você usou go run main.go. Use go run .
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 06/03
+  ./curso abrir 06/03/1

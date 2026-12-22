@@ -1,0 +1,26 @@
+EXERCÍCIO 09/01/5 - DESAFIO: PRIMEIRO O TESTE
+========================================================================
+
+REVISA: 05/03 (métodos), 06/02 (sentinelas), 06/03 (pacotes)
+
+Você vai criar o código E os testes, começando pelos testes. O go.mod
+(module cofrinho) já existe na pasta ex5. Um cofrinho tem uma meta:
+
+  Novo(meta int) *Cofrinho
+  (c *Cofrinho) Guardar(valor int) error     valor menor que 1:
+                                             ErrValor; quebrado:
+                                             ErrQuebrado
+  (c *Cofrinho) Total() int
+  (c *Cofrinho) Falta() int                  quanto falta para a meta;
+                                             nunca é negativo
+  (c *Cofrinho) Quebrar() (int, error)       devolve o total, que passa
+                                             a ser 0. Só pode ser
+                                             quebrado uma vez: depois,
+                                             ErrQuebrado
+
+Faça o ciclo da aula para cada regra: teste, código, melhoria. Os
+arquivos são cofrinho.go e cofrinho_test.go, este no pacote
+cofrinho_test, com pelo menos 6 testes.
+
+O corretor executa os seus testes com OUTRA solução. Por isso, teste só
+o que está escrito aqui.

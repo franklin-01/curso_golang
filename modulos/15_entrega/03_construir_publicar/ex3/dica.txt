@@ -1,0 +1,3 @@
+O modelo está na aula. Se você tem o systemd, confira a unidade com
+systemd-analyze verify ./loja.service. Ele vai reclamar do executável,
+que não existe no seu computador, e só disso.

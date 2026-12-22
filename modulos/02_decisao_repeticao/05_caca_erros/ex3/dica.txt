@@ -1,0 +1,2 @@
+%s é para texto, %d para int e %.1f para float64. O sinal de % na tela
+se escreve %%. Guarde os avisos ANTES de corrigir.

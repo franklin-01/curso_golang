@@ -1,0 +1,78 @@
+PROJETO 15 - PUBLICAR A APLICAÇÃO
+========================================================================
+
+REVISA: 13/projeto (mural com contas), módulo 15
+
+O mural do módulo 13 vai para o ar. Comece por uma cópia dele (os
+pacotes contas, banco, mural e web), e use o que você escreveu nos
+exercícios deste módulo. As páginas não mudam. O go.mod (module
+exemplo.com/mural) já existe.
+
+A CONFIGURAÇÃO
+------------------------------------------------------------------------
+
+As opções dão lugar ao ambiente:
+
+  MURAL_BANCO           obrigatória
+  MURAL_ENDERECO        padrão localhost:8080
+  MURAL_HTTPS           padrão false: o visitante usa HTTPS
+  MURAL_PROXY           padrão false: há um intermediário na frente
+  MURAL_NIVEL           padrão info
+  MURAL_ESPERA          padrão 0s: entre o sinal e o fechamento da porta
+  MURAL_COPIAS          a pasta das cópias; vazia, não há cópias
+                        sozinhas
+  MURAL_COPIAS_CADA     padrão 24h
+  MURAL_COPIAS_MANTER   padrão 7
+
+Todos os erros aparecem de uma vez.
+
+OS COMANDOS
+------------------------------------------------------------------------
+
+  ./mural                  o servidor
+  ./mural versao           a versão, como no exercício 15/03/1
+  ./mural admin NOME       como a opção -admin de antes
+  ./mural copiar PASTA     faz uma cópia do banco, mesmo com o servidor
+                           no ar, e mostra o caminho dela
+
+Os erros vão para o stderr, com Erro: na frente, e o código 1. Um
+comando desconhecido também.
+
+O SERVIDOR
+------------------------------------------------------------------------
+
+  - registros em JSON, no stderr. Uma linha por pedido, com pedido (o
+    código), metodo, rota, caminho, status e ms; o código volta no
+    cabeçalho X-Request-ID. Os erros do banco têm o mesmo código. Nada
+    de senhas nem de códigos de sessão;
+  - com MURAL_PROXY=true, o IP que conta para as senhas erradas é o
+    último do cabeçalho X-Forwarded-For. Sem ela, o cabeçalho é
+    ignorado. Por quê? Pense no que aconteceria nos dois casos errados;
+  - GET /vivo e GET /pronto, como no exercício 15/02/1. Pronto confere o
+    banco;
+  - as cópias e a limpeza das sessões vencidas são tarefas de fundo;
+  - o encerramento, na ordem da aula 15/02, com o código 0.
+
+A ENTREGA
+------------------------------------------------------------------------
+
+  construir.sh             ./construir.sh 1.0.0 confere, testa e cria
+                           dist/mural-1.0.0-linux-amd64, o mesmo para
+                           arm64, e dist/SHA256SUMS
+  implantacao/mural.service, mural.env e Caddyfile
+  leia.txt                 como construir, instalar, ver os registros,
+                           publicar uma versão nova, voltar à anterior,
+                           copiar e RECUPERAR o banco. Escreva para
+                           alguém que nunca viu o projeto, às 3 da manhã
+
+  - pelo menos 25 testes, com 60% de cobertura nos pacotes web e banco;
+  - formatado e aprovado pelo go vet.
+
+A primeira construção para arm64 demora um pouco: o SQLite inteiro é
+compilado.
+
+SE VOCÊ TEM UM SERVIDOR
+------------------------------------------------------------------------
+
+Siga o seu próprio leia.txt, sem consultar mais nada. O que faltar,
+corrija nele.

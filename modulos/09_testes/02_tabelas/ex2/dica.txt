@@ -1,0 +1,3 @@
+slices.Equal compara as listas, mas considera nil e vazio iguais: para a
+última regra, confira r == nil. Para "não muda", guarde a lista em uma
+variável, chame Limpar e veja se ela continua como era.

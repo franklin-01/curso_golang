@@ -1,0 +1,2 @@
+Dentro do switch, use = e não := para guardar a resposta de pontuar.
+Senão, o sombreamento faz os valores novos se perderem.

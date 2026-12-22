@@ -1,0 +1,66 @@
+REVISÃO DO MÓDULO 08
+========================================================================
+
+Responda sem consultar as aulas. Depois confira.
+
+PERGUNTAS
+------------------------------------------------------------------------
+
+  1. O que um tipo precisa fazer para satisfazer uma interface?
+  2. Por que as interfaces pequenas são melhores?
+  3. Quem deve declarar a interface: quem oferece ou quem usa?
+  4. O método tem receptor (c *Cartao). Um valor Cartao satisfaz a
+     interface? E um *Cartao?
+  5. Cite três coisas que são um io.Writer.
+  6. Como testar uma função que recebe um io.Reader sem criar arquivo?
+  7. Qual é a diferença entre v.(int) e n, ok := v.(int)?
+  8. O que é um type switch?
+  9. O que toda função recursiva precisa ter?
+ 10. O que significa [T comparable]?
+ 11. Quando usar generics, e quando usar uma interface?
+
+DESCUBRA O RESULTADO (sem executar)
+------------------------------------------------------------------------
+
+  type Som interface{ Som() string }
+  type Gato struct{}
+  func (Gato) Som() string { return "miau" }
+
+  func tipo(v any) string {
+      switch x := v.(type) {
+      case int:
+          return fmt.Sprint("int ", x+1)
+      case Som:
+          return x.Som()
+      }
+      return "outro"
+  }
+
+  fmt.Println(tipo(1), tipo(Gato{}), tipo("Gato"))
+
+EU CONSIGO...
+------------------------------------------------------------------------
+
+  [ ] criar uma interface e dois tipos que a satisfazem
+  [ ] trocar uma parte do programa sem mexer no resto
+  [ ] escrever uma função que grava em qualquer io.Writer
+  [ ] escrever um tipo genérico, como uma pilha de qualquer coisa
+
+RESPOSTAS
+------------------------------------------------------------------------
+
+  1. Ter todos os métodos dela. Não é preciso declarar nada.
+  2. São mais fáceis de satisfazer, de entender e de imitar em testes.
+  3. Em geral, quem usa: ele sabe de quais métodos precisa.
+  4. O valor, não; o ponteiro, sim.
+  5. os.Stdout, um arquivo aberto, um strings.Builder, um bytes.Buffer.
+  6. Com strings.NewReader("texto").
+  7. A primeira causa um panic se o tipo for outro; a segunda avisa com
+     ok = false.
+  8. Um switch que escolhe conforme o tipo guardado na interface.
+  9. Um caso que termina sem chamar a si mesma.
+ 10. T pode ser qualquer tipo que aceite == e !=.
+ 11. Generics: a mesma lógica para tipos diferentes. Interface:
+     comportamentos diferentes com os mesmos métodos.
+
+  Resultado do programa: int 2 miau outro

@@ -1,0 +1,14 @@
+EXERCÍCIO 02/03/3 - SOMA DOS PARES
+========================================================================
+
+REVISA: 02/01 (if), acumulador e contador
+
+Leia um número n. Percorra os números de 1 até n e mostre a soma dos
+pares, quantos pares há e a soma dos ímpares:
+
+  Numero: 10
+  Soma dos pares: 30
+  Quantidade de pares: 5
+  Soma dos impares: 25
+
+Use um laço só.

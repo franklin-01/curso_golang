@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head><meta charset="utf-8"><title>Nova enquete</title></head>
+<body>
+  <h1>Nova enquete</h1>
+  {{with .Erro}}<p class="erro">{{.}}</p>{{end}}
+  <form method="post" action="/enquetes">
+    <p><label>Pergunta <input name="pergunta" value="{{.Pergunta}}"></label></p>
+    <p><label>Opcoes, uma por linha<br>
+      <textarea name="opcoes" rows="6">{{.Opcoes}}</textarea></label></p>
+    <button>Criar</button>
+  </form>
+</body>
+</html>

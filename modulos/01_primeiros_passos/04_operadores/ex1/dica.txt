@@ -1,0 +1,1 @@
+Multiplicação é * . No perímetro, a soma vem primeiro: use parênteses.

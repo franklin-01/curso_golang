@@ -1,0 +1,3 @@
+Faça uma medida de cada vez: leia, converta, mostre e teste. Só então
+passe para a próxima. Uma linha de saída pode ser assim:
+fmt.Printf("Distancia: %.2f km = %.2f mi\n", km, milhas)

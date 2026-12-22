@@ -1,0 +1,3 @@
+Dentro de app: go mod init exemplo.com/app; escreva o main.go com o
+import "exemplo.com/texto"; depois, go mod edit -replace
+exemplo.com/texto=../texto e go mod tidy. Execute com go run .

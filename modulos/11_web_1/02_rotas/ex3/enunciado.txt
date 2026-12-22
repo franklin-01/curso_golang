@@ -1,0 +1,19 @@
+EXERCÍCIO 11/02/3 - OFICINA DE TEXTOS
+========================================================================
+
+REVISA: 08/02 (Reader e Writer), 11/01 (cabeçalhos), corpo, 11/02
+
+Crie main.go na pasta ex3, com rotas() http.Handler:
+
+  POST /contar        o corpo é um texto. Responde:
+                        linhas: 2
+                        palavras: 5
+  POST /maiusculas    devolve o texto em maiúsculas, com o Content-Type
+                      text/plain; charset=utf-8
+
+  - o corpo pode ter até 1000 bytes. Acima disso: 413 e "texto grande
+    demais";
+  - um corpo vazio dá 400 e "texto vazio";
+  - os dois handlers usam a mesma função para ler o corpo.
+
+Experimente: curl --data-binary @main.go http://localhost:8080/contar

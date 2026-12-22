@@ -1,0 +1,2 @@
+O método: func (r relogioFixo) Agora() time.Time { return r.hora }. Cada
+abertura e cada fechamento pede dois casos, como 08:59 e 09:00.

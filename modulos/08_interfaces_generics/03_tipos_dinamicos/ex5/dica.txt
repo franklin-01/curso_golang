@@ -1,0 +1,3 @@
+Uma função lerParte(partes []string) (Expr, []string, error) lê UMA
+expressão do começo da lista e devolve o que sobrou. Para uma operação,
+ela chama a si mesma duas vezes. O caso base é o número ou a variável.

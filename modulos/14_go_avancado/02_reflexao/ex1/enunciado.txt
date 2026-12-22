@@ -1,0 +1,23 @@
+EXERCÍCIO 14/02/1 - DESCREVA QUALQUER VALOR
+========================================================================
+
+Complete descrever.go:
+
+  Descrever(v any) string
+
+  42                       int 42
+  "oi"                     string "oi"
+  true                     bool true
+  []int{1, 2}              []int com 2 itens
+  map[string]int{"a": 1}   map[string]int com 1 itens
+  Livro{"Go", 200}         descrever.Livro {Titulo: string "Go",
+                           Paginas: int 200}, em uma linha só
+  &Livro{...}              *descrever.Livro -> e a descrição do valor
+  (*Livro)(nil)            *descrever.Livro nil
+  nil                      nil
+  outros                   só o tipo: chan int
+
+  - vale o Kind, com o nome do tipo: type Reais int aparece como
+    descrever.Reais 5;
+  - campos não exportados são ignorados;
+  - as structs podem ter outras structs e ponteiros dentro.

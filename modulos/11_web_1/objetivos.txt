@@ -1,0 +1,35 @@
+MÓDULO 11 - WEB I
+========================================================================
+
+Duração: 4 dias de estudo.
+
+Ao terminar, você será capaz de:
+
+  - explicar o que acontece entre o navegador e o servidor;
+  - criar um servidor web só com a biblioteca padrão;
+  - escolher a resposta conforme o endereço e o método;
+  - montar páginas HTML com dados, de forma segura;
+  - receber formulários e mostrar os erros de preenchimento.
+
+Tópicos:
+
+  01  Servidor HTTP
+  02  Rotas e pedidos
+  03  Páginas com templates
+  04  Formulários
+  Projeto: mural de recados
+
+O QUE VOCÊ PRECISA
+------------------------------------------------------------------------
+
+  - um navegador;
+  - o comando curl. Para instalar: sudo apt install curl
+
+Não é um curso de HTML: as páginas são simples, e cada marcação nova é
+explicada. O que importa aqui é o programa que as produz.
+
+Cada exercício já vem com o seu go.mod. Crie só os arquivos pedidos.
+
+O corretor testa os seus servidores de dois jeitos: chamando as suas
+funções direto, sem rede, e executando o programa de verdade em uma
+porta livre.

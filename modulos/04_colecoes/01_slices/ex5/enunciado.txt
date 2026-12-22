@@ -1,0 +1,32 @@
+EXERCÍCIO 04/01/5 - DESAFIO: GRÁFICO DE VENDAS
+========================================================================
+
+REVISA: módulos 01 a 03 e slices
+
+Crie main.go na pasta ex5. O programa lê vendedores (nome e valor
+vendido, int), até o nome "fim", e guarda os dados em dois slices: um de
+nomes e um de vendas. O item i de um corresponde ao item i do outro.
+
+Depois, mostra um gráfico, em que cada * vale 10, os destaques e o
+total:
+
+  Vendedor: Ana 55
+  Vendedor: Rui 30
+  Vendedor: Bia 82
+  Vendedor: fim
+  Ana       ***** 55
+  Rui       *** 30
+  Bia       ******** 82
+  Total: 167
+  Melhor: Bia
+  Abaixo da media: Ana Rui
+
+Crie pelo menos estas funções:
+
+  barra(valor int) string                   um * a cada 10 completos
+  indiceDoMaior(valores []int) int          -1 se a lista for vazia
+  total(valores []int) int
+
+O nome ocupa 10 posições. Sem vendedores, mostre: Nenhuma venda
+Se ninguém ficou abaixo da média, a última linha é:
+Abaixo da media: ninguem

@@ -1,0 +1,3 @@
+As aspas de "DA CASA" precisam de uma barra invertida antes de cada
+uma. Linha em branco é fmt.Println() vazio. A linha do suco fica
+"Suco\t7".

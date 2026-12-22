@@ -1,0 +1,3 @@
+Percorra com range e use unicode.IsLetter e unicode.IsDigit. Para as
+vogais, strings.ContainsRune("aeiouAEIOU", r) responde de uma vez; um
+switch também serve.

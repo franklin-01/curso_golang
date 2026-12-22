@@ -1,0 +1,29 @@
+EXERCÍCIO 01/02/5 - DESAFIO: PLACAR
+========================================================================
+
+REVISA: módulo 00, 01/01 e tudo o que foi visto nesta aula
+
+Crie na pasta ex5 um programa que narra um jogo:
+
+  === CAMPEONATO GO ===
+
+  Inicio
+  Gatos 0 x 0 Cachorros
+
+  Primeiro tempo
+  Gatos 1 x 0 Cachorros
+
+  Segundo tempo
+  Gatos 1 x 2 Cachorros
+
+  Troca de campo!
+  Cachorros 2 x 1 Gatos
+
+Regras:
+
+  - o nome do campeonato é uma constante;
+  - os times e os gols são variáveis; os gols começam com o valor zero;
+  - as linhas de placar só mostram variáveis e o texto "x";
+  - na troca de campo, troque os times e os gols de lugar, e use a
+    MESMA instrução das outras linhas de placar;
+  - escreva cada passo como comentário e formate com gofmt.

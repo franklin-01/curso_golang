@@ -1,0 +1,3 @@
+os.ReadFile resolve: bytes é len(dados); linhas, strings.Count(texto,
+"\n"); palavras, len(strings.Fields(texto)). Uma variável lembra se
+houve falha, e o os.Exit(1) fica só no fim.

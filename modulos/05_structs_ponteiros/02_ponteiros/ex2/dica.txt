@@ -1,0 +1,2 @@
+A troca é *a, *b = *b, *a. Em zerar, confira n == nil antes de usar *n.
+A main pode chamar zerar(nil).

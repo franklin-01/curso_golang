@@ -1,0 +1,2 @@
+Privado é começar com minúscula: senha, aberto, itens. As sentinelas
+ErrSenha e ErrFechado são públicas, para que a main possa comparar.

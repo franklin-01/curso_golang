@@ -1,0 +1,131 @@
+AULA 08/01 - INTERFACES
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Escrever funções que aceitam qualquer tipo que saiba fazer algo.
+
+O PROBLEMA
+------------------------------------------------------------------------
+
+Uma loja aceita dinheiro, cartão e vale. Sem interfaces, a função de
+pagamento vira um switch que cresce a cada novidade:
+
+  switch forma {
+  case "dinheiro": ...
+  case "cartao":   ...
+  }
+
+Mas a loja não precisa saber COMO cada um funciona. Basta que saiba
+PAGAR.
+
+DECLARAR UMA INTERFACE
+------------------------------------------------------------------------
+
+  type Pagador interface {
+      Pagar(valor int) error
+  }
+
+Uma INTERFACE é uma lista de métodos, sem código. É um contrato: "aceito
+qualquer coisa que tenha estes métodos".
+
+  func finalizar(p Pagador, total int) {
+      if err := p.Pagar(total); err != nil {
+          fmt.Println("Recusado:", err)
+          return
+      }
+      fmt.Println("Pago!")
+  }
+
+SATISFAZER UMA INTERFACE
+------------------------------------------------------------------------
+
+  type Vale struct{ Saldo int }
+
+  func (v *Vale) Pagar(valor int) error {
+      if valor > v.Saldo {
+          return errors.New("saldo insuficiente")
+      }
+      v.Saldo -= valor
+      return nil
+  }
+
+  finalizar(&Vale{Saldo: 50}, 30)
+
+Repare: em nenhum lugar está escrito que Vale é um Pagador. Ele TEM os
+métodos, e isso basta. É como uma tomada: qualquer plugue com o formato
+certo encaixa.
+
+A consequência é grande: você pode criar uma interface para tipos que já
+existem, até de pacotes de outras pessoas.
+
+LISTAS MISTURADAS
+------------------------------------------------------------------------
+
+  formas := []Pagador{&Vale{Saldo: 10}, &Cartao{Limite: 500}}
+  for _, f := range formas {
+      f.Pagar(5)          // cada um do seu jeito
+  }
+
+PONTEIRO OU VALOR
+------------------------------------------------------------------------
+
+O método Pagar tem receptor *Vale. Por isso, só o PONTEIRO satisfaz a
+interface: passe &Vale{...}. Se o receptor fosse de valor, os dois
+serviriam.
+
+INTERFACES QUE VOCÊ JÁ USA
+------------------------------------------------------------------------
+
+O tipo error é uma interface da linguagem:
+
+  type error interface {
+      Error() string
+  }
+
+Foi por isso que o ErroCampo do módulo 06 funcionou como erro. E o
+Println procura o método String() por meio de fmt.Stringer.
+
+NIL
+------------------------------------------------------------------------
+
+Uma variável de interface sem nada dentro vale nil. Chamar um método
+dela causa um panic, como em um ponteiro nil.
+
+COMO DESENHAR
+------------------------------------------------------------------------
+
+  - Pequenas: um ou dois métodos. Quanto menor, mais tipos servem.
+  - Declare a interface no pacote que USA, com o que ele precisa.
+  - Não comece por ela. Escreva o código comum; quando surgir a segunda
+    versão, ou a necessidade de testar, crie a interface.
+  - Receba interfaces e devolva tipos concretos.
+  - Com um método só, o nome costuma ser o verbo com -er em inglês
+    (Reader, Writer). Em português: Pagador, Leitor.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/animais. Acrescente um animal novo sem mexer
+na função apresentar.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  cannot use Vale{…} (value of struct type Vale) as Pagador value in
+  argument: Vale does not implement Pagador (method Pagar has pointer
+  receiver)
+      Passe o endereço: &Vale{...}.
+
+  ... does not implement Pagador (missing method Pagar)
+      Falta o método, ou o nome está diferente.
+
+  ... (wrong type for method Pagar)
+      Os parâmetros ou os retornos são diferentes dos da interface.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 08/01
+  ./curso abrir 08/01/1

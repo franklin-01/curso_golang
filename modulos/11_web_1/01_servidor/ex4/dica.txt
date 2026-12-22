@@ -1,0 +1,3 @@
+O endereço é fmt.Sprintf("localhost:%d", *porta). ListenAndServe devolve
+o erro da porta. Para a próxima frase: (n.Add(1) - 1) % total, com um
+atomic.Int64.

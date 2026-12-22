@@ -1,0 +1,14 @@
+EXERCÍCIO 00/02/3 - DO RASCUNHO À VERSÃO FINAL
+========================================================================
+
+REVISA: criar pasta, copiar, renomear, editar
+
+Na pasta ex3 há o arquivo rascunho.txt, com um erro de escrita.
+
+1. Crie a pasta backup.
+2. Copie rascunho.txt para dentro de backup, sem mudar nada.
+3. Renomeie o rascunho.txt da pasta ex3 para final.txt.
+4. Abra final.txt no editor e troque "linguajem" por "linguagem".
+
+No fim, a pasta ex3 não deve mais ter o rascunho.txt; ele só existe
+dentro de backup.

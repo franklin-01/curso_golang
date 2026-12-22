@@ -1,0 +1,21 @@
+EXERCÍCIO 12/01/2 - A BIBLIOTECA
+========================================================================
+
+Escreva biblioteca.sql na pasta ex2, do zero, que nesta ordem:
+
+  1. cria a tabela livros, com as colunas:
+       id        inteiro, chave primária
+       titulo    texto, obrigatório
+       autor     texto, obrigatório
+       ano       inteiro; pode faltar, mas, se houver, é maior que 0
+       paginas   inteiro, obrigatório e maior que 0
+       lido      inteiro, 0 ou 1; o padrão é 0
+     O mesmo autor não pode ter dois livros com o mesmo título;
+  2. inclui quatro livros:
+       Dom Casmurro, de Machado de Assis, 1899, 256 páginas
+       Vidas Secas, de Graciliano Ramos, 1938, 176 páginas
+       Livro dos Dias, de Autor Desconhecido, sem ano, 90 páginas
+       Copo d'agua, de Autor Desconhecido, 2001, 40 páginas
+  3. marca como lidos todos os livros anteriores a 1950;
+  4. aumenta em 10 as páginas do Livro dos Dias;
+  5. apaga os livros com menos de 50 páginas.

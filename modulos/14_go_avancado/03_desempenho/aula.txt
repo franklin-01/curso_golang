@@ -1,0 +1,149 @@
+AULA 14/03 - DESEMPENHO
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Descobrir por que um programa é lento e melhorá-lo, com números na mão.
+
+A ORDEM CERTA
+------------------------------------------------------------------------
+
+  1. Tenha testes. Um programa rápido e errado não serve.
+  2. Meça. O lento quase nunca é o que você imagina.
+  3. Troque o algoritmo: sair de n x n para n vale mais que qualquer
+     truque. Um map no lugar de uma busca em slice; ordenar uma vez, no
+     fim, e não a cada item.
+  4. Reduza as alocações.
+  5. Só então, divida o trabalho entre os processadores.
+  6. Meça de novo. Se não melhorou, desfaça.
+
+E pare quando estiver bom: o código rápido costuma ser mais difícil de
+ler.
+
+PERFIL: ONDE O TEMPO É GASTO
+------------------------------------------------------------------------
+
+  $ go test -run x -bench Contar/slice -cpuprofile cpu.out
+  $ go tool pprof -top cpu.out
+
+      flat  flat%   sum%        cum   cum%
+     1.20s 49.18% 49.18%      2.25s 92.21%  slices.Index[...]
+     0.68s 27.87% 77.05%      0.68s 27.87%  memeqbody
+     0.16s  6.56% 98.77%      2.43s 99.59%  contar.ComSlice
+
+  flat   o tempo gasto na própria função
+  cum    esse tempo, mais o das funções que ela chama
+
+Procure, na coluna cum, a primeira função que é SUA. Depois, veja linha
+por linha:
+
+  $ go tool pprof -list ComSlice cpu.out
+
+E no navegador, com gráficos: go tool pprof -http localhost:9000 cpu.out
+
+Para a memória, troque por -memprofile mem.out, e use a opção
+-sample_index=alloc_space para ver tudo o que foi pedido.
+
+Em um servidor, importe _ "net/http/pprof" e abra /debug/pprof em uma
+porta SÓ para você (localhost), nunca na que os visitantes usam. Ele se
+registra no http.DefaultServeMux.
+
+MEMÓRIA: A PILHA E O HEAP
+------------------------------------------------------------------------
+
+Cada goroutine tem uma PILHA, onde ficam as variáveis das funções.
+Usá-la é quase de graça: some tudo quando a função termina.
+
+O que precisa durar mais vai para o HEAP. Cada pedido, uma ALOCAÇÃO,
+custa ao reservar e, depois, ao COLETOR DE LIXO, que procura o que
+ninguém usa mais. O compilador decide, e conta o porquê:
+
+  $ go build -gcflags=-m
+  ./main.go:12:9: &Livro{...} escapes to heap
+
+Vão para o heap: o que é devolvido por ponteiro, o que é guardado em um
+any, e o que tem um tamanho só conhecido na execução.
+
+COMO ALOCAR MENOS
+------------------------------------------------------------------------
+
+  make([]T, 0, n)            quando sabe o tamanho: evita crescer
+  strings.Builder + Grow     no lugar de s += ... em um laço
+  strconv.AppendInt(b, n, 10)   escreve em um []byte que já existe; o
+                             fmt.Sprintf sempre aloca
+  buf = buf[:0]              reaproveita a memória do slice
+  scanner.Bytes()            não cria uma string por linha; vale só até
+                             o próximo Scan
+  m[string(b)]               procurar com um []byte não aloca
+
+Um teste pode garantir isso:
+
+  n := testing.AllocsPerRun(100, func() { Juntar(lista) })
+
+O sync.Pool guarda objetos temporários para a próxima vez:
+
+  var buffers = sync.Pool{New: func() any { return new(bytes.Buffer) }}
+
+  b := buffers.Get().(*bytes.Buffer)
+  b.Reset()
+  defer buffers.Put(b)
+
+Só vale para objetos grandes e muito usados. Depois do Put, não toque
+mais nele.
+
+O COLETOR
+------------------------------------------------------------------------
+
+  GOMEMLIMIT=200MiB ./programa     tenta ficar abaixo desse total
+  GODEBUG=gctrace=1 ./programa     conta cada coleta
+
+Dentro de um contêiner com memória limitada, defina o GOMEMLIMIT.
+
+DIVIDIR O TRABALHO
+------------------------------------------------------------------------
+
+Para contas pesadas, runtime.GOMAXPROCS(0) goroutines bastam. Dê a cada
+uma um pedaço grande e o seu próprio resultado, e junte no fim: um mutex
+disputado a cada item deixa tudo mais lento que uma goroutine só.
+
+COMPARAR DE VERDADE
+------------------------------------------------------------------------
+
+  $ go test -bench . -count 10 > antes.txt
+    (mude o código)
+  $ go test -bench . -count 10 > depois.txt
+  $ go install golang.org/x/perf/cmd/benchstat@latest
+  $ benchstat antes.txt depois.txt
+
+O benchstat diz se a diferença é real ou só ruído.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo em exemplos/contar tem três versões da mesma função. Antes de
+medir, aposte na ordem:
+
+  go test -bench . -benchmem
+
+Depois, tire um perfil da mais lenta.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  O benchmark ficou rápido demais
+      O trabalho foi feito fora do laço, ou o resultado foi descartado.
+      Use b.Loop.
+
+  O perfil só mostra funções do runtime
+      runtime.mallocgc e gcBgMarkWorker no topo: o problema são as
+      alocações. Tire um perfil de memória.
+
+  Ficou mais lento com goroutines
+      Os pedaços são pequenos demais, ou todas disputam o mesmo mutex.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 14/03
+  ./curso abrir 14/03/1

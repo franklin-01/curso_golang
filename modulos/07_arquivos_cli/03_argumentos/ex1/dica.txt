@@ -1,0 +1,2 @@
+Confira len(os.Args) != 2 antes de usar os.Args[1]. Escreva com
+fmt.Fprintln(os.Stderr, ...) e termine com os.Exit(2).

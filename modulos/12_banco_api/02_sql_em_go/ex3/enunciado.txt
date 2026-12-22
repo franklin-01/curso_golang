@@ -1,0 +1,24 @@
+EXERCÍCIO 12/02/3 - A BUSCA COM FILTROS
+========================================================================
+
+REVISA: 12/01 (LIKE, NULL, ORDER BY), ?, várias linhas
+
+O arquivo produtos.go, na pasta ex3, tem os tipos e cria um banco de
+exemplo. Crie busca.go, no pacote busca:
+
+  Buscar(db *sql.DB, f Filtro) ([]Produto, error)
+
+Só entram na consulta os filtros preenchidos:
+
+  Nome        o nome contém este texto. Um % ou um _ digitado é uma
+              letra comum, e não um curinga
+  Minimo      preço mínimo; nil é sem mínimo
+  Maximo      preço máximo; nil é sem máximo
+  Categorias  o produto é de uma destas; vazio é qualquer uma
+  SemCategoria   só os que têm a categoria NULL
+  Ordem       "" ou "nome", "preco" (do menor para o maior) ou "-preco".
+              Outro valor é um erro, e não chega ao banco
+  Limite      0 é sem limite
+
+No Produto, a categoria NULL vira "". O empate no preço é resolvido pelo
+nome. Tudo o que vem do Filtro é perigoso: use ?.

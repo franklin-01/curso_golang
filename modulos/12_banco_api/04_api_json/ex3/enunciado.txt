@@ -1,0 +1,30 @@
+EXERCÍCIO 12/04/3 - CONTATOS, COMPLETO
+========================================================================
+
+REVISA: 10/04 (mutex), 11/02 (rotas e status), responder, ler, ponteiros
+
+Crie main.go na pasta ex3, com rotas() http.Handler: uma API de contatos
+na memória. Um contato é:
+
+  {"id": 1, "nome": "Ana", "email": "ana@x.com", "fones": ["99"]}
+
+  GET /contatos?busca=an   {"itens": [...], "total": 2}, em ordem de id.
+                           A busca olha o nome, sem diferenciar
+                           maiúsculas
+  POST /contatos           201, com Location e o contato
+  GET /contatos/{id}
+  PATCH /contatos/{id}     muda só os campos mandados e responde o
+                           contato inteiro
+  DELETE /contatos/{id}    204
+
+  - nome é obrigatório; email precisa ter um @. fones pode faltar, e na
+    resposta é sempre uma lista;
+  - mandar "fones": [] em um PATCH esvazia a lista; não mandar mantém;
+  - o id não pode ser mandado no corpo: é um campo desconhecido, 400;
+  - email repetido, sem diferenciar maiúsculas: 409. No PATCH, o próprio
+    contato não conta;
+  - dados inválidos: 422, com todos os problemas de uma vez:
+    {"erro": "dados invalidos", "campos": {"nome": "obrigatorio"}}
+    A mensagem do email é: invalido
+  - um PATCH inválido não muda nada. Id desconhecido, ou que não é um
+    número: 404.

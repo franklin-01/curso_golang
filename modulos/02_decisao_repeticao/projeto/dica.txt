@@ -1,0 +1,3 @@
+Use dois laços: o de fora controla as partidas, e o de dentro, os
+palpites. Uma variável bool, acertou, ajuda a decidir a mensagem do
+fim da partida. Só some 1 às tentativas depois de validar o palpite.

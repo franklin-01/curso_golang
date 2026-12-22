@@ -1,0 +1,3 @@
+A versão é o número de passos já feitos: o próximo é passos[versao]. O
+PRAGMA não aceita ?, mas um número inteiro com Sprintf é seguro. Ponha
+cada passo em uma função, para que o defer tx.Rollback() valha para ele.

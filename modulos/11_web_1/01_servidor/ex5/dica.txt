@@ -1,0 +1,4 @@
+os.OpenRoot(pasta) devolve um *os.Root: os métodos Open e Stat dele se
+recusam a sair da pasta, até por links. Ele quer caminhos relativos,
+como docs/a.txt; a raiz é ".". Registre só a rota "/" e atenção: o mux
+já redireciona caminhos com .. antes do seu handler.

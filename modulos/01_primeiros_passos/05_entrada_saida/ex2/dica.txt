@@ -1,0 +1,2 @@
+Crie as variáveis com var e o tipo float64 antes de ler. O código para
+2 casas decimais é %.2f. Não esqueça do \n no fim.

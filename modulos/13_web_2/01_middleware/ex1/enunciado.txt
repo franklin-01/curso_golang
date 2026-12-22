@@ -1,0 +1,13 @@
+EXERCÍCIO 13/01/1 - O REGISTRO DE PEDIDOS
+========================================================================
+
+Complete registro.go. Registrar escreve em saida uma linha por pedido,
+DEPOIS da resposta:
+
+  GET /livros?busca=go 200 512 bytes 12ms
+
+  - o endereço é r.URL.RequestURI();
+  - o tamanho é o total de bytes do corpo;
+  - o tempo vem da função agora, arredondado para milissegundos;
+  - só o primeiro WriteHeader vale. Sem nenhum, o status é 200;
+  - pedidos ao mesmo tempo não misturam as linhas.

@@ -1,0 +1,153 @@
+AULA 13/04 - SEGURANÇA
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Conhecer os ataques mais comuns a uma aplicação web, e a defesa de cada
+um. A regra por trás de todos: nada que vem de fora merece confiança.
+Nem formulário, nem cookie, nem endereço, nem nome de arquivo.
+
+1. O TEXTO VIRA COMANDO
+------------------------------------------------------------------------
+
+  no SQL       ' OR 1=1 --          use ? (aula 12/02)
+  no HTML      <script>...          use html/template (aula 11/03)
+  no terminal  ; rm -rf ~           os/exec com argumentos separados,
+                                    nunca com sh -c
+
+O ataque no HTML se chama XSS: o código roda no navegador dos OUTROS
+visitantes, com a sessão deles. No html/template, desconfie de qualquer
+template.HTML(...): ele desliga a proteção.
+
+2. O NOME VIRA CAMINHO
+------------------------------------------------------------------------
+
+  os.ReadFile(filepath.Join("fotos", nome))   // nome: ../../etc/passwd
+
+O os.Root abre uma pasta e não deixa sair dela, nem por .., nem por
+links:
+
+  raiz, err := os.OpenRoot("fotos")
+  f, err := raiz.Open(nome)          // erro, se escapar
+  conteudo, err := raiz.ReadFile(nome)     // Go 1.25
+
+  openat ../x: path escapes from parent
+
+3. OUTRO SITE FAZ O PEDIDO (CSRF)
+------------------------------------------------------------------------
+
+Você está logado no banco e visita uma página qualquer. Ela tem um
+formulário escondido, com action="https://banco.example/transferir", e o
+envia sozinha. O navegador manda junto o cookie do banco!
+
+  - SameSite=Lax no cookie já barra a maioria dos casos;
+  - o Go 1.25 trouxe a proteção pronta. Os navegadores dizem de onde
+    partiu o pedido (Sec-Fetch-Site e Origin), e ela confere:
+
+      csrf := http.NewCrossOriginProtection()
+      srv.Handler = csrf.Handler(mux)      // 403 para os de fora
+
+  - ela não olha GET, HEAD e OPTIONS, que são "só leitura". Por isso, um
+    GET nunca pode apagar nem mudar nada.
+
+4. MANDAR O NAVEGADOR SE DEFENDER
+------------------------------------------------------------------------
+
+Alguns cabeçalhos ligam proteções no navegador:
+
+  Content-Security-Policy: default-src 'self'; frame-ancestors 'none'
+      só carrega scripts, estilos e imagens deste site; nada de <script>
+      no meio da página; e ninguém pode pôr o site dentro de um <iframe>
+  X-Content-Type-Options: nosniff
+      respeita o Content-Type, sem adivinhar
+  Referrer-Policy: same-origin
+      não conta aos outros sites de que página o visitante veio
+  Strict-Transport-Security: max-age=31536000
+      só para sites com HTTPS: nunca mais use HTTP aqui
+
+5. PEDIDOS DEMAIS
+------------------------------------------------------------------------
+
+Prazos no http.Server (aula 12/05), MaxBytesReader no corpo, e um limite
+por endereço IP:
+
+  ip, _, err := net.SplitHostPort(r.RemoteAddr)
+
+  429 Too Many Requests, com Retry-After: 30 (segundos)
+
+Um jeito comum é o BALDE DE FICHAS: cada IP tem um balde com algumas
+fichas; cada pedido gasta uma, e elas voltam aos poucos. Isso permite
+uma rajada curta, mas não um abuso longo. Atrás de um proxy (módulo 15),
+o RemoteAddr é sempre o do proxy.
+
+No login, conte as falhas. Mas não tranque a conta para todos: senão,
+qualquer um tranca a conta de qualquer um. Tranque o par nome e IP.
+
+6. ARQUIVOS ENVIADOS
+------------------------------------------------------------------------
+
+  <form method="post" enctype="multipart/form-data" action="/fotos">
+    <input type="file" name="arquivo"> <button>Enviar</button>
+  </form>
+
+  r.Body = http.MaxBytesReader(w, r.Body, 5<<20)
+  f, cab, err := r.FormFile("arquivo")   // cab.Filename, cab.Size
+  defer f.Close()
+
+  - o nome e o tipo que vieram são escolhidos pelo visitante. Dê você um
+    nome, com rand.Text;
+  - descubra o tipo pelo conteúdo, e só aceite os que você quer:
+
+      inicio := make([]byte, 512)
+      n, err := io.ReadFull(f, inicio)  // menos: ErrUnexpectedEOF
+      tipo := http.DetectContentType(inicio[:n])
+      f.Seek(0, io.SeekStart)           // volta ao começo
+
+  - guarde em uma pasta só para isso, e nunca execute nada dela.
+
+Para testar: curl -F arquivo=@gato.png http://localhost:8080/fotos
+
+7. O QUE VOCÊ CONTA SEM QUERER
+------------------------------------------------------------------------
+
+Mensagens de erro com SQL e caminhos; senhas e códigos no log; segredos
+no código-fonte, que vão parar no git. E pacotes velhos com falhas
+conhecidas:
+
+  go install golang.org/x/vuln/cmd/govulncheck@latest
+  govulncheck ./...
+
+HTTPS
+------------------------------------------------------------------------
+
+Sem ele, quem está na mesma rede lê e muda tudo, inclusive os cookies.
+Na publicação (módulo 15), o caminho mais fácil é um proxy, como o Caddy
+ou o nginx, que cuida do HTTPS e repassa os pedidos ao seu programa.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo em exemplos/ataque tem um site com três falhas, e um programa
+que as explora. Execute-o, entenda cada ataque, conserte o site e
+execute de novo.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  cross-origin request detected from Sec-Fetch-Site header
+      A proteção contra CSRF agiu. Se o outro site é seu, use
+      AddTrustedOrigin.
+
+  O estilo ou o script da página parou de funcionar
+      A Content-Security-Policy bloqueou o que está dentro do HTML. Leve
+      para um arquivo. O navegador explica no console (F12).
+
+  request Content-Type isn't multipart/form-data
+      Faltou o enctype no formulário.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 13/04
+  ./curso abrir 13/04/1

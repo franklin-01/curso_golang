@@ -1,0 +1,3 @@
+Entrar no começo: append([]string{nome}, fila...). Atender: o primeiro
+é fila[0], e a nova fila é fila[1:]. Leia o comando e, só nos que têm
+nome, faça outro Scan.

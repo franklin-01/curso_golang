@@ -1,0 +1,2 @@
+Para ler: fmt.Scan(&nome)
+No Printf, o lugar do nome é marcado com %s.

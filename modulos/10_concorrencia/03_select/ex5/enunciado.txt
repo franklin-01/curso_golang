@@ -1,0 +1,25 @@
+EXERCÍCIO 10/03/5 - DESAFIO: O ÔNIBUS
+========================================================================
+
+REVISA: 08/04 (generics), 09/01 (testes), 10/01 a 10/03
+
+Um ônibus sai quando enche, ou quando passa um tempo desde que o
+PRIMEIRO passageiro entrou. Programas fazem o mesmo ao gravar muitos
+dados: juntam vários em um lote. O go.mod (module lote) já existe na
+pasta ex5. Crie lote.go:
+
+  Agrupar[T any](entrada <-chan T, maximo int, espera time.Duration)
+      <-chan []T
+
+  - um lote sai ao chegar a maximo itens;
+  - ou quando passa o tempo espera desde o primeiro item do lote. Itens
+    novos não recomeçam a contagem;
+  - quando a entrada fecha, o que sobrou sai como último lote, e a saída
+    é fechada;
+  - nunca sai um lote vazio, e a ordem é mantida;
+  - cada lote é um slice independente: quem o recebe pode guardá-lo ou
+    mudá-lo sem afetar os outros;
+  - maximo menor que 1 vale 1.
+
+Crie lote_test.go com pelo menos 4 testes. Prefira esperas curtas, de 50
+a 100 ms, com bastante folga nas comparações.

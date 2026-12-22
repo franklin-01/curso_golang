@@ -1,0 +1,5 @@
+Um WaitGroup e um map[string]int, com quantas de cada nome estão em
+execução, protegidos por um mutex, junto com um bool parado. Chamar
+wg.Go depois do wg.Wait começar é uma corrida: faça-o com o mutex,
+depois de conferir parado. Para esperar o wg com um prazo: uma goroutine
+que faz wg.Wait() e fecha um canal, e um select.

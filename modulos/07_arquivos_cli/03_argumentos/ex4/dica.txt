@@ -1,0 +1,3 @@
+Uma função procurar(leitor *bufio.Scanner, texto, prefixo string) int
+devolve quantas linhas achou. O prefixo é "app.log:" ou "". Quem chama
+cria o Scanner sobre o arquivo ou sobre os.Stdin.

@@ -1,0 +1,12 @@
+EXERCÍCIO 11/01/1 - O PRIMEIRO SITE
+========================================================================
+
+O servidor da pasta ex1 já atende a página inicial. Acrescente:
+
+  /sobre       mostra: Feito em Go
+  /soma        mostra: 2 + 2 = 4   (a conta é feita pelo programa)
+
+A página inicial deve responder só em "/": hoje, ela aparece em qualquer
+endereço errado. Depois da mudança, /xyz dá 404.
+
+Execute com go run . e abra http://localhost:8080 no navegador.

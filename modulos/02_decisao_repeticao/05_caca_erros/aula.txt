@@ -1,0 +1,89 @@
+AULA 02/05 - CAÇA AOS ERROS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Reconhecer os três tipos de erro e ter um método para corrigir cada um.
+
+TIPO 1: ERRO DE COMPILAÇÃO
+------------------------------------------------------------------------
+
+O Go não entende o código, e o programa nem começa. É o mais fácil: a
+mensagem diz a linha. Lembre-se de corrigir o primeiro da lista e
+tentar de novo.
+
+  ./main.go:9:2: undefined: totl
+
+Com chaves faltando, a mensagem costuma apontar para o FIM do arquivo.
+Rode gofmt -w main.go: o recuo das linhas mostra onde a estrutura se
+quebrou. Se o gofmt também reclamar, veja a linha que ele indica.
+
+TIPO 2: ERRO DE EXECUÇÃO
+------------------------------------------------------------------------
+
+O programa compila, começa e para no meio, com a palavra panic:
+
+  panic: runtime error: integer divide by zero
+
+  goroutine 1 [running]:
+  main.main()
+          /home/ana/teste/main.go:12 +0x1d
+  exit status 2
+
+Leia a primeira linha (o motivo) e procure o seu arquivo: main.go:12 é
+a linha onde aconteceu. Em geral, falta um if que proteja a conta.
+
+Um laço que nunca termina também é erro de execução. Ctrl+C interrompe.
+
+TIPO 3: ERRO DE LÓGICA
+------------------------------------------------------------------------
+
+O programa roda até o fim, mas o resultado está errado. O computador
+não sabe que há um erro; só você sabe o resultado certo. O método:
+
+  1. Escolha um caso pequeno, que dê para calcular à mão.
+  2. Compare o esperado com o obtido.
+  3. Mostre as variáveis na tela, dentro do laço:
+
+       fmt.Println("DEBUG i:", i, "soma:", soma)
+
+  4. Ache a PRIMEIRA linha em que o valor sai do esperado.
+  5. Corrija, teste de novo e apague as linhas DEBUG.
+
+Procure nestes lugares primeiro: < no lugar de <= , início em 0 ou 1,
+variável que não volta a zero, && no lugar de || , divisão entre int e
+ordem dos else if.
+
+Teste sempre os LIMITES: zero, um, negativo, o valor exato da regra.
+
+O GO VET
+------------------------------------------------------------------------
+
+O go vet procura enganos que o compilador aceita:
+
+  $ go vet main.go
+  ./main.go:8:14: fmt.Printf format %d has arg nome of wrong type string
+
+Ele não mostra nada quando está tudo bem. Use junto com o gofmt.
+
+A SAÍDA DE ERROS
+------------------------------------------------------------------------
+
+Os programas têm duas saídas: a normal e a de ERROS. O sinal > guarda
+só a normal. Para guardar as mensagens de erro, use 2> :
+
+  $ go vet main.go 2> avisos.txt
+  $ go run main.go > saida.txt 2> erros.txt
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O programa em exemplos/media tem um erro de lógica de propósito. Ele
+deveria mostrar 6.5 para as notas 6 e 7. Use o método acima.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 02/05
+  ./curso abrir 02/05/1

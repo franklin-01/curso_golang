@@ -1,0 +1,12 @@
+EXERCÍCIO 04/04/1 - TÍTULO
+========================================================================
+
+Complete a função titulo. Ela recebe um texto e deve:
+
+  1. tirar os espaços das pontas;
+  2. passar para maiúsculas;
+  3. devolver o texto com "== " antes e " ==" depois.
+
+O programa deve mostrar:
+
+  == CARDÁPIO DO DIA ==

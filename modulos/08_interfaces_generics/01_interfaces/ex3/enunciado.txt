@@ -1,0 +1,29 @@
+EXERCÍCIO 08/01/3 - FORMAS DE PAGAMENTO
+========================================================================
+
+REVISA: 05/02 e 05/03 (receptores), 06/02 (sentinelas e %w), interfaces
+
+Crie main.go na pasta ex3 com:
+
+  ErrRecusado                      "pagamento recusado"
+  type Pagador interface           Nome() string
+                                   Pagar(valor int) error
+  type Vale struct                 Saldo (int): só paga até o saldo
+  type Cartao struct               Limite e Fatura (int): a fatura soma
+                                   o que foi pago e não passa do limite
+  pagar(formas []Pagador, valor int) (string, error)
+
+pagar tenta cada forma, NA ORDEM, até uma aceitar, e devolve o nome
+dela. Se nenhuma aceitar, devolve um erro que embrulha ErrRecusado:
+
+  nenhuma forma aceitou 500: pagamento recusado
+
+Os nomes são "vale" e "cartao". Os dois Pagar devolvem ErrRecusado
+quando o valor não cabe, sem mudar nada.
+
+A main tem um vale com 50 e um cartão com limite 200, e paga, nesta
+ordem, 40, 40 e 500:
+
+  40: vale
+  40: cartao
+  Erro: nenhuma forma aceitou 500: pagamento recusado

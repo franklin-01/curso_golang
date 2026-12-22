@@ -1,0 +1,19 @@
+MÓDULO 05 - STRUCTS E PONTEIROS
+========================================================================
+
+Duração: 4 dias de estudo.
+
+Ao terminar, você será capaz de:
+
+  - criar os seus próprios tipos, com vários campos;
+  - entender o que é um endereço de memória e quando usar ponteiros;
+  - dar comportamento aos tipos, com métodos;
+  - montar tipos maiores a partir de menores.
+
+Tópicos:
+
+  01  Structs
+  02  Ponteiros
+  03  Métodos
+  04  Composição
+  Projeto: agenda de contatos

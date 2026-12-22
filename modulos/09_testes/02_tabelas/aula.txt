@@ -1,0 +1,134 @@
+AULA 09/02 - TABELAS E ARQUIVOS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Testar muitos casos sem repetir código, e testar o que usa arquivos.
+
+A TABELA DE CASOS
+------------------------------------------------------------------------
+
+É o estilo mais comum em Go. Os casos ficam em um slice de structs, e um
+laço testa todos:
+
+  func TestIngresso(t *testing.T) {
+      casos := []struct {
+          nome  string
+          idade int
+          preco int
+      }{
+          {"bebe", 0, 0},
+          {"ultimo dia gratis", 5, 0},
+          {"meia", 6, 15},
+          {"inteira", 18, 30},
+      }
+      for _, c := range casos {
+          t.Run(c.nome, func(t *testing.T) {
+              if r := Ingresso(c.idade); r != c.preco {
+                  t.Errorf("Ingresso(%d) = %d; esperado %d",
+                      c.idade, r, c.preco)
+              }
+          })
+      }
+  }
+
+Um caso novo é uma linha nova. A struct não tem nome porque só é usada
+ali.
+
+T.RUN
+------------------------------------------------------------------------
+
+Cada t.Run é um SUBTESTE: tem nome, falha separado e pode ser executado
+sozinho:
+
+  $ go test -v
+  --- PASS: TestIngresso/bebe
+  --- FAIL: TestIngresso/meia
+
+  $ go test -run TestIngresso/meia
+
+Um Fatalf dentro do t.Run para só aquele caso.
+
+Quando a preparação de cada caso é muito diferente, não force uma
+tabela: testes separados ficam mais claros.
+
+COMPARAR LISTAS E STRUCTS
+------------------------------------------------------------------------
+
+  slices.Equal(a, b)            dois slices
+  maps.Equal(a, b)              dois maps
+  a == b                        structs sem slices nem maps
+  reflect.DeepEqual(a, b)       qualquer coisa, inclusive aninhada
+
+O DeepEqual é rigoroso: um slice nil e um vazio são diferentes.
+
+FUNÇÕES AUXILIARES
+------------------------------------------------------------------------
+
+Se vários testes repetem os mesmos passos, crie uma função. O t.Helper()
+faz a falha apontar para a linha de QUEM a chamou:
+
+  func deveAbrir(t *testing.T, nome string) *Agenda {
+      t.Helper()
+      a, err := Abrir(nome)
+      if err != nil {
+          t.Fatalf("Abrir(%q): %v", nome, err)
+      }
+      return a
+  }
+
+ARQUIVOS TEMPORÁRIOS
+------------------------------------------------------------------------
+
+  pasta := t.TempDir()
+  arquivo := filepath.Join(pasta, "dados.json")
+
+A pasta é nova para cada teste e apagada no fim. Assim, um teste não
+atrapalha o outro, nem deixa lixo.
+
+  t.Setenv("CONFIG", arquivo)     muda uma variável de ambiente e a
+                                  devolve ao normal no fim
+  t.Cleanup(func() { ... })       agenda uma limpeza para o fim do teste
+
+ARQUIVOS DE EXEMPLO
+------------------------------------------------------------------------
+
+A pasta testdata é ignorada pelo Go na compilação. Guarde nela os
+arquivos que os testes usam. O caminho é relativo à pasta do pacote:
+
+  dados, err := os.ReadFile("testdata/entrada.txt")
+
+Para saídas longas, guarde o resultado esperado em um arquivo, chamado
+de GOLDEN FILE, e compare com ele.
+
+TESTES INDEPENDENTES
+------------------------------------------------------------------------
+
+Cada teste deve funcionar sozinho e em qualquer ordem. Desconfie de
+variáveis de pacote que um teste muda e o outro lê. Confira com:
+
+  $ go test -shuffle=on
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/senha.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  too few values in struct literal
+      Uma linha da tabela tem campos a menos.
+
+  O teste só funciona na sua máquina
+      Ele usa um caminho fixo, como /home/ana. Use testdata ou TempDir.
+
+  A falha aponta sempre a mesma linha, na função auxiliar
+      Faltou o t.Helper().
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 09/02
+  ./curso abrir 09/02/1

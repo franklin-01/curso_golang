@@ -1,0 +1,2 @@
+Os métodos que mudam o total precisam de receptor de ponteiro:
+func (c *Contador) Entrar() bool. Use ponteiro nos três, por coerência.

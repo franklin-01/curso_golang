@@ -1,0 +1,5 @@
+Quatro funções: Validar; struct(caminho, v); regra(texto, v) (mensagem
+string, err error); e medida(v) (int, bool), que dá o número ou o
+tamanho. v.IsZero() serve para o obrigatorio. Uma regra errada precisa
+ser achada mesmo que os dados estejam certos; em um slice vazio, não dá
+para saber.

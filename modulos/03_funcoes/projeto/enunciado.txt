@@ -1,0 +1,73 @@
+PROJETO 03 - CALCULADORA
+========================================================================
+
+REVISA: módulos 00 a 03
+
+Crie, na pasta projeto, uma calculadora que faz contas em sequência,
+como as de bolso: cada operação usa o resultado da anterior.
+
+COMO FUNCIONA
+------------------------------------------------------------------------
+
+Digite um número e, depois, pares de operador e número. O sinal = mostra
+o resultado:
+
+  Conta: 5 + 3 * 2 =
+  Resultado: 16.00
+  Conta: 2 ^ 10 - 24 =
+  Resultado: 1000.00
+  Conta: fim
+  Contas feitas: 2
+  Ate logo!
+
+Repare: 5 + 3 * 2 dá 16, porque a conta segue a ordem em que foi
+digitada: (5 + 3) * 2.
+
+Os operadores são + - * / e ^ (potência).
+
+ERROS
+------------------------------------------------------------------------
+
+  Conta: 8 / 0 =
+  Erro: divisao por zero
+  Conta: 8 ? 2 =
+  Erro: operador invalido
+
+Depois de um erro, o resto da conta, até o = , deve ser lido e
+ignorado. Uma conta com erro não entra em "Contas feitas".
+
+AS FUNÇÕES
+------------------------------------------------------------------------
+
+  dividir(a, b float64) (float64, bool)
+  potencia(base float64, expoente int) float64
+      multiplica a base por ela mesma, com um for. Não use math.Pow.
+      Com expoente 0, a resposta é 1; o expoente nunca é negativo
+  calcular(a float64, op string, b float64) (float64, string)
+      faz uma operação. O segundo retorno é a mensagem de erro, ou ""
+      quando deu certo
+
+A main cuida só de ler e mostrar.
+
+REGRAS
+------------------------------------------------------------------------
+
+  - o "Ate logo!" é mostrado com defer;
+  - não há variáveis de pacote;
+  - o código está formatado, e o go vet não reclama;
+  - o programa está compilado com o nome calc;
+  - há um leia.txt com exemplos de uso.
+
+COMO LER
+------------------------------------------------------------------------
+
+O primeiro dado de cada conta pode ser um número ou a palavra fim. Leia
+como texto e converta com o pacote strconv:
+
+  var texto string
+  fmt.Scan(&texto)
+  if texto == "fim" { ... }
+  n, _ := strconv.ParseFloat(texto, 64)
+
+ParseFloat devolve o número e um erro, que aqui ignoramos com _ . O
+módulo 06 ensina a tratá-lo.

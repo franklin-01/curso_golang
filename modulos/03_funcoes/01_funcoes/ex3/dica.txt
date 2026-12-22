@@ -1,0 +1,2 @@
+Primeiro descubra o maior entre a e b. Depois, o maior entre esse
+resultado e c. Dá para fazer em uma linha: maior(maior(a, b), c).

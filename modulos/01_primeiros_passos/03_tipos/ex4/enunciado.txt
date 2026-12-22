@@ -1,0 +1,20 @@
+EXERCÍCIO 01/03/4 - MISTURA PROIBIDA
+========================================================================
+
+REVISA: 00/02 (cp), 00/04 (ler erros, gofmt), 01/02 (variáveis)
+
+O programa da pasta ex4 soma o peso de uma caixa com o de uma
+encomenda, mas não compila.
+
+1. Copie main.go para antes.txt.
+2. Conserte os erros sem mudar os VALORES das variáveis. O resultado
+   deve ser:
+
+     Encomenda: livro de Go
+     Peso total: 5.5
+     Peso sem casas decimais: 5
+     Fragil: false
+
+3. pesoCaixa continua sendo int e pesoProduto continua sendo float64.
+   Use conversões.
+4. Formate o código com gofmt.

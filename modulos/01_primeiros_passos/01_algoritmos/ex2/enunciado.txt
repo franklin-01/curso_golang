@@ -1,0 +1,15 @@
+EXERCÍCIO 01/01/2 - SEU ALGORITMO
+========================================================================
+
+Escolha uma tarefa do dia a dia, como escovar os dentes ou trocar uma
+lâmpada. Crie o main.go na pasta ex2 e escreva um programa que mostre:
+
+  - na primeira linha, o nome da tarefa;
+  - depois, pelo menos 5 passos numerados, assim:
+
+      Trocar uma lampada
+      1. Desligar o interruptor
+      2. Pegar a escada
+      ...
+
+Os números devem estar em ordem: 1, 2, 3, 4, 5...

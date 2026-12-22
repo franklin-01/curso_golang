@@ -1,0 +1,3 @@
+Use go env GOROOT para achar a pasta. Se a resposta for, por exemplo,
+/usr/local/go, o arquivo é /usr/local/go/VERSION e o código do fmt está
+em /usr/local/go/src/fmt. Para acrescentar uma linha, use >>.

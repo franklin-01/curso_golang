@@ -1,0 +1,65 @@
+CONTROLE FINANCEIRO
+
+Guarda receitas e despesas de varias pessoas, com limites por categoria,
+paginas, comandos de terminal e uma API.
+
+EXPERIMENTAR NO SEU COMPUTADOR
+  go build -o financas .
+  export FINANCAS_BANCO=financas.db
+  ./financas                          e abra http://localhost:8080
+  ./financas conta ana                a senha e a linha que voce digitar
+  ./financas importar ana extrato.csv
+  ./financas relatorio ana 2026-03
+  go test ./...
+
+A API
+  Crie um token na pagina da sua conta. Depois:
+  curl -H "Authorization: Bearer fin_..." \
+      localhost:8080/api/resumo?mes=2026-03
+
+CONSTRUIR
+  ./construir.sh 1.0.0                os executaveis ficam em dist
+
+INSTALAR (uma vez so, no servidor)
+  sudo mkdir -p /opt/financas/versoes/1.0.0 /etc/financas
+  sudo cp financas-1.0.0-linux-amd64 \
+      /opt/financas/versoes/1.0.0/financas
+  sudo chmod 755 /opt/financas/versoes/1.0.0/financas
+  sudo ln -s versoes/1.0.0 /opt/financas/atual
+  sudo cp financas.env /etc/financas/
+  sudo chmod 600 /etc/financas/financas.env
+  sudo cp financas.service /etc/systemd/system/
+  sudo systemctl daemon-reload
+  sudo systemctl enable --now financas
+  Depois instale o Caddy, e copie o Caddyfile, com o nome do seu site.
+
+ESTA FUNCIONANDO?
+  curl localhost:8080/pronto
+  journalctl -u financas -n 100
+  Tudo sobre um pedido, pelo codigo do cabecalho X-Request-ID:
+  journalctl -u financas | grep CODIGO
+
+PUBLICAR UMA VERSAO NOVA
+  Crie /opt/financas/versoes/1.1.0 como acima. Depois:
+  sudo ln -s versoes/1.1.0 /opt/financas/novo
+  sudo mv -T /opt/financas/novo /opt/financas/atual
+  sudo systemctl restart financas
+  curl localhost:8080/pronto
+
+VOLTAR A VERSAO ANTERIOR
+  O mesmo, com ln -s versoes/1.0.0.
+
+COPIAS DO BANCO
+  Uma por dia, em /var/lib/financas/copias; as 14 mais novas ficam.
+  Leve-as para outro computador. Para fazer uma agora, com o servico no
+  ar: sudo FINANCAS_BANCO=/var/lib/financas/financas.db \
+      /opt/financas/atual/financas copiar /root/copias
+
+RECUPERAR UMA COPIA
+  sudo systemctl stop financas
+  cd /var/lib/financas
+  sudo mkdir antes && sudo mv financas.db* antes/
+  sudo cp copias/AAAA-MM-DD_HHMMSS.db financas.db
+  sudo chown --reference=copias financas.db
+  sudo systemctl start financas
+  Confira o site, e so depois apague a pasta antes.

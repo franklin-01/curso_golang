@@ -1,0 +1,3 @@
+strings.SplitN(linha, " ", 4) separa em no máximo 4 partes: a última
+fica com o resto. Depois, strings.Cut(resto, ": "). Uma struct Resumo
+com os contadores e os maps separa a leitura da escrita.

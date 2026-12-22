@@ -1,0 +1,31 @@
+EXERCÍCIO 14/01/5 - DESAFIO: UMA API COMO SE FOSSE UM SLICE
+========================================================================
+
+REVISA: módulo 09, 10/05 (contexto), 12/04 (cliente), 12/05 (cursor)
+
+Quem usa a sua API de produtos não quer saber de páginas. O go.mod
+(module paginas) já existe na pasta ex5. Crie paginas.go, no pacote
+paginas:
+
+  type Produto struct    ID int64; Nome string; Preco int, em JSON com
+                         os nomes em minúsculas
+  type Cliente struct    HTTP *http.Client; Base string; Limite int
+
+  (c Cliente) Produtos(ctx context.Context) iter.Seq2[Produto, error]
+
+  for p, err := range cliente.Produtos(ctx) { ... }
+
+  - a primeira página é GET BASE/produtos?limite=L, e as outras têm
+    também depois=N. A resposta: {"itens": [...], "proximo": N}. Sem
+    proximo, acabou;
+  - cada página só é pedida quando o for precisa dela: um break no meio
+    da primeira não busca a segunda;
+  - qualquer falha é entregue uma vez, com um Produto vazio, e termina:
+    rede, contexto, status diferente de 200, JSON errado, e um proximo
+    que não aumenta;
+  - uma página vazia, com proximo, é permitida: continue;
+  - o corpo de cada resposta é fechado antes de entregar os produtos: o
+    for pode demorar horas em cada um.
+
+Crie paginas_test.go com pelo menos 7 testes. Um servidor de mentira,
+com httptest, serve para todos.

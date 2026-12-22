@@ -1,0 +1,24 @@
+EXERCÍCIO 00/03/5 - DESAFIO: MEU LABORATÓRIO
+========================================================================
+
+REVISA: 00/01, 00/02 e tudo o que foi visto nesta aula
+
+Prepare, dentro de ex5, uma pasta com informações do seu ambiente:
+
+  laboratorio/
+    leia.txt
+    ambiente/
+      versao.txt
+      sistema.txt
+    ajuda/
+      println.txt
+      print.txt
+
+O que cada arquivo deve ter:
+
+  - versao.txt: a versão do Go;
+  - sistema.txt: GOOS, GOARCH e GOROOT, um por linha, nesta ordem;
+  - println.txt: a ajuda do Go sobre fmt.Println;
+  - print.txt: a ajuda do Go sobre fmt.Print;
+  - leia.txt: escrito por você no editor, com pelo menos 3 linhas,
+    explicando para que serve cada comando que usou.

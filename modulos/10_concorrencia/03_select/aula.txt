@@ -1,0 +1,143 @@
+AULA 10/03 - SELECT E PRAZOS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Esperar por vários canais ao mesmo tempo e desistir do que demora.
+
+O SELECT
+------------------------------------------------------------------------
+
+  select {
+  case msg := <-mensagens:
+      fmt.Println("chegou", msg)
+  case err := <-erros:
+      fmt.Println("falhou", err)
+  }
+
+Parece um switch, mas cada caso é uma operação com canal. Ele espera até
+que UMA delas possa acontecer, e executa só essa. Se várias estão
+prontas, escolhe ao acaso.
+
+Para continuar atendendo, ponha-o dentro de um for.
+
+PRAZO
+------------------------------------------------------------------------
+
+time.After devolve um canal que recebe um valor depois de um tempo:
+
+  select {
+  case r := <-resposta:
+      return r, nil
+  case <-time.After(2 * time.Second):
+      return "", errors.New("demorou demais")
+  }
+
+O VAZAMENTO CLÁSSICO
+------------------------------------------------------------------------
+
+  ch := make(chan string)              // sem buffer: PROBLEMA
+  go func() { ch <- lento() }()
+
+Se o prazo vencer, ninguém mais recebe de ch, e a goroutine fica presa
+no envio para sempre. Com um lugar no buffer, ela entrega e termina:
+
+  ch := make(chan string, 1)
+
+SEM ESPERAR: DEFAULT
+------------------------------------------------------------------------
+
+  select {
+  case ch <- valor:
+      fmt.Println("entregue")
+  default:
+      fmt.Println("ninguem pode receber agora")
+  }
+
+Com default, o select nunca para. Cuidado: dentro de um for, sem nenhuma
+pausa, ele gasta 100% do processador.
+
+AVISAR QUE É PARA PARAR
+------------------------------------------------------------------------
+
+Fechar um canal avisa TODOS que esperam por ele. Por isso, um canal que
+só serve para ser fechado é um ótimo aviso:
+
+  parar := make(chan struct{})
+
+  go func() {
+      for {
+          select {
+          case <-parar:
+              return
+          case t := <-tarefas:
+              fazer(t)
+          }
+      }
+  }()
+
+  close(parar)          // todos param
+
+O struct{} é um valor que não ocupa memória: só o acontecimento importa.
+O pacote context, da aula 05, é a versão pronta desta ideia.
+
+DE TEMPOS EM TEMPOS
+------------------------------------------------------------------------
+
+  t := time.NewTicker(time.Second)
+  defer t.Stop()
+  for {
+      select {
+      case <-t.C:
+          fmt.Println("mais um segundo")
+      case <-parar:
+          return
+      }
+  }
+
+E um cronômetro que dispara uma vez, e pode ser cancelado:
+
+  t := time.NewTimer(time.Second)
+  t.Stop()              cancela
+  t.Reset(d)            recomeça a contar
+  <-t.C                 espera
+
+CANAL NIL
+------------------------------------------------------------------------
+
+Um canal nil nunca está pronto. No select, isso serve para DESLIGAR um
+caso:
+
+  case v, ok := <-a:
+      if !ok {
+          a = nil       // fechou: nao olhe mais para ele
+          continue
+      }
+
+Sem isso, o canal fechado estaria sempre pronto, e o for giraria à toa.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/semaforo.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  O break não sai do for
+      Dentro do select, o break sai só do select. Use return, ou dê um
+      nome ao for e use break NOME.
+
+  O programa usa 100% do processador
+      Há um default, ou um canal fechado, dentro do for.
+
+  O prazo recomeça a cada volta
+      time.After dentro do for cria um prazo novo a cada volta. Para um
+      prazo total, crie-o antes do for.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 10/03
+  ./curso abrir 10/03/1

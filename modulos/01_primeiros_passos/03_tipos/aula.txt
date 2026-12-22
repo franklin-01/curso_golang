@@ -1,0 +1,126 @@
+AULA 01/03 - TIPOS DE DADOS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Escolher o tipo certo para cada informação e converter um tipo em
+outro.
+
+POR QUE EXISTEM TIPOS
+------------------------------------------------------------------------
+
+O TIPO diz o que uma variável pode guardar e o que dá para fazer com
+ela. Somar dois números faz sentido; somar um número com um nome, não.
+Em Go, uma variável nasce com um tipo e fica com ele até o fim.
+
+OS QUATRO TIPOS PRINCIPAIS
+------------------------------------------------------------------------
+
+  TIPO      GUARDA                     EXEMPLOS            VALOR ZERO
+  int       números inteiros           7   0   -15         0
+  float64   números com casas          19.99   -0.5        0
+  string    textos                     "Ana"   ""          ""
+  bool      verdadeiro ou falso        true   false        false
+
+  var idade int = 20
+  var preco float64 = 19.99
+  var nome string = "Ana"
+  var aberto bool = true
+
+Atenção: em Go, as casas decimais são separadas por PONTO: 19.99.
+
+Com := o Go escolhe o tipo pelo valor:
+
+  idade := 20         // int
+  preco := 19.99      // float64
+  medida := 5.0       // float64, por causa do .0
+  nome := "Ana"       // string
+  aberto := true      // bool
+
+QUAL TIPO USAR?
+------------------------------------------------------------------------
+
+  Quantidade, idade, contagem        int
+  Peso, altura, temperatura          float64
+  Nome, endereço, telefone, CEP      string
+  Está pago? Está aberto?            bool
+
+Telefone é string: tem só números, mas ninguém soma telefones, e um
+zero no começo seria perdido.
+
+DESCOBRIR O TIPO
+------------------------------------------------------------------------
+
+O fmt.Printf mostra o tipo de um valor com o código %T:
+
+  fmt.Printf("%T\n", preco)
+
+Mostra:
+
+  float64
+
+Por enquanto, use assim mesmo, como uma receita. O Printf completo vem
+na aula 01/05.
+
+TRABALHAR COM TEXTOS
+------------------------------------------------------------------------
+
+O sinal + junta dois textos:
+
+  nome := "Ana"
+  completo := nome + " " + "Souza"     // Ana Souza
+
+Diferente do Println, o + não põe espaço sozinho.
+
+A função len diz o tamanho do texto:
+
+  fmt.Println(len("casa"))     // 4
+
+O len conta BYTES, a unidade de memória. Letras sem acento ocupam 1
+byte; letras acentuadas ocupam 2. Por isso len("pé") é 3. Por enquanto,
+usaremos textos sem acento.
+
+CONVERTER
+------------------------------------------------------------------------
+
+O Go não mistura tipos. Isto não compila:
+
+  quantidade := 3
+  preco := 2.5
+  total := preco + quantidade      // erro!
+
+É preciso CONVERTER, escrevendo o tipo como se fosse uma função:
+
+  total := preco + float64(quantidade)      // 5.5
+
+De float64 para int, as casas decimais são CORTADAS, sem arredondar:
+
+  valor := 9.99
+  inteiro := int(valor)      // 9
+
+A conversão não muda a variável original: valor continua 9.99.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo completo está em exemplos/produto. Digite, execute e mude os
+valores. Tente adivinhar cada resultado antes de executar.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  invalid operation: ... (mismatched types float64 and int)
+      Você misturou tipos. Converta um deles.
+
+  cannot use "20" (untyped string constant) as int value
+      "20" entre aspas é texto. Tire as aspas.
+
+  cannot use 9.5 ... as int value ... (truncated)
+      Um int não guarda casas decimais. Use float64.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 01/03
+  ./curso abrir 01/03/1

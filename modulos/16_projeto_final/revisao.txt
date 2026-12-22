@@ -1,0 +1,52 @@
+REVISÃO DO CURSO
+========================================================================
+
+Você chegou ao fim. Antes de comemorar, uma última conferência.
+
+EU CONSIGO...
+------------------------------------------------------------------------
+
+  [ ] escrever um programa do zero, sem um modelo para copiar
+  [ ] dividir um programa em pacotes, e dizer por que assim
+  [ ] ler uma mensagem de erro e achar o lugar do problema
+  [ ] escrever um teste que falha antes de consertar um defeito
+  [ ] fazer várias coisas ao mesmo tempo, sem corridas
+  [ ] guardar dados que não se perdem
+  [ ] criar um site com login em que eu confiaria
+  [ ] medir antes de otimizar
+  [ ] publicar uma versão, e voltar atrás
+
+PERGUNTAS SOBRE O SEU PROJETO
+------------------------------------------------------------------------
+
+  1. O que acontece se dois lançamentos chegarem no mesmo instante?
+  2. E se a energia acabar no meio de uma importação?
+  3. Como a Ana é impedida de ver os gastos da Bia? Em quantos lugares
+     isso é conferido?
+  4. Que parte do código você tem medo de mudar? Que teste falta ali?
+  5. O que quebra primeiro, com mil vezes mais lançamentos?
+
+RESPOSTAS
+------------------------------------------------------------------------
+
+  1. O SQLite grava um de cada vez; o segundo espera, por causa do
+     busy_timeout.
+  2. A transação não foi confirmada: nada dela existe. Basta importar de
+     novo.
+  3. Todo comando SQL tem a conta na condição. Se só a página
+     conferisse, a API poderia esquecer.
+  4 e 5. Só você sabe. A 4 merece uma resposta hoje.
+
+E AGORA?
+------------------------------------------------------------------------
+
+  - Use o seu programa por um mês. Você vai achar o que falta.
+  - Coloque o código em um repositório público, com um bom leia-me.
+  - Leia código dos outros. A biblioteca padrão do Go é um ótimo começo:
+    go doc -src strings.Cut
+  - Leia Effective Go e o blog oficial, em go.dev.
+  - Refaça, em um mês, os desafios que você marcou com ./curso anotar.
+
+Um programador não é quem sabe tudo de cor. É quem sabe procurar, testar
+e não desistir antes da hora. Você fez isso centenas de vezes neste
+curso.

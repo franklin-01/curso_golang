@@ -1,0 +1,3 @@
+info.Settings é um slice de pares Key e Value. Transforme-o em um map.
+As chaves são vcs.revision, vcs.modified ("true" ou "false"), GOOS e
+GOARCH. info.GoVersion é a versão do Go.

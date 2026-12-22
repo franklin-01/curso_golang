@@ -1,0 +1,20 @@
+EXERCÍCIO 02/05/4 - PAROU NO MEIO
+========================================================================
+
+REVISA: 01/04 (divisão), 02/01 (if), 02/03 (for), 00/02 (cp)
+
+O programa divide o valor de uma conta entre amigos. Ele tem dois
+problemas de execução:
+
+  - com 0 amigos, para com um panic;
+  - com um valor negativo, nunca termina.
+
+1. Copie main.go para antes.txt.
+2. Corrija. Com 0 ou menos amigos, mostre só: Numero de amigos invalido
+   Com valor negativo, mostre só: Valor invalido
+   Se os dois estiverem errados, avise sobre os amigos.
+3. Para 100 e 3, o resultado continua sendo:
+
+     Cada um paga: 33
+     Falta dividir: 1
+     Moedas de 1: 1

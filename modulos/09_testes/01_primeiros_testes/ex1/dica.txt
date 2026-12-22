@@ -1,0 +1,2 @@
+if r != 180 { t.Errorf("ComDesconto(200, 10) = %d; esperado 180", r) }.
+Os outros dois seguem o mesmo formato.

@@ -1,0 +1,25 @@
+EXERCÍCIO 04/05/4 - RELATÓRIO DE VENDAS
+========================================================================
+
+REVISA: 00/01 (< e >), 01/05 (colunas), 02/04 (continue), 03/02 (ok),
+        04/03 (map)
+
+O arquivo vendas.txt, na pasta ex4, tem linhas no formato
+produto;quantidade;preco. Algumas estão erradas.
+
+Crie main.go com a função:
+
+  lerVenda(linha string) (produto string, valor float64, ok bool)
+      valor é quantidade vezes preço; ok é false se o formato estiver
+      errado, se um número for inválido ou se a quantidade for menor
+      que 1
+
+A main lê a entrada, soma o valor por produto e mostra em ordem
+alfabética (nome com 12 posições, valor com 10):
+
+  caderno          37.50
+  caneta           14.00
+  Total            51.50
+  Linhas ignoradas: 3
+
+Gere o relatório com: go run main.go < vendas.txt > relatorio.txt

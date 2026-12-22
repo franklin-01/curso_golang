@@ -1,0 +1,33 @@
+EXERCÍCIO 09/03/5 - DESAFIO: RESERVA DE VIAGEM
+========================================================================
+
+REVISA: módulos 06 e 08, 09/01 a 09/03
+
+Uma agência reserva o voo, depois o hotel, e então cobra. Se algo der
+errado no meio, precisa DESFAZER o que já fez. O go.mod (module viagem)
+já existe na pasta ex5. Crie viagem.go:
+
+  type Reservador interface        Reservar(cliente string) (codigo
+                                   string, err error)
+                                   Cancelar(codigo string) error
+  type Cobrador interface          Cobrar(cliente string, valor int)
+                                   error
+
+  Nova(voo, hotel Reservador, c Cobrador) *Agencia
+  (a *Agencia) Comprar(cliente string, valor int) (Compra, error)
+
+  type Compra struct               Voo, Hotel (string): os códigos
+
+As regras de Comprar:
+
+  - a ordem é voo, hotel, cobrança;
+  - o hotel falhou: cancela o voo;
+  - a cobrança falhou: cancela o hotel e depois o voo;
+  - o erro embrulha a causa e diz a etapa: "voo: ...", "hotel: ...",
+    "cobranca: ...". A Compra devolvida é vazia;
+  - se um cancelamento também falhar, os outros são feitos mesmo assim,
+    e o erro devolvido contém a causa original E a do cancelamento;
+  - nunca cancela o que não foi reservado.
+
+Crie também viagem_test.go, no pacote viagem_test, com pelo menos 5
+testes. O corretor usa os seus testes com outra solução.

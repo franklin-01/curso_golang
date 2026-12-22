@@ -1,0 +1,105 @@
+AULA 06/01 - ERROS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Avisar que algo deu errado, explicar o motivo e tratar o problema.
+
+DO OK AO ERROR
+------------------------------------------------------------------------
+
+Até aqui, um bool dizia se deu certo. Mas ele não conta o MOTIVO. Em
+Go, para isso existe o tipo error:
+
+  func dividir(a, b float64) (float64, error) {
+      if b == 0 {
+          return 0, errors.New("divisao por zero")
+      }
+      return a / b, nil
+  }
+
+  - o error é sempre o ÚLTIMO retorno;
+  - nil significa "nenhum erro";
+  - errors.New, do pacote errors, cria um erro com uma mensagem.
+
+TRATAR O ERRO
+------------------------------------------------------------------------
+
+  r, err := dividir(10, 0)
+  if err != nil {
+      fmt.Println("Erro:", err)
+      return
+  }
+  fmt.Println(r)
+
+Você vai escrever if err != nil muitas vezes. O caminho do erro sai
+logo, com return ou continue, e o caminho normal segue sem recuo. Só
+use o valor depois de conferir o erro.
+
+MENSAGENS COM DADOS
+------------------------------------------------------------------------
+
+O fmt.Errorf monta a mensagem como o Sprintf:
+
+  return 0, fmt.Errorf("idade fora do limite: %d", idade)
+
+O código %q põe o texto entre aspas. Ele é ótimo em mensagens, porque
+mostra até espaços e textos vazios:
+
+  fmt.Errorf("numero invalido: %q", texto)
+
+Costumes em Go: a mensagem começa com minúscula e não termina com
+ponto, porque pode virar parte de outra mensagem maior.
+
+QUEM DECIDE É QUEM CHAMOU
+------------------------------------------------------------------------
+
+Uma função que calcula não deve mostrar o erro na tela: ela devolve.
+Quem chamou pode avisar, tentar de novo, usar outro valor ou passar
+adiante:
+
+  func media(texto string) (float64, error) {
+      n, err := strconv.ParseFloat(texto, 64)
+      if err != nil {
+          return 0, err            // passa adiante
+      }
+      ...
+  }
+
+Ao passar adiante, acrescente o que você sabe:
+
+  return 0, fmt.Errorf("linha %d: %v", numero, err)
+
+O resultado fica assim: linha 3: numero invalido: "x"
+
+NÃO IGNORE
+------------------------------------------------------------------------
+
+  n, _ := strconv.Atoi(texto)
+
+Isso esconde o problema: n vale 0, e o programa segue errado. Só use _
+quando tiver certeza de que o erro não importa.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/idades.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  Usar o valor antes de conferir err
+      Em geral ele está zerado. Confira primeiro.
+
+  Comparar err com um texto: err == "divisao por zero"
+      Nem compila. O próximo tópico mostra o jeito certo.
+
+  return nil, err em uma função que devolve struct
+      Uma struct não pode ser nil. Devolva a vazia: Produto{}, err
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 06/01
+  ./curso abrir 06/01/1

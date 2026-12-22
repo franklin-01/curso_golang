@@ -1,0 +1,11 @@
+EXERCÍCIO 10/04/1 - A CATRACA
+========================================================================
+
+A Catraca da pasta ex1 conta quem entra e quem sai, mas várias pessoas
+passam ao mesmo tempo, e a conta sai errada. Execute com go run -race .
+e leia o relatório.
+
+Proteja o tipo com um sync.Mutex. O resultado, sempre:
+
+  Dentro: 500
+  Passaram: 1500

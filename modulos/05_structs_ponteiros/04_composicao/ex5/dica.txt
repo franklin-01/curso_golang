@@ -1,0 +1,4 @@
+Livro{Titulo, Autor string; Com *Leitor}: Com nil significa disponível.
+Guarde os leitores como []*Leitor: com ponteiros no slice, o endereço
+continua válido depois de um append. A quantidade de livros de um leitor
+pode ser contada percorrendo os livros.

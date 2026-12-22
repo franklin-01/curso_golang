@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head><meta charset="utf-8"><title>{{.Pergunta}}</title></head>
+<body>
+  <h1>{{.Pergunta}}</h1>
+  {{with .Erro}}<p class="erro">{{.}}</p>{{end}}
+  <form method="post" action="/enquetes/{{.ID}}/votos">
+    {{range .Opcoes}}
+    <p><label><input type="radio" name="opcao" value="{{.Texto}}"> {{.Texto}}</label></p>
+    {{end}}
+    <button>Votar</button>
+  </form>
+  <ul>
+    {{range .Opcoes}}
+    <li>{{.Texto}}: {{.Votos}} voto(s), {{$.Porcento .Votos}}%</li>
+    {{end}}
+  </ul>
+  <p><a href="/">Todas as enquetes</a></p>
+</body>
+</html>

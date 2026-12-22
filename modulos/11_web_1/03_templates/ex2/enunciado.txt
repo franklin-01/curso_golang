@@ -1,0 +1,20 @@
+EXERCÍCIO 11/03/2 - A PÁGINA DE PERFIL
+========================================================================
+
+Crie main.go e perfil.html na pasta ex2, com rotas() http.Handler. A
+rota GET /perfil recebe tudo pelo endereço:
+
+  /perfil?nome=Ana&site=https://go.dev&interesse=go&interesse=cafe
+
+E mostra:
+
+  <h1>Ana</h1>
+  <a href="https://go.dev">site</a>      só se houver site
+  <p>2 interesse(s): go, cafe</p>        só se houver algum
+
+  - sem o nome, 400 e "falta o nome";
+  - as marcações que alguém puser no nome aparecem como texto, e um site
+    como javascript:alert(1) não pode virar um link que funciona. O
+    html/template faz as duas coisas;
+  - a página fica dentro do executável, com go:embed;
+  - se o template falhar, a resposta é 500, e não meia página.

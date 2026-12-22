@@ -1,0 +1,20 @@
+EXERCÍCIO 03/03/3 - FUNÇÕES ISOLADAS
+========================================================================
+
+REVISA: 03/01 (parâmetros), 03/02 (vários retornos)
+
+O programa não compila: as funções tentam usar variáveis da main.
+
+Corrija sem criar variáveis de pacote. As funções devem receber o que
+precisam e devolver o resultado:
+
+  creditar(saldo, valor float64) float64
+  debitar(saldo, valor float64) (float64, bool)
+      devolve o saldo sem mudança e false se não houver dinheiro
+
+O resultado deve ser:
+
+  Depois do credito: 150.00
+  Depois do debito: 30.00
+  Saldo insuficiente
+  Saldo final: 30.00

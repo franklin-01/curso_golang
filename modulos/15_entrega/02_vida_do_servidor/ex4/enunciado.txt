@@ -1,0 +1,27 @@
+EXERCÍCIO 15/02/4 - OS NÚMEROS DO SERVIDOR
+========================================================================
+
+REVISA: 04/03 (maps), 04/04 (textos), 10/04 (mutex), 13/01 (middleware)
+
+O go.mod (module metricas) já existe na pasta ex4. Crie o pacote
+metricas:
+
+  Novas(agora func() time.Time) *Metricas
+  (m *Metricas) Medir(proximo http.Handler) http.Handler
+  (m *Metricas) ServeHTTP(w, r)       mostra os números:
+
+  pedidos_em_andamento 1
+  pedidos_total{rota="GET /",status="200"} 3
+  pedidos_total{rota="GET /",status="500"} 1
+  pedidos_total{rota="outras",status="404"} 9
+  pedidos_segundos_soma{rota="GET /"} 0.75
+  pedidos_segundos_soma{rota="outras"} 0
+
+  - a rota é o r.Pattern; sem ele, "outras". Nela, a barra invertida e
+    as aspas ganham uma barra invertida na frente;
+  - as linhas ficam em ordem de rota e, depois, de status. As de soma
+    vêm por último;
+  - um pedido só é somado quando termina. Um panic conta como 500, segue
+    adiante, e o pedido deixa de estar em andamento;
+  - o Content-Type é text/plain; version=0.0.4; charset=utf-8;
+  - os segundos saem com strconv.FormatFloat(x, 'g', -1, 64).

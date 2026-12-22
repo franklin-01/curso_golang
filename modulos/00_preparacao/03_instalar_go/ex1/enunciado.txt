@@ -1,0 +1,10 @@
+EXERCÍCIO 00/03/1 - A VERSÃO INSTALADA
+========================================================================
+
+Na pasta ex1, grave a versão do Go no arquivo versao.txt.
+
+Complete o comando:
+
+  go ??? > versao.txt
+
+Confira com cat versao.txt.

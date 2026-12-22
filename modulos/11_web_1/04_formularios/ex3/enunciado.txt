@@ -1,0 +1,22 @@
+EXERCÍCIO 11/04/3 - LISTA DE COMPRAS
+========================================================================
+
+REVISA: 10/04 (mutex), 11/02 (PathValue), 11/03 (range), PRG
+
+Crie main.go na pasta ex3, com rotas() http.Handler (cada chamada cria
+uma lista nova e vazia):
+
+  GET /                      os itens, na ordem em que entraram:
+      <li>pao <form method="post" action="/itens/1/apagar">...
+      <li class="feito">leite ...
+                             e o formulário para incluir. Lista vazia:
+                             <p>Lista vazia.</p>
+  POST /itens                inclui o campo nome. Vazio ou repetido (sem
+                             diferenciar maiúsculas): 422, com "informe
+                             o nome" ou "item repetido", e o que foi
+                             digitado volta no campo
+  POST /itens/{id}/feito     marca, ou desmarca se já estava marcado
+  POST /itens/{id}/apagar    apaga
+
+Todos os POST que dão certo redirecionam para / com 303. Um id que não
+existe dá 404. Os ids começam em 1 e nunca se repetem.

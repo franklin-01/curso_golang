@@ -1,0 +1,2 @@
+Para inverter, converta para []rune e use slices.Reverse. limpar é um
+filtro: percorra, teste e acrescente a um strings.Builder.

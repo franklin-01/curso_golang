@@ -1,0 +1,14 @@
+Um pacote para cada coisa: config, pedidos, saude, servir, fundo e copia
+vêm dos exercícios, quase sem mudar. O main só os liga.
+
+A rota some do registro? Algum middleware seu usa r.WithContext, que
+cria outro pedido: o mux anota o Pattern nele. Depois do ServeHTTP,
+copie-o de volta: r.Pattern = novo.Pattern.
+
+Servir só conhece um contexto. Para a espera, crie outro, e cancele-o
+depois: context.AfterFunc(ctx, ...) executa uma função quando o sinal
+chega.
+
+Se MURAL_PROXY fosse ignorada, todos os visitantes teriam o IP do
+intermediário, e cinco erros de um trancariam a conta para todos. Se o
+cabeçalho valesse sempre, bastaria inventar um a cada tentativa.

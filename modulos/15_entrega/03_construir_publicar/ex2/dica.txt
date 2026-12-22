@@ -1,0 +1,4 @@
+Quase tudo está no exemplo da aula. Execute o sha256sum de dentro da
+pasta dist, para que os nomes não tenham o caminho. Se ele viesse depois
+de um cd dentro de parênteses, ( cd dist && ... ), o script continuaria
+na pasta de antes.

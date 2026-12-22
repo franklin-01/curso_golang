@@ -1,0 +1,9 @@
+EXERCÍCIO 00/04/1 - OLÁ, MUNDO
+========================================================================
+
+Abra o arquivo main.go da pasta ex1 no editor e complete o texto para
+que o programa mostre exatamente:
+
+  Ola, mundo!
+
+Execute com go run main.go para conferir.

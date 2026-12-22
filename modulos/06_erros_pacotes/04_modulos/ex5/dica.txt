@@ -1,0 +1,3 @@
+Em lancamento, crie LerTodos(leitor *bufio.Scanner) ([]Lancamento,
+[]error). Cada main só chama LerTodos, usa o pacote resumo e mostra. Em
+resumo, uma struct Categoria{Nome string; Total int} facilita ordenar.

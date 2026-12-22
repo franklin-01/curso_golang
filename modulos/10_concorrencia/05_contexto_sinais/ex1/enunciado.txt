@@ -1,0 +1,15 @@
+EXERCÍCIO 10/05/1 - ATÉ MANDAREM PARAR
+========================================================================
+
+Complete a função repetir: ela chama f a cada intervalo, até o contexto
+ser cancelado. Devolve quantas vezes chamou f e o ctx.Err(). A primeira
+chamada acontece depois do primeiro intervalo.
+
+Se o contexto já chegar cancelado, f não é chamada nenhuma vez.
+
+A main já está pronta. O resultado:
+
+  tique
+  tique
+  tique
+  3 context deadline exceeded

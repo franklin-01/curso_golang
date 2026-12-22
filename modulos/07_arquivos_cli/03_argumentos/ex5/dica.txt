@@ -1,0 +1,3 @@
+Uma sentinela ErrUso ajuda: executar(args) devolve ErrUso, e a main
+escolhe entre mostrar o uso (2) e o erro (1), com errors.Is. Guarde um
+map[string][]float64, que vira JSON diretamente.

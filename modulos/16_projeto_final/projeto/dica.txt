@@ -1,0 +1,25 @@
+Um caminho para os pacotes, dos que não dependem de ninguém para os que
+dependem de todos:
+
+  livro      as regras
+  contas     nomes e senhas (projeto 13)
+  planilha   ler e escrever o CSV. Ler pode ser um iter.Seq2
+  banco      o SQLite: contas, sessões, tokens, lançamentos, limites
+  web        as páginas e a API
+  main       comandos, configuração, encerramento
+
+Etapa 1: LerValor sem float64. Tire o sinal e o R$, separe na vírgula, e
+confira os pontos: ou nenhum, ou de três em três.
+
+Etapa 2: guarde a data como texto, AAAA-MM-DD, que fica em ordem. Para
+os repetidos: na primeira vez que um lançamento aparece no arquivo,
+pergunte ao banco quantos iguais já existem; os primeiros tantos do
+arquivo são repetidos, e o resto é novo. Tudo dentro de uma transação.
+Sem um índice que comece por conta e data, 20 mil perguntas demoram.
+
+Etapa 3: o ID da conta vai em TODOS os comandos SQL, também no DELETE:
+WHERE id = ? AND conta_id = ?. O valor do formulário vem sem sinal: quem
+põe o sinal é o tipo.
+
+Etapa 4: a API fica fora dos middlewares das páginas. O que limita o
+corpo nas páginas chama ParseForm, que consumiria o JSON.

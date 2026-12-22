@@ -1,0 +1,10 @@
+EXERCÍCIO 07/01/2 - RECADOS
+========================================================================
+
+Crie main.go na pasta ex2. O programa lê linhas da entrada e as
+ACRESCENTA no fim do arquivo recados.txt, sem apagar as antigas. Linhas
+vazias não são gravadas. No fim, mostra quantas gravou:
+
+  Recados gravados: 2
+
+Execute mais de uma vez e confira com cat recados.txt.

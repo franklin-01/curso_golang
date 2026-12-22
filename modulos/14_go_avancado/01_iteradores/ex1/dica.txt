@@ -1,0 +1,3 @@
+Em Contar, a condição depende do sinal do passo: use dois for, ou uma
+função continua(i). Em Repetir, um for sem condição com outro dentro;
+cuidado: sem valores, o de fora giraria para sempre.

@@ -1,0 +1,21 @@
+EXERCÍCIO 06/04/4 - BIBLIOTECA DOCUMENTADA
+========================================================================
+
+REVISA: 00/03 (go doc, >), 04/02 (slices), 04/03 (map), 06/01 (erros)
+
+Crie, na pasta ex4, o módulo exemplo.com/estatistica. Desta vez não há
+programa: é uma BIBLIOTECA, para outros usarem. O pacote fica na raiz
+do módulo, no arquivo estatistica.go (package estatistica):
+
+  ErrVazio                                  "nenhum valor"
+  Media(valores []float64) (float64, error)
+  Mediana(valores []float64) (float64, error)
+  Moda(valores []float64) (float64, error)
+      o valor mais frequente; em caso de empate, o menor deles
+
+Todas devolvem ErrVazio para uma lista vazia, e nenhuma muda a lista
+recebida.
+
+Escreva um comentário de documentação para o pacote e para cada nome
+exportado, começando com o próprio nome. Depois, grave a documentação
+completa em doc.txt, com go doc -all.

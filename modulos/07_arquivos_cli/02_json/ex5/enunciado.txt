@@ -1,0 +1,35 @@
+EXERCÍCIO 07/02/5 - DESAFIO: ESTOQUE QUE NÃO ESQUECE
+========================================================================
+
+REVISA: módulo 06 (pacotes e erros), 07/01 e 07/02
+
+Crie, na pasta ex5, um controle de estoque que guarda os dados em
+estoque.json. O go.mod (module estoque) já existe. Organize assim:
+
+  main.go             lê os comandos e mostra as respostas
+  deposito/           o pacote com o tipo Deposito, as regras, e as
+                      funções Carregar(arquivo string) (*Deposito,
+                      error) e o método Salvar(arquivo string) error
+
+Os comandos, um por linha:
+
+  entrar PRODUTO N       soma ao estoque
+  sair PRODUTO N         tira do estoque
+  listar                 em ordem alfabética: "cafe: 10"
+
+As respostas de entrar e sair mostram a nova quantidade: "cafe: 10". Os
+erros:
+
+  Erro: quantidade invalida: "x"      não é inteiro maior que zero
+  Erro: so ha 10 de cafe              ao tirar demais
+  Erro: produto desconhecido: cha     ao tirar o que não existe
+  Erro: comando invalido
+
+Um produto que chega a zero é removido. Uma lista vazia mostra "Estoque
+vazio". O programa salva ao terminar, e na próxima vez continua de onde
+parou.
+
+Se o estoque.json estiver corrompido, o programa avisa e termina SEM
+gravar por cima:
+
+  Erro: ler estoque.json: ...

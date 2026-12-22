@@ -1,0 +1,22 @@
+EXERCÍCIO 05/03/3 - DINHEIRO SEM SUSTO
+========================================================================
+
+REVISA: 05/01 (structs), método String, tipo a partir de outro
+
+Contas com float64 podem errar centavos. Programas sérios guardam
+dinheiro em centavos, com int. Crie main.go na pasta ex3 com:
+
+  type Dinheiro int                         o valor em centavos
+  (d Dinheiro) String() string              1250 vira "R$ 12,50";
+                                            -5 vira "-R$ 0,05"
+  (d Dinheiro) Vezes(n int) Dinheiro
+  type Item struct                          Nome (string), Preco
+                                            (Dinheiro), Quantidade (int)
+  (i Item) Subtotal() Dinheiro
+
+A main tem 3 canetas de 2,50 e 2 cadernos de 12,05 e mostra, usando %s
+ou %v com os valores do tipo Dinheiro:
+
+  caneta: R$ 7,50
+  caderno: R$ 24,10
+  Total: R$ 31,60

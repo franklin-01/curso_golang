@@ -1,0 +1,2 @@
+Guarde as palavras em um slice e só depois chame contar. Para mostrar,
+percorra o slice de chaves ordenadas, e não o map.

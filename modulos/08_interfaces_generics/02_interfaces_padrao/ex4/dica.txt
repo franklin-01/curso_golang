@@ -1,0 +1,3 @@
+strings.Count e strings.ReplaceAll fazem o trabalho. CUIDADO com o
+retorno: Write devolve len(p), o tamanho do que RECEBEU, mesmo que tenha
+escrito um texto de outro tamanho ("café" tem 5 bytes, e vira 4).

@@ -1,0 +1,39 @@
+EXERCÍCIO 06/03/5 - DESAFIO: LANCHONETE EM PACOTES
+========================================================================
+
+REVISA: módulos 04 e 05, 06/01 a 06/03
+
+Crie um sistema de pedidos dividido em pacotes. O go.mod (module
+lanchonete) já existe na pasta ex5:
+
+  main.go                    lê os comandos e mostra os resultados
+  cardapio/cardapio.go       Preco(produto string) (int, error)
+                             ErrProduto: "produto desconhecido"
+  pedido/pedido.go           tipo Pedido, com os campos privados
+                             Novo() *Pedido
+                             Adicionar(produto string, n int) error
+                             Total() int
+                             Itens() []Item, na ordem de inclusão
+                             tipo Item: Produto (string), Quantidade e
+                             Subtotal (int)
+  internal/moeda/moeda.go    Formatar(centavos int) string
+                             1250 vira "R$ 12,50"
+
+O cardápio, em centavos: suco 700, cafe 450, bolo 925.
+
+Em Adicionar, uma quantidade menor que 1 devolve o erro "quantidade
+invalida"; um produto desconhecido devolve o ErrProduto embrulhado, com
+o nome: pizza: produto desconhecido. Repetir um produto soma a
+quantidade.
+
+Cada linha da entrada é "PRODUTO N". Exemplo, com as linhas suco 2,
+pizza 1, bolo 1 e suco 1:
+
+  Erro: pizza: produto desconhecido
+  3 x suco = R$ 21,00
+  1 x bolo = R$ 9,25
+  Total: R$ 30,25
+
+Se for ErrProduto, a main mostra também: Temos: bolo, cafe, suco
+Essa linha aparece uma vez só, no fim, depois do total. O pacote
+cardapio oferece a lista em Produtos() []string, em ordem alfabética.

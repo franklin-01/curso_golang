@@ -1,0 +1,29 @@
+EXERCÍCIO 09/04/5 - DESAFIO: COMPACTADOR
+========================================================================
+
+REVISA: módulo 04, 06/02 e todo o módulo 09
+
+Um jeito simples de encurtar textos é trocar repetições por números:
+"aaaab" vira "4ab". O go.mod (module compacta) já existe na pasta ex5.
+Crie compacta.go:
+
+  Compactar(s string) (string, error)
+      cada sequência de 2 ou mais caracteres iguais vira a quantidade e
+      o caractere. Funciona com acentos: "ééé" vira "3é". Um texto com
+      dígitos de 0 a 9, ou que não seja UTF-8 válido, devolve ErrEntrada
+  Descompactar(s string) (string, error)
+      o contrário. ErrFormato quando há um número no fim ("a3"), um
+      número menor que 2 ou começado por zero ("0a", "1a", "03a"), uma
+      quantidade acima de 1000000, ou UTF-8 inválido
+
+Entregue também, no pacote compacta_test:
+
+  - tabelas para as duas funções e para os erros;
+  - um exemplo de Compactar, com Output;
+  - FuzzIdaEVolta: Descompactar(Compactar(s)) é s, quando não há erro;
+  - FuzzDescompactar: nunca há pânico, seja qual for o texto;
+  - um benchmark de cada função;
+  - cobertura de pelo menos 90%.
+
+São pelo menos 15 casos com nome. Atenção ao limite: "9999999999999a"
+não pode travar o computador.

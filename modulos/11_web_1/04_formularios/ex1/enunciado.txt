@@ -1,0 +1,13 @@
+EXERCÍCIO 11/04/1 - LIVRO DE PRESENÇA
+========================================================================
+
+A página da pasta ex1 já tem o formulário. Falta o programa receber o
+que foi digitado. Complete o handler assinar, em main.go:
+
+  1. leia o campo nome, sem os espaços em volta;
+  2. se estiver vazio, responda 422, com a página e o texto "informe o
+     nome";
+  3. senão, guarde o nome e redirecione para / com o status 303.
+
+Teste no navegador: assine, atualize a página e veja que o nome não se
+repete.

@@ -1,0 +1,2 @@
+Um switch dentro de um for infinito. O break do case 0 precisa de um
+rótulo para encerrar o for. O "Ate logo" pode ficar depois do laço.

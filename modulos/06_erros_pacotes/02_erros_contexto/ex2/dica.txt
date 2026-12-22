@@ -1,0 +1,2 @@
+fmt.Errorf("apagar %q: %w", item, err). O %q já põe as aspas, e o %w
+guarda a causa.

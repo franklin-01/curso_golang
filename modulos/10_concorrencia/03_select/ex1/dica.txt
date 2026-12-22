@@ -1,0 +1,2 @@
+O canal precisa de um lugar no buffer: make(chan string, 1). O select
+tem dois casos: receber do canal e receber de time.After(prazo).

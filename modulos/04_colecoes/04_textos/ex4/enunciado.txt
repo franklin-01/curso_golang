@@ -1,0 +1,24 @@
+EXERCÍCIO 04/04/4 - MENSAGEM SECRETA
+========================================================================
+
+REVISA: 01/04 (resto), 02/01 (faixas), 02/02 (switch), 03/01 (funções)
+
+Na CIFRA DE CÉSAR, cada letra é trocada por outra, algumas posições à
+frente no alfabeto. Com chave 3, a vira d, b vira e, e z vira c.
+
+Crie main.go na pasta ex4 com:
+
+  cifrar(texto string, chave int) string
+      só muda as letras de a a z e de A a Z; o resto fica igual
+  decifrar(texto string, chave int) string
+      desfaz, usando a própria função cifrar
+
+A main lê a operação (c ou d), a chave e uma palavra:
+
+  Operacao: c
+  Chave: 3
+  Palavra: Zebra-10
+  Resultado: Cheud-10
+
+Para outra operação, mostre: Operacao invalida
+A chave pode ser qualquer inteiro, até maior que 26 ou negativo.

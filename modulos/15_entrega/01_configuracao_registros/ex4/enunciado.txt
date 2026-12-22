@@ -1,0 +1,29 @@
+EXERCÍCIO 15/01/4 - A CAIXA-PRETA
+========================================================================
+
+REVISA: 08/01 e 08/02 (interfaces), 08/03 (recursão), 10/04 (mutex)
+
+Em produção, o nível é Info. Mas, quando algo quebra, seria bom ver as
+últimas mensagens de Debug. Uma caixa-preta guarda tudo na memória, e só
+repassa o que o registro normal aceita.
+
+Um slog.Handler é uma interface com quatro métodos; veja-os com
+go doc slog.Handler. O go.mod (module caixapreta) já existe na pasta
+ex4. Crie o pacote caixapreta:
+
+  type Linha struct    Hora time.Time; Nivel slog.Level; Texto string;
+                       Campos map[string]string
+
+  type Caixa struct    é um slog.Handler
+  Nova(proximo slog.Handler, maximo int) *Caixa
+  (c *Caixa) Ultimas() []Linha      da mais antiga para a mais nova; no
+                                    máximo, maximo
+
+  - guarda as mensagens de todos os níveis; repassa a proximo só quando
+    proximo.Enabled diz que sim, e devolve o erro dele;
+  - With e WithGroup criam outro Handler, que escreve na MESMA caixa;
+  - os campos em grupos têm nomes com ponto: pedido.cliente.nome. Um
+    grupo sem nome não acrescenta nada. Campos vazios (slog.Attr{}) são
+    ignorados, e valores com LogValue são resolvidos;
+  - pode ser usada por várias goroutines, e Ultimas devolve uma cópia:
+    nem a lista nem os maps são os de dentro.

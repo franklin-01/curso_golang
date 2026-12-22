@@ -1,0 +1,3 @@
+As instruções são executadas de cima para baixo: mude as linhas de
+lugar no editor. No RSCode, Alt+seta para cima ou para baixo move a
+linha. Por fim, salve e rode: gofmt -w main.go

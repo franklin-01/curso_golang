@@ -1,0 +1,2 @@
+O retorno vira (float64, error). Devolva errors.New("divisao por zero")
+em um caso e nil no outro. O import precisa de "errors".

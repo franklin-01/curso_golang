@@ -1,0 +1,133 @@
+AULA 07/04 - OPÇÕES E SUBCOMANDOS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Criar comandos com opções, como -n 5, e com subcomandos, como em
+go build e go test.
+
+O PACOTE FLAG
+------------------------------------------------------------------------
+
+  n := flag.Int("n", 1, "quantas vezes repetir")
+  grito := flag.Bool("grito", false, "usa maiusculas")
+  nome := flag.String("nome", "mundo", "quem cumprimentar")
+  flag.Parse()
+
+  fmt.Println(*n, *grito, *nome)
+
+Cada função recebe o nome da opção, o valor padrão e a explicação, e
+devolve um PONTEIRO. O valor só chega depois do flag.Parse(); por isso
+usamos o * para ler.
+
+  $ ./ola -n 3 -nome Ana -grito
+  $ ./ola -n=3 --nome=Ana             também funciona
+
+Para um bool, basta a presença: -grito. Para desligar: -grito=false.
+
+Existem também flag.Float64 e flag.Duration, que veremos adiante.
+
+O QUE VOCÊ GANHA DE GRAÇA
+------------------------------------------------------------------------
+
+  $ ./ola -h                mostra todas as opções
+  $ ./ola -n abc            avisa que o valor é inválido
+  $ ./ola -xyz              avisa que a opção não existe
+
+Nos dois últimos casos, o programa termina com o código 2.
+
+OS OUTROS ARGUMENTOS
+------------------------------------------------------------------------
+
+O que sobra depois das opções fica em flag.Args(), um []string:
+
+  $ ./ola -n 3 bom dia
+
+  flag.Args()        [bom dia]
+  flag.NArg()        2
+  flag.Arg(0)        "bom"
+
+ATENÇÃO: as opções vêm ANTES. O flag para no primeiro argumento que não
+começa com - . Em ./ola bom -n 3, o -n é só mais um texto.
+
+SUA MENSAGEM DE USO
+------------------------------------------------------------------------
+
+  flag.Usage = func() {
+      fmt.Fprintln(os.Stderr, "Uso: ola [opcoes] TEXTO...")
+      flag.PrintDefaults()
+  }
+
+Defina antes do Parse. Se um valor não fizer sentido para o seu
+programa, avise e chame flag.Usage() e os.Exit(2).
+
+SUBCOMANDOS
+------------------------------------------------------------------------
+
+Em go build -o ola, o build é um SUBCOMANDO, com as suas próprias
+opções. Para cada um, crie um FlagSet:
+
+  func somar(args []string) error {
+      fs := flag.NewFlagSet("somar", flag.ExitOnError)
+      dobro := fs.Bool("dobro", false, "dobra o resultado")
+      fs.Parse(args)
+      ...
+      // fs.Args(), fs.NArg() e fs.Arg(i) funcionam igual
+  }
+
+  func main() {
+      if len(os.Args) < 2 {
+          ... mostra o uso e sai com 2 ...
+      }
+      var err error
+      switch os.Args[1] {
+      case "somar":
+          err = somar(os.Args[2:])
+      case "listar":
+          err = listar(os.Args[2:])
+      default:
+          ... comando desconhecido ...
+      }
+      ...
+  }
+
+O flag.ExitOnError faz o Parse encerrar o programa, com o código 2, se
+uma opção estiver errada.
+
+  $ ./calc somar -dobro 1 2
+
+A ordem é: programa, subcomando, opções, argumentos.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/calc. Experimente:
+
+  $ go build -o calc .
+  $ ./calc somar 1 2 3
+  $ ./calc somar -dobro 1 2 3
+  $ ./calc repetir -n 3 -sep , go
+  $ ./calc repetir -h
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  A opção fica sempre com o valor padrão
+      Faltou o flag.Parse(), ou a opção veio depois dos argumentos.
+
+  Aparece 0xc000012345 no lugar do valor
+      Faltou o * .
+
+  flag provided but not defined: -x
+      A opção -x não existe neste programa.
+
+  ./calc somar -1 2 reclama da opção -1
+      O -1 parece uma opção. Use -- para encerrar as opções:
+      ./calc somar -- -1 2
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 07/04
+  ./curso abrir 07/04/1

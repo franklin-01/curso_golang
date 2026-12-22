@@ -1,0 +1,2 @@
+Comece com menor = a e maior = a. Depois compare com b e com c, um if
+para cada comparação.

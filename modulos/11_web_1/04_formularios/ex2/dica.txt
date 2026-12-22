@@ -1,0 +1,2 @@
+F = C * 9 / 5 + 32. Troque a vírgula por ponto antes do ParseFloat. No
+template: <option value="c"{{if eq .Para "c"}} selected{{end}}>.

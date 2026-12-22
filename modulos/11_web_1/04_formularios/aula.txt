@@ -1,0 +1,134 @@
+AULA 11/04 - FORMULÁRIOS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Receber dados digitados em uma página, conferi-los e explicar os erros.
+
+O FORMULÁRIO
+------------------------------------------------------------------------
+
+  <form method="post" action="/contatos">
+    <label>Nome <input name="nome" value="{{.Nome}}"></label>
+    <label>Email <input name="email" type="email"></label>
+    <textarea name="texto"></textarea>
+    <select name="cor">
+      <option value="azul">Azul</option>
+      <option value="verde" selected>Verde</option>
+    </select>
+    <input type="checkbox" name="aceito" value="sim">
+    <button>Enviar</button>
+  </form>
+
+O navegador junta os campos que têm name e manda para o endereço de
+action, no corpo de um POST:
+
+  nome=Ana&email=ana%40x.com&texto=oi&cor=verde
+
+É o mesmo formato da parte depois do ?. Um checkbox desmarcado não é
+mandado. Com method="get", os dados vão no endereço: use para buscas,
+nunca para senhas nem para mudar algo.
+
+LER
+------------------------------------------------------------------------
+
+  nome := strings.TrimSpace(r.PostFormValue("nome"))
+
+O PostFormValue lê o corpo na primeira chamada e esconde os erros. Para
+vê-los, e limitar o tamanho, chame antes:
+
+  r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
+  if err := r.ParseForm(); err != nil {
+      http.Error(w, "formulario invalido", http.StatusBadRequest)
+      return
+  }
+  cores := r.PostForm["cor"]        todos os valores de um campo
+
+VALIDAR, SEMPRE NO SERVIDOR
+------------------------------------------------------------------------
+
+Atributos como required e type="email" ajudam quem digita, mas qualquer
+um pode mandar um pedido com o curl. O servidor confere TUDO de novo.
+
+Junte todos os erros, um por campo, e devolva o formulário preenchido:
+
+  type Formulario struct {
+      Nome, Email string
+      Erros       map[string]string
+  }
+
+  func (f *Formulario) validar() bool {
+      f.Erros = make(map[string]string)
+      if f.Nome == "" {
+          f.Erros["nome"] = "informe o nome"
+      }
+      ...
+      return len(f.Erros) == 0
+  }
+
+  <input name="nome" value="{{.Nome}}">
+  {{with .Erros.nome}}<p class="erro">{{.}}</p>{{end}}
+
+Se há erros, mostre a mesma página, com o status 422
+(StatusUnprocessableEntity). Ninguém gosta de digitar tudo de novo. A
+exceção são as senhas, que nunca voltam para a página.
+
+POST, REDIRECIONAR, GET
+------------------------------------------------------------------------
+
+Se o POST respondesse com uma página, atualizar o navegador mandaria o
+formulário outra vez: duas compras! Depois de gravar, redirecione:
+
+  http.Redirect(w, r, "/contatos", http.StatusSeeOther)       // 303
+
+O 303 diz: busque este outro endereço, com GET. Atualizar repete só o
+GET, que não muda nada.
+
+O navegador só manda formulários com GET e POST. Para apagar, use uma
+rota como POST /contatos/{id}/apagar, com um <form> de um botão só.
+Nunca um link: programas que seguem links apagariam tudo.
+
+A FORMA DE UM HANDLER
+------------------------------------------------------------------------
+
+  1. ler       r.PostFormValue
+  2. validar   se há erros: 422 e a página com eles
+  3. fazer     gravar, com o mutex
+  4. responder 303
+
+ARQUIVOS
+------------------------------------------------------------------------
+
+Para receber arquivos, o formulário precisa de
+enctype="multipart/form-data" e de um <input type="file" name="foto">:
+
+  f, info, err := r.FormFile("foto")
+  defer f.Close()                    // f e um io.Reader
+
+Não use info.Filename como nome no disco: ele vem do visitante, e pode
+ser ../../algo.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/convidados. Grave, atualize a página e veja
+que nada se repete.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  O campo chega vazio
+      Falta o name no input, ou ele tem outro nome no Go.
+
+  405 Method Not Allowed
+      O form não tem method="post", e o navegador fez um GET.
+
+  Atualizar a página grava de novo
+      Falta o redirecionamento com 303.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 11/04
+  ./curso abrir 11/04/1

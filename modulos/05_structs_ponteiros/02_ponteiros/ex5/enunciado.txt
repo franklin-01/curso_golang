@@ -1,0 +1,32 @@
+EXERCÍCIO 05/02/5 - DESAFIO: O TREM
+========================================================================
+
+REVISA: módulos 02 a 04, 05/01 e ponteiros
+
+Um trem é uma corrente: cada vagão sabe quem é o PRÓXIMO. O último
+aponta para nil. Essa estrutura se chama LISTA LIGADA:
+
+  type Vagao struct {
+      Carga   string
+      Peso    int
+      Proximo *Vagao
+  }
+
+Crie main.go na pasta ex5 com estas funções. O trem é representado pelo
+ponteiro para o primeiro vagão; um trem vazio é nil:
+
+  engatar(trem *Vagao, carga string, peso int) *Vagao
+      põe um vagão no FIM; devolve o primeiro vagão
+  contar(trem *Vagao) int
+  pesoTotal(trem *Vagao) int
+  soltar(trem *Vagao, carga string) (*Vagao, bool)
+      tira o primeiro vagão com essa carga, em qualquer posição;
+      devolve o novo começo do trem
+
+Não use slices nem maps. A main engata soja 40, milho 30 e ferro 90,
+solta milho, tenta soltar ouro e mostra:
+
+  soja(40) -> milho(30) -> ferro(90)
+  Vagoes: 3 Peso: 160
+  Ouro nao esta no trem
+  soja(40) -> ferro(90)

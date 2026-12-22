@@ -1,0 +1,13 @@
+EXERCÍCIO 15/01/1 - LER O AMBIENTE
+========================================================================
+
+Complete ambiente.go. Carregar lê a configuração de uma loja:
+
+  LOJA_BANCO      obrigatória
+  LOJA_ENDERECO   padrão localhost:8080
+  LOJA_PRAZO      padrão 10s; uma duração maior que zero
+  LOJA_NIVEL      padrão info; debug, info, warn ou error
+  LOJA_HTTPS      padrão false; true ou false
+
+  - uma variável vazia vale o mesmo que uma que não existe;
+  - devolva todos os erros juntos. Cada um diz o nome da variável.

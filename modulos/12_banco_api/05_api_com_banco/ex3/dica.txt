@@ -1,0 +1,4 @@
+Busque limite + 1 notas: se vier a mais, corte-a e preencha proximo com
+o último id que ficou. "proximo" com omitempty e tipo int64. No PUT, o
+UPDATE ... WHERE id = ? AND versao = ? decide; só depois de um
+RowsAffected 0 é que se busca a nota, para escolher entre 404 e 409.

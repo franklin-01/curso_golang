@@ -1,0 +1,2 @@
+Abra o arquivo uma vez só, antes do laço, com os.OpenFile e as três
+opções da aula. Dentro do laço, use fmt.Fprintln(f, linha).

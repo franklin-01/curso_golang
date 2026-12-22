@@ -1,0 +1,3 @@
+Uma função interna ler(nome, padrao) resolve o vazio e o que falta de
+uma vez. slog.Level tem o método UnmarshalText, como no exemplo da aula.
+errors.Join sem nenhum erro devolve nil.

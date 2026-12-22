@@ -1,0 +1,13 @@
+EXERCÍCIO 01/04/1 - A SALA
+========================================================================
+
+O programa da pasta ex1 calcula a área e o perímetro de uma sala.
+Troque os zeros pelas contas, usando as variáveis:
+
+  - área: largura vezes comprimento;
+  - perímetro: duas vezes a soma da largura com o comprimento.
+
+O resultado deve ser:
+
+  Area: 40
+  Perimetro: 26

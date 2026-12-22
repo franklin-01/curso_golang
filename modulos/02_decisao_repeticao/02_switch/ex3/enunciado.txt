@@ -1,0 +1,15 @@
+EXERCÍCIO 02/02/3 - CONTA RÁPIDA
+========================================================================
+
+REVISA: 02/01 (if dentro de outro bloco)
+
+Leia um número, um operador e outro número, separados por espaço. Os
+números são float64, e o operador é string. Exemplo de execução:
+
+  Conta: 10 / 4
+  Resultado: 2.50
+
+Os operadores são + - * e / . Mostre também estes avisos:
+
+  Operador invalido
+  Erro: divisao por zero

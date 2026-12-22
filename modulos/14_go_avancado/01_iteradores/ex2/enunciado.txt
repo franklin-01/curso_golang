@@ -1,0 +1,23 @@
+EXERCÍCIO 14/01/2 - UMA LINHA DE MONTAGEM
+========================================================================
+
+O go.mod (module encadear) já existe na pasta ex2. Crie, do zero,
+encadear.go, no pacote encadear:
+
+  Transformar[A, B any](s iter.Seq[A], f func(A) B) iter.Seq[B]
+  Filtrar[T any](s iter.Seq[T], f func(T) bool) iter.Seq[T]
+  Primeiros[T any](s iter.Seq[T], n int) iter.Seq[T]
+  Pular[T any](s iter.Seq[T], n int) iter.Seq[T]
+  Enquanto[T any](s iter.Seq[T], f func(T) bool) iter.Seq[T]
+        para no primeiro que não passa
+  Juntar[T any](ss ...iter.Seq[T]) iter.Seq[T]
+        uma sequência depois da outra
+  Numerar[T any](s iter.Seq[T]) iter.Seq2[int, T]
+        com um número, a partir de 0
+
+  - nada é guardado em slices: um valor passa por toda a linha antes de
+    o próximo ser pedido;
+  - nenhuma pede mais valores do que precisa. Primeiros(s, 3) não pede o
+    quarto, e Primeiros(s, 0) não pede nenhum;
+  - o mesmo iterador pode ser percorrido duas vezes, com o mesmo
+    resultado.

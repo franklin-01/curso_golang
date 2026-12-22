@@ -1,0 +1,17 @@
+EXERCÍCIO 04/05/2 - NUMERANDO LINHAS
+========================================================================
+
+Crie main.go na pasta ex2. O programa lê todas as linhas da entrada e
+mostra cada uma com o seu número, em 3 posições. No fim, diz quantas
+linhas leu e quantas estavam vazias:
+
+    1  Batatinha quando nasce
+    2
+    3  espalha a rama pelo chao
+  Linhas: 3
+  Vazias: 1
+
+Entre o número e o texto, há dois espaços. Uma linha só com espaços
+também conta como vazia.
+
+Teste com o próprio código: go run main.go < main.go

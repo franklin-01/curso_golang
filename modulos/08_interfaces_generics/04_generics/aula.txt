@@ -1,0 +1,123 @@
+AULA 08/04 - GENERICS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Escrever uma vez a lógica que serve para vários tipos, sem perder a
+verificação do compilador.
+
+O PROBLEMA
+------------------------------------------------------------------------
+
+  func maiorInt(a, b int) int { ... }
+  func maiorFloat(a, b float64) float64 { ... }
+  func maiorTexto(a, b string) string { ... }
+
+Três cópias da mesma lógica. Com any, perderíamos os tipos. A solução é
+um PARÂMETRO DE TIPO:
+
+  func Maior[T cmp.Ordered](a, b T) T {
+      if a > b {
+          return a
+      }
+      return b
+  }
+
+  Maior(3, 7)              T é int, descoberto pelos argumentos
+  Maior("a", "b")          T é string
+  Maior[float64](1, 2.5)   dá para dizer explicitamente
+
+Entre colchetes: o nome do tipo, T por costume, e a RESTRIÇÃO, que diz
+o que se pode fazer com ele.
+
+RESTRIÇÕES
+------------------------------------------------------------------------
+
+  any              qualquer tipo; só dá para guardar e passar adiante
+  comparable       aceita == e != ; é o que uma chave de map exige
+  cmp.Ordered      aceita < e > : números e textos
+
+Você pode criar as suas. A restrição é uma interface que lista tipos:
+
+  type Numero interface {
+      ~int | ~int64 | ~float64
+  }
+
+O ~int significa "int, ou um tipo criado a partir dele", como o nosso
+type Dinheiro int.
+
+MAIS DE UM TIPO
+------------------------------------------------------------------------
+
+  func Mapear[A, B any](lista []A, f func(A) B) []B {
+      resultado := make([]B, 0, len(lista))
+      for _, item := range lista {
+          resultado = append(resultado, f(item))
+      }
+      return resultado
+  }
+
+  tamanhos := Mapear(nomes, func(s string) int { return len(s) })
+
+As funções do pacote slices que você já usa são assim: slices.Sort,
+slices.Contains, slices.SortFunc.
+
+TIPOS GENÉRICOS
+------------------------------------------------------------------------
+
+  type Pilha[T any] struct {
+      itens []T
+  }
+
+  func (p *Pilha[T]) Empilhar(item T) {
+      p.itens = append(p.itens, item)
+  }
+
+  var p Pilha[string]        aqui é obrigatório dizer o tipo
+  p.Empilhar("a")
+  p.Empilhar(1)              não compila: a proteção continua
+
+O VALOR ZERO DE T
+------------------------------------------------------------------------
+
+Para devolver "nada" quando não se conhece o tipo:
+
+  var zero T
+  return zero, false
+
+QUANDO USAR
+------------------------------------------------------------------------
+
+  Generics      a mesma lógica, com tipos diferentes: listas,
+                conjuntos, filtros, caches
+  Interface     os mesmos métodos, com lógicas diferentes
+  Nenhum        há um tipo só. Comece sempre por aqui!
+
+Repetir duas vezes não é problema. Pense em generics na terceira.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/caixas.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  invalid operation: a > b (type parameter T cannot use operator >)
+      A restrição é any. Use cmp.Ordered.
+
+  cannot use generic type Pilha[T any] without instantiation
+      Faltou o tipo: Pilha[int].
+
+  in call to Zero, cannot infer T
+      Nenhum argumento revela o tipo. Escreva Zero[int]().
+
+  string does not satisfy Numero
+      O tipo usado não está na restrição.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 08/04
+  ./curso abrir 08/04/1

@@ -1,0 +1,32 @@
+EXERCÍCIO 01/05/5 - DESAFIO: CAIXA ELETRÔNICO
+========================================================================
+
+REVISA: módulo 00 e todos os tópicos do módulo 01
+
+Crie na pasta ex5 um programa que leia o nome do cliente (uma palavra),
+o saldo e o valor do saque (os dois int, em reais). Ele deve dizer
+quantas notas entregar, usando sempre as maiores primeiro.
+
+Exemplo de execução:
+
+  Nome: Ana
+  Saldo: 1000
+  Saque: 387
+  Cliente: Ana
+  Notas de 100:     3
+  Notas de 50:      1
+  Notas de 20:      1
+  Notas de 10:      1
+  Total de notas: 6
+  Nao entregue: 7
+  Saldo final: 620
+  Saldo abaixo de 100: false
+
+Regras:
+
+  - nas linhas das notas, use um Printf com duas colunas: o texto ocupa
+    15 posições, à esquerda, e a quantidade ocupa 4, à direita;
+  - o que não dá para pagar com essas notas é "Nao entregue" e
+    continua no saldo;
+  - supomos que o saldo é sempre suficiente;
+  - faça as contas com / e % ; use comentários e gofmt.

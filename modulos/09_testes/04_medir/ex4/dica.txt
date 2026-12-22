@@ -1,0 +1,3 @@
+Inverter trabalha com bytes, e "é" tem dois. Converta para []rune.
+Palindromo quebra com o texto vazio. Comando: go test -fuzz
+'^FuzzInverter$' -fuzztime 10s. Boas sementes: "", "é", "a ", "Aa".

@@ -1,0 +1,2 @@
+Anote cada palavra assim que encontrar. Os caminhos escritos nas pistas
+partem sempre da pasta ex5. São quatro palavras no total.

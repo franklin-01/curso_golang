@@ -1,0 +1,24 @@
+MÓDULO 01 - LÓGICA E PRIMEIROS PASSOS
+========================================================================
+
+Duração: 4 dias de estudo.
+
+Ao terminar, você será capaz de:
+
+  - dividir um problema em passos, na ordem certa;
+  - guardar informações em variáveis;
+  - escolher o tipo certo para cada informação;
+  - fazer contas e comparações;
+  - criar programas que conversam com o usuário.
+
+Tópicos:
+
+  01  Algoritmos
+  02  Variáveis
+  03  Tipos de dados
+  04  Operadores
+  05  Entrada e saída
+  Projeto: conversor de medidas
+
+Você vai usar tudo do módulo 00: terminal, editor, go run, go build e
+gofmt.

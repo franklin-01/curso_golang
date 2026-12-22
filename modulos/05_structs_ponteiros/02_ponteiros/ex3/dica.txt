@@ -1,0 +1,3 @@
+Em maisCaro, guarde um ponteiro: maior := &produtos[0], e troque-o por
+&produtos[i] quando achar um preço maior. Não use a variável de valor
+do range.

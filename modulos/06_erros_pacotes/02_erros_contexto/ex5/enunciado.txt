@@ -1,0 +1,35 @@
+EXERCÍCIO 06/02/5 - DESAFIO: TAREFAS QUE FALHAM
+========================================================================
+
+REVISA: módulos 03 a 05, 06/01, panic e recover
+
+Um programa executa várias tarefas. Uma tarefa que falha, ou que entra
+em pânico, não pode derrubar as outras. Crie main.go na pasta ex5 com:
+
+  ErrTemporario                    "falha temporaria"
+  type ErroPanico struct           Valor (any); mensagem "panico: ..."
+  proteger(f func() error) error
+      executa f; se houver pânico, devolve um *ErroPanico com o valor
+  tentar(vezes int, f func() error) error
+      executa f (com proteger) até dar certo, no máximo "vezes" vezes.
+      Só tenta de novo se o erro for ErrTemporario; qualquer outro é
+      devolvido na hora. Se esgotar, devolve o último erro embrulhado:
+      desisti apos 3 tentativas: falha temporaria
+
+O tipo any aceita qualquer valor; é o que o recover devolve.
+
+A main executa, nesta ordem, com até 3 tentativas cada:
+
+  "backup"      dá certo de primeira
+  "email"       falha 2 vezes com ErrTemporario e depois dá certo
+  "relatorio"   acessa o índice 5 de um slice vazio (use uma variável
+                para o índice)
+  "sincronia"   sempre falha com ErrTemporario
+
+E mostra:
+
+  backup: ok
+  email: ok
+  relatorio: defeito no programa
+  sincronia: desisti apos 3 tentativas: falha temporaria
+  Falhas: 2

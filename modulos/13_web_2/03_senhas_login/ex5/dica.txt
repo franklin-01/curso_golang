@@ -1,0 +1,3 @@
+As permissões podem ficar em uma coluna só, juntas por espaços: então,
+nenhuma pode ter espaços nem ser vazia. Cuidado ao procurar: "ler" não é
+"reler". Separe com strings.Fields e use slices.Contains.

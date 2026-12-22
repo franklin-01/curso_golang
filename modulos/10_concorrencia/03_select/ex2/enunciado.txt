@@ -1,0 +1,22 @@
+EXERCÍCIO 10/03/2 - A PORTA DO CINEMA
+========================================================================
+
+Um cinema tem poucos lugares. Um canal com buffer pode contá-los: cada
+pessoa que entra ocupa um lugar no buffer. Crie main.go na pasta ex2:
+
+  NovaPorta(lugares int) *Porta
+  (p *Porta) Tentar() bool                      entra se houver lugar;
+                                                nunca espera
+  (p *Porta) Esperar(prazo time.Duration) bool  espera por um lugar até
+                                                o prazo
+  (p *Porta) Sair()                             libera um lugar. Se
+                                                ninguém entrou, não faz
+                                                nada, nem trava
+
+A main, com 1 lugar: tenta entrar duas vezes; pede para alguém sair em
+100 ms, em outra goroutine, e espera até 1 segundo; e espera de novo,
+por 50 ms:
+
+  true false
+  true
+  false

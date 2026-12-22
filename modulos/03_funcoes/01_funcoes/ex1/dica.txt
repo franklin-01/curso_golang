@@ -1,0 +1,1 @@
+A função devolve o resultado com return. Troque só o zero.

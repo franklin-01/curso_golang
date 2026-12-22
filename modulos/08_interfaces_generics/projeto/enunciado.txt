@@ -1,0 +1,102 @@
+PROJETO 08 - ARMAZENAMENTO PLUGÁVEL
+========================================================================
+
+REVISA: módulos 05 a 08
+
+Muitos programas guardam dados, e o lugar muda com o tempo: primeiro um
+arquivo, depois um banco. Se o programa depender de uma INTERFACE,
+trocar o lugar não mexe no resto. É o que faremos aqui, e é o que
+permitirá usar um banco de dados no módulo 12.
+
+O PROGRAMA
+------------------------------------------------------------------------
+
+Um caderno de recados, controlado por comandos na entrada:
+
+  guardar CHAVE TEXTO...       nada, quando dá certo
+  pegar CHAVE                  o texto
+  apagar CHAVE                 nada, quando dá certo
+  listar                       as chaves, em ordem alfabética
+
+  $ ./recados -tipo json -arquivo dados.json
+  guardar pao comprar na volta
+  pegar pao
+  comprar na volta
+  pegar leite
+  Erro: leite: chave nao existe
+
+As opções:
+
+  -tipo T         memoria (padrão), json ou texto
+  -arquivo A      onde guardar; obrigatório em json e texto
+  -registro       mostra no stderr cada operação feita
+
+A ORGANIZAÇÃO
+------------------------------------------------------------------------
+
+  go.mod                     module exemplo.com/recados
+  main.go                    opções e comandos
+  armazem/armazem.go         a interface, os erros e a função Abrir
+  armazem/memoria.go
+  armazem/json.go
+  armazem/texto.go
+  armazem/registro.go
+  leia.txt
+
+O PACOTE ARMAZEM
+------------------------------------------------------------------------
+
+  type Armazem interface {
+      Guardar(chave, texto string) error
+      Pegar(chave string) (string, error)
+      Apagar(chave string) error
+      Chaves() ([]string, error)            em ordem alfabética
+  }
+
+  ErrNaoExiste          "chave nao existe"
+  ErrTipo               "tipo desconhecido"
+
+  Abrir(tipo, arquivo string) (Armazem, error)
+  ComRegistro(a Armazem, w io.Writer) Armazem
+
+Os três tipos obedecem às MESMAS regras:
+
+  - Pegar e Apagar de uma chave ausente devolvem um erro que embrulha
+    ErrNaoExiste, com a chave: leite: chave nao existe
+  - Guardar uma chave existente troca o texto;
+  - nos de arquivo, cada mudança é gravada na hora: abrir de novo o
+    mesmo arquivo encontra os dados. Um arquivo que não existe é um
+    armazém vazio;
+  - o texto pode ter qualquer coisa, inclusive = , aspas, barras e até
+    fim de linha. A chave também, menos ser vazia: "chave vazia".
+
+O tipo json grava um objeto {"chave": "texto"}. O tipo texto grava uma
+linha por recado, no formato:
+
+  "chave"="texto"
+
+com as duas partes escritas por strconv.Quote e em ordem alfabética.
+
+ComRegistro embrulha QUALQUER armazém e escreve em w, depois de cada
+operação, uma destas linhas:
+
+  guardar pao: ok
+  pegar leite: leite: chave nao existe
+  listar: ok
+
+ERROS DO PROGRAMA
+------------------------------------------------------------------------
+
+  Erro: comando invalido                 na tela, e continua
+  Erro: tipo desconhecido: "xml"         no stderr, código 2
+  Erro: falta a opcao -arquivo           no stderr, código 2
+
+Um arquivo corrompido: "Erro: " e o erro, no stderr, com código 1, sem
+gravar por cima.
+
+ENTREGA
+------------------------------------------------------------------------
+
+  - a main.go só conhece a interface: ela não cita os tipos concretos;
+  - código formatado, aprovado pelo go vet ./..., e um leia.txt que
+    explique como acrescentar um novo tipo de armazém.

@@ -1,0 +1,3 @@
+Um map[string]*item[T], com o valor e a hora em que vence. Uma função
+interna, achar(r) *item[T], que precisa do mutex, confere o cookie e o
+prazo, e renova. O zero de T: var zero T.

@@ -1,0 +1,3 @@
+func resumir[K cmp.Ordered](w io.Writer, vendas []Venda, chave
+func(Venda) K) usa as outras três. As assinaturas: Agrupar[K
+comparable, T any], Chaves[K cmp.Ordered, V any](m map[K]V) []K.

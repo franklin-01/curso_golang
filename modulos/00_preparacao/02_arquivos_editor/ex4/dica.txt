@@ -1,0 +1,3 @@
+Use o asterisco: mv bagunca/*.txt textos/
+O * não pega arquivos ocultos. Veja o nome dele com ls -a bagunca e
+apague pelo nome completo.

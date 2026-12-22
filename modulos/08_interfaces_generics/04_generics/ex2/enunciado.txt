@@ -1,0 +1,20 @@
+EXERCÍCIO 08/04/2 - CAIXA DE FERRAMENTAS
+========================================================================
+
+Crie main.go na pasta ex2 com três funções genéricas:
+
+  Filtrar(lista, f)            os itens para os quais f devolve true
+  Mapear(lista, f)             o resultado de f para cada item, que pode
+                               ser de outro tipo
+  Reduzir(lista, inicio, f)    junta tudo em um valor: começa com inicio
+                               e, a cada item, faz acumulado =
+                               f(acumulado, item). O acumulado pode ser
+                               de outro tipo
+
+A assinatura completa, com os parâmetros de tipo, faz parte do
+exercício. A main parte de []string{"go", "", "vim", "linux"}, tira os
+vazios, troca cada um pelo seu tamanho e soma:
+
+  [go vim linux]
+  [2 3 5]
+  10

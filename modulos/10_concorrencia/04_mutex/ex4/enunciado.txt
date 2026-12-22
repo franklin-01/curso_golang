@@ -1,0 +1,24 @@
+EXERCÍCIO 10/04/4 - UMA BUSCA POR CHAVE
+========================================================================
+
+REVISA: 08/04 (cache genérico), 09/03 (dublês), sync.Once, Mutex
+
+Cem pessoas abrem a mesma página ao mesmo tempo, e o cache está vazio.
+Um cache ingênuo faria cem buscas iguais. Crie main.go na pasta ex4:
+
+  NovoCache[K comparable, V any](buscar func(K) (V, error)) *Cache[K, V]
+  (c *Cache[K, V]) Pegar(chave K) (V, error)
+
+  - se há um valor guardado, devolve-o sem buscar;
+  - se há uma busca DAQUELA chave em andamento, espera por ela e devolve
+    o mesmo resultado, sem buscar de novo;
+  - buscas de chaves diferentes acontecem ao mesmo tempo: não segure a
+    chave do cache enquanto busca;
+  - um erro é devolvido a todos os que esperavam, mas não fica guardado:
+    o próximo Pegar busca de novo.
+
+A main tem uma busca que leva 100 ms, conta quantas foram feitas e
+devolve o tamanho do texto. 50 goroutines pedem "go" e 50 pedem "linux":
+
+  buscas: 2
+  2 5

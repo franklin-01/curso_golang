@@ -1,0 +1,36 @@
+EXERCÍCIO 12/05/4 - A CÓPIA LOCAL
+========================================================================
+
+REVISA: 06/02 (erros), 10/05 (contexto, tentar de novo), 12/03, 12/04
+
+Um programa precisa funcionar sem internet, e por isso guarda uma cópia
+dos produtos de uma API. O go.mod (module sincronizar) já existe na
+pasta ex4. Crie sincronizar.go, no pacote sincronizar:
+
+  Abrir(arquivo string) (*sql.DB, error)
+        a tabela produtos: id, chave; nome, TEXT; preco, INTEGER
+
+  type Cliente struct    HTTP *http.Client; Base string;
+                         Tentativas int; Pausa time.Duration
+
+  (c Cliente) Sincronizar(ctx, db *sql.DB) (Resultado, error)
+
+  type Resultado struct    Novos, Mudados, Apagados int
+
+A API tem páginas, com o cursor da aula. A primeira é GET BASE/produtos:
+
+  {"itens": [{"id": 1, "nome": "cafe", "preco": 1590}], "proximo": 1}
+
+A seguinte é GET BASE/produtos?depois=1, e assim até não haver proximo.
+
+  - depois de Sincronizar, a tabela fica igual à API: os que não vieram
+    mais são apagados;
+  - se qualquer página falhar, a tabela não muda em nada;
+  - a transação só começa depois de baixar tudo: a rede é lenta, e o
+    banco não pode ficar preso esperando;
+  - status 429 ou 5xx, ou um erro de rede: tente de novo, até Tentativas
+    ao todo por página, esperando Pausa, depois 2*Pausa, 4*Pausa...
+    Outros status são erro na hora;
+  - se proximo não aumentar, a API está com defeito: erro, em vez de um
+    laço sem fim;
+  - o contexto interrompe até as pausas.

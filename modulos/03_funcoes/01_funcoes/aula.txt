@@ -1,0 +1,130 @@
+AULA 03/01 - CRIANDO FUNÇÕES
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Dar nome a um trecho de código, enviar dados a ele e receber uma
+resposta.
+
+POR QUE USAR FUNÇÕES
+------------------------------------------------------------------------
+
+Uma FUNÇÃO é um pedaço de programa com nome. Você já usa várias:
+fmt.Println, len, main. Criar as suas serve para:
+
+  - não repetir código;
+  - dividir um problema grande em partes pequenas;
+  - dar nomes às ideias, deixando o programa mais fácil de ler.
+
+A FORMA DE UMA FUNÇÃO
+------------------------------------------------------------------------
+
+  func dobro(n int) int {
+      return n * 2
+  }
+
+  func       a palavra que cria uma função
+  dobro      o nome
+  (n int)    o PARÂMETRO: o dado que ela recebe, com o tipo
+  int        o tipo da resposta (o RETORNO)
+  return     devolve a resposta e encerra a função
+
+A função fica FORA da main, antes ou depois dela. Para usar, CHAME pelo
+nome. O valor enviado é o ARGUMENTO:
+
+  func main() {
+      x := dobro(5)            // x vale 10
+      fmt.Println(dobro(x))    // 20
+  }
+
+VÁRIOS PARÂMETROS
+------------------------------------------------------------------------
+
+  func area(largura float64, altura float64) float64 {
+      return largura * altura
+  }
+
+Quando os tipos são iguais, dá para escrever uma vez só:
+
+  func area(largura, altura float64) float64 {
+
+Os argumentos são ligados aos parâmetros pela ORDEM, e não pelo nome.
+
+SEM RETORNO OU SEM PARÂMETROS
+------------------------------------------------------------------------
+
+  func linha() {
+      fmt.Println("--------------------")
+  }
+
+  func saudar(nome string) {
+      fmt.Println("Ola,", nome)
+  }
+
+O RETURN ENCERRA A FUNÇÃO
+------------------------------------------------------------------------
+
+  func situacao(nota float64) string {
+      if nota >= 7 {
+          return "aprovado"
+      }
+      return "reprovado"
+  }
+
+Não é preciso else: se a nota for 7 ou mais, a função já terminou. Toda
+função com retorno precisa chegar a um return em qualquer caminho.
+
+UMA FUNÇÃO USA OUTRA
+------------------------------------------------------------------------
+
+  func quadruplo(n int) int {
+      return dobro(dobro(n))
+  }
+
+A FUNÇÃO RECEBE UMA CÓPIA
+------------------------------------------------------------------------
+
+  func zerar(n int) {
+      n = 0
+  }
+
+  x := 5
+  zerar(x)
+  fmt.Println(x)      // 5
+
+Mudar o parâmetro não muda a variável de quem chamou. Se quiser o valor
+novo, devolva-o com return.
+
+CALCULAR OU MOSTRAR?
+------------------------------------------------------------------------
+
+Prefira funções que CALCULAM e devolvem, e deixe os Println na main. A
+função que devolve pode ser usada em qualquer lugar e testada sozinha.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/medidas.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  missing return
+      Algum caminho da função termina sem return.
+
+  not enough arguments in call to area
+      Faltou enviar um dos valores.
+
+  Nada aparece na tela depois de chamar dobro(5)
+      A função devolveu a resposta, mas você não a usou. Guarde-a em
+      uma variável ou use dentro de um Println. O Go não avisa.
+
+  syntax error: unexpected name dobro, expected (
+      A função foi criada dentro da main. Coloque-a fora.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 03/01
+  ./curso abrir 03/01/1

@@ -1,0 +1,2 @@
+Estando na pasta ex1: go mod init exemplo.com/ola. O ponto no fim do go
+build significa "a pasta atual".

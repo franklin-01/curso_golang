@@ -1,0 +1,3 @@
+Uma ordem que funciona: criar a pasta, escrever o main.go, testar com
+go run, formatar com gofmt -w, compilar com go build -o ola main.go,
+gravar com ./ola > saida.txt e, por último, escrever o leia.txt.

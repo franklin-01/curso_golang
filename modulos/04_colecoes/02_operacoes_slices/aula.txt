@@ -1,0 +1,117 @@
+AULA 04/02 - OPERAÇÕES COM SLICES
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Cortar, copiar, ordenar e remover itens, sem estragar os dados
+originais.
+
+FATIAR
+------------------------------------------------------------------------
+
+Uma FATIA é um pedaço de um slice. O primeiro índice entra; o último
+fica de fora:
+
+  s := []int{10, 20, 30, 40, 50}
+
+  s[1:3]      // [20 30]
+  s[:2]       // [10 20]       do comeco
+  s[3:]       // [40 50]       ate o fim
+
+A quantidade de itens é a diferença: 3 - 1 = 2.
+
+A FATIA NÃO É UMA CÓPIA
+------------------------------------------------------------------------
+
+Este ponto confunde todo mundo no começo:
+
+  parte := s[1:3]
+  parte[0] = 99
+  fmt.Println(s)      // [10 99 30 40 50]
+
+A fatia é uma janela para os MESMOS dados. O mesmo acontece ao passar
+um slice para uma função ou ao escrever b := a. É rápido, porque nada é
+copiado, mas exige cuidado.
+
+COPIAR DE VERDADE
+------------------------------------------------------------------------
+
+O pacote slices, da biblioteca padrão, tem a função Clone:
+
+  import "slices"
+
+  copia := slices.Clone(s)
+  copia[0] = 1             // s nao muda
+
+Também há o jeito manual, com make, que cria um slice já com tamanho:
+
+  copia := make([]int, len(s))
+  copy(copia, s)
+
+Regra de boa educação: se uma função precisa mudar a lista e o nome
+dela não deixa isso claro, trabalhe em uma cópia.
+
+ORDENAR E PROCURAR
+------------------------------------------------------------------------
+
+  slices.Sort(s)                   // ordena o proprio slice
+  slices.Contains(s, 30)           // true ou false
+  slices.Index(s, 30)              // o indice, ou -1
+  slices.Reverse(s)                // inverte o proprio slice
+  slices.Max(s)  slices.Min(s)     // panic se estiver vazio
+
+Sort funciona com números e textos. Em textos, segue a ordem alfabética
+simples, com as maiúsculas antes das minúsculas.
+
+Para outra ordem, use SortFunc com uma função de comparação. Ela
+devolve negativo se a vem antes de b, e positivo se vem depois:
+
+  slices.SortFunc(s, func(a, b int) int {
+      return b - a                 // do maior para o menor
+  })
+
+REMOVER UM ITEM
+------------------------------------------------------------------------
+
+  novo := slices.Delete(slices.Clone(s), i, i+1)
+
+Ou, à mão, juntando o que vem antes com o que vem depois:
+
+  var novo []int
+  novo = append(novo, s[:i]...)
+  novo = append(novo, s[i+1:]...)
+
+Os três pontos (...) espalham os itens: o append recebe um por um.
+
+CAPACIDADE
+------------------------------------------------------------------------
+
+len(s) é quantos itens há; cap(s) é quantos cabem antes de o Go
+precisar de um espaço maior. O append cuida disso sozinho. Se você já
+sabe a quantidade, avise, e o programa fica mais rápido:
+
+  s := make([]int, 0, 1000)      // vazio, com espaco para 1000
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/ranking.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  slice bounds out of range
+      Um dos limites da fatia passa do tamanho. Confira antes com len.
+
+  A lista original mudou sem querer
+      Você usou uma fatia, e não uma cópia. Use slices.Clone.
+
+  make([]int, 5) seguido de append dá 5 zeros no começo
+      Use make([]int, 0, 5), ou só var s []int.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 04/02
+  ./curso abrir 04/02/1

@@ -1,0 +1,135 @@
+AULA 10/04 - MUTEX E DADOS COMPARTILHADOS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Permitir que várias goroutines usem o mesmo dado, sem corridas.
+
+A CHAVE DO BANHEIRO
+------------------------------------------------------------------------
+
+Quando várias goroutines precisam do MESMO dado, uma de cada vez deve
+usá-lo. Um MUTEX (de "exclusão mútua") é como a chave de um banheiro: só
+há uma, quem a tem entra, e os outros esperam na porta.
+
+  type Contador struct {
+      mu sync.Mutex
+      n  map[string]int           // protegido por mu
+  }
+
+  func (c *Contador) Somar(nome string) {
+      c.mu.Lock()
+      defer c.mu.Unlock()
+      c.n[nome]++
+  }
+
+  func (c *Contador) Valor(nome string) int {
+      c.mu.Lock()
+      defer c.mu.Unlock()
+      return c.n[nome]
+  }
+
+  - o mutex fica junto do que protege, antes dele, e não é exportado;
+  - TODO acesso precisa da chave, inclusive a leitura;
+  - o defer logo depois do Lock garante a devolução;
+  - o receptor é um ponteiro: copiar um mutex cria outra chave.
+
+PROTEJA A OPERAÇÃO INTEIRA
+------------------------------------------------------------------------
+
+  if conta.Saldo() >= valor {        // olha
+      conta.Tirar(valor)             // e so depois muda: ERRADO
+  }
+
+Cada método está protegido, mas entre os dois outra goroutine pode ter
+tirado o dinheiro. O detector de corridas não reclama, porque não há
+acesso simultâneo: o erro é de lógica. "Conferir e mudar" deve ser um
+método só, com uma chave só.
+
+SEGURE A CHAVE POR POUCO TEMPO
+------------------------------------------------------------------------
+
+Não faça nada demorado com ela na mão: rede, disco, ou chamar uma função
+que você recebeu e não conhece. Quem espera fica parado, e se a função
+tentar usar o mesmo objeto, tudo trava.
+
+A TRAVA MORTAL
+------------------------------------------------------------------------
+
+  - Um método com a chave chama outro que também pede a chave: ele
+    espera por si mesmo. Crie uma versão interna, sem Lock.
+  - A tem a chave 1 e quer a 2; B tem a 2 e quer a 1. Ninguém anda. Peça
+    as chaves sempre na mesma ordem, ou use uma só.
+
+VÁRIOS LEITORES: RWMUTEX
+------------------------------------------------------------------------
+
+  mu sync.RWMutex
+
+  mu.RLock() / mu.RUnlock()      para ler: vários ao mesmo tempo
+  mu.Lock()  / mu.Unlock()       para escrever: um só, sem leitores
+
+Vale a pena quando há muito mais leituras do que escritas. Na dúvida, um
+Mutex comum basta.
+
+NÚMEROS: ATOMIC
+------------------------------------------------------------------------
+
+Para um contador simples, o pacote sync/atomic é mais direto:
+
+  var n atomic.Int64
+  n.Add(1)
+  n.Load()
+  n.Store(0)
+  n.CompareAndSwap(antigo, novo)     troca só se ainda for o antigo
+
+Há também atomic.Bool e atomic.Pointer[T].
+
+UMA VEZ SÓ: ONCE
+------------------------------------------------------------------------
+
+  var once sync.Once
+  once.Do(carregar)        executa carregar na primeira vez, e as outras
+                           esperam por ela
+
+Para uma função que devolve um valor:
+
+  config := sync.OnceValue(lerConfig)
+  c := config()            lê na primeira vez e guarda
+
+CANAL OU MUTEX?
+------------------------------------------------------------------------
+
+  Passar dados adiante, dividir trabalho, avisar: canal.
+  Proteger um estado que muitos consultam: mutex.
+
+Os dois resolvem quase tudo. Escolha o que deixa o código mais simples.
+E o melhor jeito de não ter corrida é não compartilhar.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/placar. Tire os Lock e execute com go run
+-race .
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  fatal error: concurrent map writes
+      Um map sem proteção.
+
+  fatal error: sync: unlock of unlocked mutex
+      Um Unlock a mais.
+
+  passes lock by value: placar.Placar contains sync.Mutex  (go vet)
+      Você copiou o mutex. Use ponteiros.
+
+  O programa trava
+      Um caminho do código sai sem o Unlock, ou pede a chave duas vezes.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 10/04
+  ./curso abrir 10/04/1

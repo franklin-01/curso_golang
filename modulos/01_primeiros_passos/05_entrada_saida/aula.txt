@@ -1,0 +1,134 @@
+AULA 01/05 - ENTRADA E SAÍDA
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Ler dados digitados pelo usuário e mostrar resultados bem formatados.
+
+SAÍDA FORMATADA: PRINTF
+------------------------------------------------------------------------
+
+O fmt.Printf recebe um MODELO de texto. Cada código que começa com % é
+um lugar vago, preenchido pelos valores que vêm depois, na ordem:
+
+  nome := "Ana"
+  idade := 20
+  fmt.Printf("%s tem %d anos\n", nome, idade)
+
+Mostra:
+
+  Ana tem 20 anos
+
+O Printf não pula linha sozinho: termine o modelo com \n.
+
+  CÓDIGO    PARA
+  %s        textos (string)
+  %d        inteiros (int)
+  %f        números com casas decimais (float64)
+  %.2f      o mesmo, com 2 casas, arredondando
+  %t        true ou false (bool)
+  %v        qualquer valor, no formato comum
+  %T        o tipo do valor
+  %%        o próprio sinal de %
+
+  preco := 59.7
+  fmt.Printf("Total: R$ %.2f\n", preco)      // Total: R$ 59.70
+
+COLUNAS ALINHADAS
+------------------------------------------------------------------------
+
+Um número entre o % e a letra reserva um espaço mínimo:
+
+  %5d       ocupa 5 posições, alinhado à direita
+  %-10s     ocupa 10 posições, alinhado à esquerda (por causa do -)
+  %8.2f     ocupa 8 posições, com 2 casas decimais
+
+  fmt.Printf("%-10s %8.2f\n", "Cafe", 15.5)
+  fmt.Printf("%-10s %8.2f\n", "Chocolate", 7.0)
+
+Mostra:
+
+  Cafe          15.50
+  Chocolate      7.00
+
+ENTRADA: SCAN
+------------------------------------------------------------------------
+
+O fmt.Scan espera o usuário digitar e guarda o valor em uma variável
+que já existe:
+
+  var idade int
+  fmt.Print("Sua idade: ")
+  fmt.Scan(&idade)
+  fmt.Println("Voce digitou", idade)
+
+O & antes do nome é obrigatório. Ele entrega ao Scan o ENDEREÇO da
+variável, para que o Scan possa mudar o valor dela. O módulo 05 explica
+os endereços em detalhes; até lá, lembre-se: no Scan, sempre use & .
+
+O tipo da variável decide o que pode ser digitado. Dá para ler mais de
+um valor:
+
+  var largura, altura float64
+  fmt.Scan(&largura, &altura)
+
+O usuário separa os valores com espaço ou Enter.
+
+LIMITES DO SCAN
+------------------------------------------------------------------------
+
+  - Ele para no espaço. Se alguém digitar "Ana Souza" para uma única
+    variável, ela recebe só "Ana". Vamos ler linhas inteiras em um
+    módulo mais adiante.
+  - Casas decimais usam ponto: 1.75, e não 1,75.
+  - Se for digitada uma letra onde se espera um número, a variável fica
+    com o valor zero. No módulo 06 vamos tratar esses erros.
+
+A RECEITA DE MUITOS PROGRAMAS
+------------------------------------------------------------------------
+
+  1. ENTRADA         perguntar e ler os dados
+  2. PROCESSAMENTO   fazer as contas
+  3. SAÍDA           mostrar o resultado
+
+TESTAR SEM DIGITAR
+------------------------------------------------------------------------
+
+O sinal | (barra vertical) manda o resultado de um comando para outro.
+Com ele, o echo "digita" por você:
+
+  $ echo 20 | go run main.go
+
+É assim que o ./curso testar confere os seus programas. Para mais de um
+valor, separe com espaço: echo 5 7 | go run main.go
+
+O texto das perguntas é livre: o corretor confere só as linhas do
+resultado, que devem ficar iguais às do enunciado.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo completo está em exemplos/viagem. Execute várias vezes, com
+valores diferentes. Depois, tire um & e veja o que acontece.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  A variável continua com zero depois do Scan
+      Faltou o & , ou foi digitado algo que não combina com o tipo.
+
+  %!d(string=Ana)
+      O código não combina com o valor: %d é para inteiros. Use %s.
+
+  %!d(MISSING)
+      Há mais códigos no modelo do que valores depois dele.
+
+  O prompt do terminal aparece grudado no resultado
+      Faltou o \n no fim do Printf.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 01/05
+  ./curso abrir 01/05/1

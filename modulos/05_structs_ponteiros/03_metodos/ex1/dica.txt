@@ -1,0 +1,2 @@
+O receptor vai antes do nome: func (r Retangulo) Area() float64. Na
+main, a chamada vira sala.Area().

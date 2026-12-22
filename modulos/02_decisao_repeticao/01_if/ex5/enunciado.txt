@@ -1,0 +1,27 @@
+EXERCÍCIO 02/01/5 - DESAFIO: TRIÂNGULOS
+========================================================================
+
+REVISA: módulo 01 inteiro e if
+
+Leia os três lados de um triângulo (int). Se eles não formarem um
+triângulo, mostre só:
+
+  Nao forma um triangulo
+
+Se formarem, mostre o tipo, o perímetro e se há um ângulo reto:
+
+  Lado 1: 3
+  Lado 2: 4
+  Lado 3: 5
+  Tipo: escaleno
+  Perimetro: 12
+  Retangulo: sim
+
+As regras:
+
+  - os lados são maiores que zero, e cada lado é menor que a soma dos
+    outros dois;
+  - equilatero: três lados iguais; isosceles: só dois iguais;
+    escaleno: todos diferentes;
+  - retângulo: o quadrado de um lado é igual à soma dos quadrados dos
+    outros dois. O lado maior pode vir em qualquer posição.

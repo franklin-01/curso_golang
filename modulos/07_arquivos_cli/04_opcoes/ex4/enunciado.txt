@@ -1,0 +1,28 @@
+EXERCÍCIO 07/04/4 - RELATÓRIO SOB MEDIDA
+========================================================================
+
+REVISA: 03/04 (funções), 04/02 (SortFunc), 05/01 (structs), 06/01
+        (erros), 07/02 (JSON)
+
+O arquivo cidades.json tem uma lista de cidades. Crie main.go na pasta
+ex4: um comando que filtra, ordena e mostra os dados.
+
+  -arquivo NOME      padrão cidades.json
+  -estado SIGLA      só as cidades desse estado, em qualquer caixa
+  -min N             população mínima (padrão 0)
+  -ordem CAMPO       nome (padrão) ou populacao, da maior para a menor;
+                     empate por nome
+  -formato F         texto (padrão) ou json
+
+  $ ./cidades -estado rn -ordem populacao
+  Natal                RN     751300
+  Mossoro              RN     264577
+  Total: 2 cidade(s), 1015877 habitantes
+
+O texto tem o nome em 20 posições, um espaço, o estado e a população em
+11 posições. O JSON tem recuo de 2 espaços, as mesmas chaves do arquivo
+e nenhum total; sem resultados, mostra [].
+
+Um valor inválido em -ordem ou -formato: "Erro: ordem invalida: "x"" ou
+"Erro: formato invalido: "x"", com o código 2. Um arquivo que não abre
+ou está errado: código 1.

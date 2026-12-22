@@ -1,0 +1,4 @@
+Guarde em uma variável, resto, o que ainda falta entregar. Comece com
+resto := saque. Notas de 100: resto / 100. Depois, resto = resto % 100,
+e siga para a próxima nota. A linha da tabela pode ser assim:
+fmt.Printf("%-15s%4d\n", "Notas de 100:", notas100)

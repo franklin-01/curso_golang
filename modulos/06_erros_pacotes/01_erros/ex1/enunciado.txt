@@ -1,0 +1,8 @@
+EXERCÍCIO 06/01/1 - DIVISÃO COM MOTIVO
+========================================================================
+
+A função dividir devolve um bool. Troque-o por um error, com a mensagem
+"divisao por zero", e ajuste a main para mostrar:
+
+  2.5
+  Erro: divisao por zero

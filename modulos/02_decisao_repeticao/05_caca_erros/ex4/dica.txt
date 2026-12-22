@@ -1,0 +1,2 @@
+Proteja as contas com if e else if antes de fazê-las. Para testar sem
+ficar preso: echo -5 2 | go run main.go (e Ctrl+C se preciso).

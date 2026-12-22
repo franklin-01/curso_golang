@@ -1,0 +1,29 @@
+EXERCÍCIO 04/05/5 - DESAFIO: DIÁRIO DE CLASSE
+========================================================================
+
+REVISA: módulos 01 a 03 e todo o módulo 04
+
+O arquivo turma.txt, na pasta ex5, tem um aluno por linha: o nome, que
+pode ter espaços, dois-pontos e as notas separadas por espaços. Crie
+main.go. O programa lê a entrada e mostra:
+
+  Bia Lima             9.50  aprovado
+  Ana Maria Souza      7.00  aprovado
+  Caio Reis            4.50  reprovado
+  Problemas:
+  linha 3: nota invalida "x"
+  linha 5: sem notas
+  linha 6: formato invalido
+  Melhor aluno: Bia Lima
+
+Regras:
+
+  - os alunos saem da maior para a menor média; em caso de empate, em
+    ordem alfabética;
+  - o nome ocupa 20 posições, e a média, 5, com 2 casas; depois, dois
+    espaços e a situação (aprovado com 7 ou mais);
+  - linhas em branco são ignoradas, mas contam na numeração;
+  - as notas vão de 0 a 10; fora disso, também são inválidas;
+  - sem problemas, a seção "Problemas:" não aparece; sem alunos
+    válidos, mostre "Nenhum aluno" no lugar da lista e do melhor aluno;
+  - a leitura de uma linha fica em uma função própria.

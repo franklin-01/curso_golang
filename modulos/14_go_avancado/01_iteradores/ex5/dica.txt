@@ -1,0 +1,3 @@
+Uma função buscar(ctx, depois) (pagina, error) cuida de um pedido, com o
+defer Close. O iterador só tem dois for: o das páginas e o dos itens.
+errors.Is(err, context.Canceled) funciona com os erros do http.Client.

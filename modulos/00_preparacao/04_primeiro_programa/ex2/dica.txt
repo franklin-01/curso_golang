@@ -1,0 +1,2 @@
+As partes são: package, import, func main e as instruções entre { e }.
+Cada linha na tela pode ser um fmt.Println.

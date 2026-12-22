@@ -1,0 +1,12 @@
+EXERCÍCIO 10/01/1 - O PROGRAMA APRESSADO
+========================================================================
+
+O programa da pasta ex1 deveria medir três textos ao mesmo tempo, mas
+termina antes de as goroutines trabalharem, e mostra zeros. Faça a main
+esperar com um sync.WaitGroup. O resultado:
+
+  casa: 4
+  computador: 10
+  sol: 3
+
+Não use time.Sleep na main.

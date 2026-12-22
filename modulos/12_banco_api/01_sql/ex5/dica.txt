@@ -1,0 +1,4 @@
+Duas colunas únicas: UNIQUE (sala, inicio). REFERENCES sessoes (id) ON
+DELETE CASCADE apaga junto. A renda: SUM(CASE WHEN i.meia = 1 THEN
+s.preco / 2 ELSE s.preco END); em uma sessão vazia, o LEFT JOIN faz
+i.meia ser NULL, então confira i.id. O dia: substr(inicio, 1, 10).

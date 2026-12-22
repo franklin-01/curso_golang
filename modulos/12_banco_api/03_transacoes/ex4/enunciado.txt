@@ -1,0 +1,24 @@
+EXERCÍCIO 12/03/4 - UM ARMAZÉM, DUAS VERSÕES
+========================================================================
+
+REVISA: 08/01 e 08/projeto (interfaces), 09/02 e 09/03 (testes),
+12/03/2 (migrações)
+
+O arquivo armazem.go, na pasta ex4, tem a interface Armazem, de livros
+com marcadores, e a versão Memoria, pronta. Não o altere. Crie:
+
+  sqlite.go         no pacote armazem:
+      AbrirSQLite(arquivo string) (*SQLite, error)
+      um Armazem que obedece aos comentários da interface, e tem também
+      Fechar() error. Use duas tabelas, livros e marcadores, criadas com
+      o migrador do exercício 2 (copie-o para esta pasta, mudando o
+      nome do pacote)
+
+  armazem_test.go   no pacote armazem_test: um teste SÓ, escrito para a
+      interface, que passa pelas duas versões:
+      func testarArmazem(t *testing.T, novo func(t *testing.T)
+          armazem.Armazem)
+      e, à parte, um teste de que o SQLite guarda tudo ao reabrir
+
+O corretor põe defeitos nas duas versões. São pelo menos 6 testes,
+contando os casos com t.Run em cada versão.

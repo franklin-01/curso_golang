@@ -1,0 +1,3 @@
+Uma função chamar(f, item) (r R, err error), com retornos nomeados, faz
+o defer com recover e muda o err. Assim, a goroutine fica simples. Um
+slice de erros, com nil onde deu certo, serve direto no errors.Join.

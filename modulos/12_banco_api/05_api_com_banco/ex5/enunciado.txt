@@ -1,0 +1,37 @@
+EXERCÍCIO 12/05/5 - DESAFIO: A RESERVA DE SALAS
+========================================================================
+
+REVISA: 07/05 (datas), módulo 09, 12/02 a 12/05
+
+O go.mod (module reservas) já existe na pasta ex5. Crie reservas.go (e
+outros arquivos, se quiser; o corretor põe os defeitos em reservas.go,
+então deixe lá as regras e o SQL), no pacote reservas:
+
+  Novo(arquivo string, agora func() time.Time) (*API, error)
+        um http.Handler, com Fechar
+
+  POST /salas            {"nome": "azul", "lugares": 8}: 201. Nome
+                         repetido: 409
+  GET /salas/livres?inicio=...&fim=...&lugares=5
+                         as salas sem reserva nesse período, com pelo
+                         menos esses lugares (padrão 1), das menores
+                         para as maiores e, no empate, por nome
+  POST /reservas         {"sala_id": 1, "quem": "Ana",
+                          "inicio": "2026-03-10T14:00:00-03:00",
+                          "fim": "2026-03-10T15:00:00-03:00"}
+                         201, com o id. Sala ocupada: 409
+  GET /reservas?dia=2026-03-10
+                         as reservas que começam nesse dia, em UTC, em
+                         ordem de início e depois de sala
+  DELETE /reservas/{id}  204, 404, ou 409 se já começou
+
+  - os horários vêm em qualquer fuso, e são guardados e respondidos em
+    UTC: "2026-03-10T17:00:00Z";
+  - uma reserva que termina às 15:00 não atrapalha outra que começa às
+    15:00;
+  - 422: fim que não é depois do início, mais de 8 horas, início no
+    passado, quem vazio, lugares menor que 1 e sala que não existe;
+  - 400: JSON, datas ou números errados;
+  - com 20 pedidos ao mesmo tempo para o mesmo horário, só um consegue.
+
+Crie reservas_test.go com pelo menos 8 testes.

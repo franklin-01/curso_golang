@@ -1,0 +1,24 @@
+EXERCÍCIO 13/03/3 - A PORTA DE ENTRADA
+========================================================================
+
+REVISA: 11/04 (formulários), 13/01 (contexto), 13/02 (sessões), login
+
+O go.mod (module acesso) já existe na pasta ex3. Crie o pacote acesso.
+Aproveite o seu sessao.go do exercício 13/02/3.
+
+  Novo(contas map[string]string, agora func() time.Time) http.Handler
+        contas liga cada nome ao hash bcrypt da senha
+
+  GET /entrar     o formulário, com nome, senha e volta (escondido)
+  POST /entrar    certo: sessão nova, e 303 para volta. Errado: 422, com
+                  "nome ou senha errados", o nome preenchido e a senha
+                  vazia
+  POST /sair      encerra a sessão. 303 para /entrar
+  GET /           "Oi, ana", e o botão de sair
+  GET /conta      "A conta de ana"
+
+  - / e /conta exigem login: sem ele, 303 para /entrar?volta=/conta, por
+    exemplo, com o endereço completo do pedido, bem codificado;
+  - volta só vale se for um caminho deste site; senão, /;
+  - ao entrar, uma sessão que o navegador já tinha é encerrada;
+  - as sessões vencem com 1 hora sem uso.

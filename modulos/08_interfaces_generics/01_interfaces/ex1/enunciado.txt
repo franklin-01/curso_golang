@@ -1,0 +1,14 @@
+EXERCÍCIO 08/01/1 - FORMAS
+========================================================================
+
+O programa já tem a interface Forma e o tipo Quadrado. Crie:
+
+  1. o tipo Triangulo, com os campos Base e Altura (float64), que
+     satisfaz Forma (área = base * altura / 2);
+  2. a função somarAreas(formas []Forma) float64.
+
+A main, que já está pronta, deve mostrar:
+
+  Quadrado: 9.00
+  Triangulo: 10.00
+  Soma: 19.00

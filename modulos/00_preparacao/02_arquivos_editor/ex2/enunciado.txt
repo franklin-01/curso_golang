@@ -1,0 +1,12 @@
+EXERCÍCIO 00/02/2 - APRESENTAÇÃO
+========================================================================
+
+Usando o RSCode, crie na pasta ex2 o arquivo apresentacao.txt, com três
+linhas, preenchidas com os seus dados:
+
+  Nome: Ana
+  Cidade: Recife
+  Objetivo: criar aplicacoes web
+
+Mantenha as palavras "Nome:", "Cidade:" e "Objetivo:" no começo de cada
+linha.

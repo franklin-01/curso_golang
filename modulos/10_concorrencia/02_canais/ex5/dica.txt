@@ -1,0 +1,5 @@
+filepath.WalkDir manda os caminhos para um canal, em ordem alfabética.
+Use um índice crescente com cada caminho e ordene os resultados no fim,
+ou compare os caminhos com slices.SortFunc. WalkDir já ordena; ordenar
+por caminho pode dar "a.txt" antes ou depois de "a/x". Aceitamos a ordem
+de strings.Compare dos caminhos.

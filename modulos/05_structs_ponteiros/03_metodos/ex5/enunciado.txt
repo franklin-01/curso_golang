@@ -1,0 +1,33 @@
+EXERCÍCIO 05/03/5 - DESAFIO: ESTACIONAMENTO
+========================================================================
+
+REVISA: módulos 02 a 04, 05/01 a 05/03
+
+Crie main.go na pasta ex5 com um tipo Estacionamento e os métodos que
+achar necessários. Nenhuma regra deve ficar na main: ela só lê os
+comandos e mostra as respostas.
+
+As vagas são numeradas a partir de 1. A primeira linha da entrada tem a
+quantidade de vagas. As outras são comandos, com as horas em inteiros:
+
+  entrar PLACA HORA      ocupa a menor vaga livre
+  sair PLACA HORA        libera a vaga e cobra: 10 pela primeira hora e
+                         4 por hora a mais; no mesmo horário, cobra a
+                         primeira hora
+  mapa                   mostra as vagas, na ordem
+
+Exemplo:
+
+  2                      (nada)
+  entrar ABC 8           ABC na vaga 1
+  entrar DEF 9           DEF na vaga 2
+  entrar GHI 9           Lotado
+  sair ABC 11            ABC pagou 18
+  mapa                   1: livre
+                         2: DEF
+  entrar DEF 12          DEF ja esta estacionado
+  sair XYZ 12            XYZ nao encontrado
+  sair DEF 8             Hora invalida
+
+"Hora invalida" é para a saída antes da entrada; nesse caso, nada muda.
+No fim da entrada, mostre: Recebido: 18

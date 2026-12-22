@@ -1,0 +1,58 @@
+REVISÃO DO MÓDULO 09
+========================================================================
+
+Responda sem consultar as aulas. Depois confira.
+
+PERGUNTAS
+------------------------------------------------------------------------
+
+  1. Que nome deve ter um arquivo de testes? E uma função de teste?
+  2. Qual é a diferença entre t.Errorf e t.Fatalf?
+  3. O que uma boa mensagem de falha informa?
+  4. Qual é a vantagem do pacote com sufixo _test?
+  5. Para que serve o t.Run?
+  6. O que o t.Helper muda?
+  7. Por que usar t.TempDir em vez de uma pasta fixa?
+  8. O que é um dublê? Cite três tipos.
+  9. O código chama time.Now() no meio. Como testá-lo?
+ 10. Uma cobertura de 100% garante que não há defeitos?
+ 11. O que um teste de fuzz procura?
+ 12. Por que não confiar em um benchmark executado uma vez só?
+
+DESCUBRA O PROBLEMA
+------------------------------------------------------------------------
+
+Este teste passa sempre, mesmo com a função errada. Por quê?
+
+  func TestSoma(t *testing.T) {
+      r := Soma(2, 2)
+      if r != 4 {
+          t.Logf("Soma(2, 2) = %d; esperado 4", r)
+      }
+  }
+
+EU CONSIGO...
+------------------------------------------------------------------------
+
+  [ ] escrever um teste antes do código
+  [ ] escolher os casos que ficam nos limites de uma regra
+  [ ] criar um dublê para uma interface
+  [ ] ver quais linhas os testes não executam
+
+RESPOSTAS
+------------------------------------------------------------------------
+
+  1. Terminado em _test.go; TestXxx(t *testing.T).
+  2. Errorf marca a falha e continua; Fatalf para aquele teste.
+  3. A entrada, o que veio e o que era esperado.
+  4. Ele só enxerga o que é exportado, como um usuário de verdade.
+  5. Dá nome a cada caso, que falha e pode ser executado sozinho.
+  6. A falha aponta a linha de quem chamou a função auxiliar.
+  7. É nova para cada teste e apagada no fim.
+  8. Uma versão falsa de uma dependência: fixo, espião, com erro.
+  9. Receba o relógio de fora, por uma interface ou função.
+ 10. Não. Ela diz que as linhas foram executadas, não conferidas.
+ 11. Entradas inesperadas que quebram uma propriedade.
+ 12. O tempo varia com o que mais o computador está fazendo.
+
+  Descubra o problema: t.Logf só anota. É preciso t.Errorf.

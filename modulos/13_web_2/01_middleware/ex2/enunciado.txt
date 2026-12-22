@@ -1,0 +1,24 @@
+EXERCÍCIO 13/01/2 - O NÚMERO DO PEDIDO E O PANIC
+========================================================================
+
+O go.mod (module protecao) já existe na pasta ex2. Crie, do zero,
+protecao.go, no pacote protecao:
+
+  ComID(novo func() string, h http.Handler) http.Handler
+        dá um número a cada pedido, chamando novo. Ele vai no cabeçalho
+        X-Request-ID da resposta e no contexto. Se o cliente mandou um,
+        ele é ignorado
+
+  ID(ctx context.Context) string
+        o número do pedido, ou "" se não há
+
+  Recuperar(registro *log.Logger, h http.Handler) http.Handler
+        em um panic, registra uma linha que começa com
+            panic no pedido abc: a mensagem
+        seguida da pilha de chamadas, e responde 500, com o texto:
+            erro interno (pedido abc)
+        Se a resposta já tinha começado, só registra.
+        http.ErrAbortHandler passa adiante, sem registro
+
+Com ComID por fora e Recuperar por dentro, o suporte consegue achar, no
+registro, o erro de quem reclamou.

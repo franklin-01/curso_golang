@@ -1,0 +1,18 @@
+EXERCÍCIO 02/03/4 - COFRINHO
+========================================================================
+
+REVISA: 01/02 (constantes), 01/04 (contas), 01/05 (Printf), 02/01 (if)
+
+Alguém deposita o mesmo valor todo mês e quer saber quando chega à
+meta. A cada mês, primeiro o saldo rende 1%, e depois entra o depósito.
+O saldo começa em zero.
+
+Leia o depósito e a meta (float64). Mostre os meses e o saldo final:
+
+  Deposito: 100
+  Meta: 1000
+  Meses: 10
+  Saldo: R$ 1046.22
+
+Se o depósito for zero ou negativo, mostre só: Deposito invalido
+O rendimento deve ser uma constante.

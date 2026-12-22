@@ -1,0 +1,14 @@
+EXERCÍCIO 00/01/3 - LABIRINTO
+========================================================================
+
+REVISA: caminhos, ls, cat, echo e >
+
+A pasta labirinto tem várias salas. Em uma delas há um arquivo chamado
+tesouro.txt.
+
+1. Explore as salas com cd e ls até achar o tesouro.
+2. Volte para a pasta ex3.
+3. SEM sair da pasta ex3, leia o tesouro com um único cat, usando o
+   caminho relativo.
+4. Grave a palavra que está no tesouro em resposta.txt, dentro da
+   pasta ex3.

@@ -1,0 +1,121 @@
+AULA 04/04 - TEXTOS POR DENTRO
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Transformar, procurar e analisar textos, inclusive com acentos.
+
+O PACOTE STRINGS
+------------------------------------------------------------------------
+
+  import "strings"
+
+  strings.ToUpper("casa")               // CASA
+  strings.ToLower("CASA")               // casa
+  strings.TrimSpace("  oi  ")           // oi, sem espacos nas pontas
+  strings.Contains("banana", "nan")     // true
+  strings.HasPrefix("golang", "go")     // true: comeca com
+  strings.HasSuffix("foto.png", ".png") // true: termina com
+  strings.ReplaceAll("a-b-c", "-", "+") // a+b+c
+  strings.Repeat("=", 5)                // =====
+  strings.Count("banana", "a")          // 3
+  strings.Split("a,b,c", ",")           // [a b c], um slice
+  strings.Join([]string{"a", "b"}, "-") // a-b
+
+Um texto nunca muda. Essas funções DEVOLVEM um texto novo:
+
+  nome = strings.ToUpper(nome)          // guarde a resposta
+
+BYTES E RUNES
+------------------------------------------------------------------------
+
+O computador guarda textos como números. Cada unidade é um BYTE. As
+letras sem acento usam 1 byte; ã, é, ç usam 2; um emoji usa 4.
+
+  len("pao")      // 3
+  len("pão")      // 4
+
+Um caractere completo, do jeito que as pessoas entendem, se chama RUNE.
+Para contar caracteres:
+
+  import "unicode/utf8"
+
+  utf8.RuneCountInString("pão")      // 3
+
+PERCORRER UM TEXTO
+------------------------------------------------------------------------
+
+O range entrega uma rune por vez:
+
+  for _, letra := range "pão" {
+      fmt.Println(string(letra))      // p, ã, o
+  }
+
+Uma rune é um número. Para mostrá-la como letra, use string(letra), ou
+%c no Printf. Um valor rune se escreve com aspas SIMPLES:
+
+  if letra == 'a' {
+
+Evite texto[0]: ele devolve um BYTE, que pode ser só metade de uma
+letra acentuada.
+
+ANALISAR UMA LETRA
+------------------------------------------------------------------------
+
+  import "unicode"
+
+  unicode.IsLetter(r)     unicode.IsDigit(r)
+  unicode.IsUpper(r)      unicode.IsSpace(r)
+  unicode.ToUpper(r)      devolve a rune em maiuscula
+
+Como runes são números em sequência, dá para comparar e calcular:
+
+  r >= 'a' && r <= 'z'      // letra minuscula sem acento
+  'a' + 1                   // 'b'
+  r - 'a'                   // a posicao no alfabeto, a partir de 0
+
+TROCAR LETRAS
+------------------------------------------------------------------------
+
+Converta para um slice de runes, mude e volte:
+
+  letras := []rune("pão")
+  letras[0] = 'c'
+  fmt.Println(string(letras))      // cão
+
+MONTAR TEXTOS GRANDES
+------------------------------------------------------------------------
+
+Juntar com + dentro de um laço longo é lento, porque cada + cria um
+texto novo. O strings.Builder resolve:
+
+  var b strings.Builder
+  for range 3 {
+      b.WriteString("oi ")
+      b.WriteRune('!')
+  }
+  fmt.Println(b.String())
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/letras. Teste com nomes acentuados.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  O texto não mudou depois de ToUpper
+      Faltou guardar o resultado.
+
+  Aparece um número em vez da letra
+      É uma rune. Use string(r) ou %c.
+
+  invalid operation: letra == "a" (mismatched types rune and ...)
+      Para rune, aspas simples: 'a'.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 04/04
+  ./curso abrir 04/04/1

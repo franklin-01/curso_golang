@@ -1,0 +1,6 @@
+EXERCÍCIO 02/03/1 - CONTANDO
+========================================================================
+
+O programa lê um número n e deve mostrar todos os números de 1 até n,
+um por linha. Por enquanto, ele mostra só o 1. Corrija a condição do
+laço.

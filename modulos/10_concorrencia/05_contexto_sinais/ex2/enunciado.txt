@@ -1,0 +1,27 @@
+EXERCÍCIO 10/05/2 - TENTAR DE NOVO
+========================================================================
+
+A rede falha às vezes, e vale a pena insistir. Crie main.go na pasta ex2
+com a função:
+
+  tentar(ctx context.Context, vezes int, prazo, pausa time.Duration,
+      f func(context.Context) error) error
+
+  - chama f até dar certo, no máximo vezes vezes;
+  - cada tentativa recebe um contexto próprio, com o prazo dado, filho
+    do ctx recebido;
+  - entre uma tentativa e outra, espera a pausa, que dobra a cada vez.
+    Depois da última, não espera;
+  - se o ctx recebido for cancelado, para na hora, até no meio da pausa,
+    e devolve o ctx.Err();
+  - se todas falharem, embrulha o último erro:
+      desisti depois de 3 tentativas: fora do ar
+
+Na main, uma função falha duas vezes e então dá certo; outra só espera
+pelo próprio contexto. Use vezes = 3, prazo de 50 ms e pausa de 10 ms:
+
+  tentativa 1
+  tentativa 2
+  tentativa 3
+  <nil>
+  desisti depois de 3 tentativas: context deadline exceeded

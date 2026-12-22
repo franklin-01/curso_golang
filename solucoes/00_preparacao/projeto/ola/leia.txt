@@ -1,0 +1,4 @@
+Programa ola: mostra uma apresentacao na tela.
+
+Para compilar:  go build -o ola main.go
+Para executar:  ./ola

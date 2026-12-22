@@ -1,0 +1,4 @@
+Guarde as médias em um map (nome e média) e os nomes em um slice. Para
+ordenar, slices.SortFunc com uma função que compara primeiro as médias
+e, se forem iguais, usa strings.Compare(a, b). Guarde os problemas em
+um slice de textos, montados com Sprintf e %q, que põe as aspas.

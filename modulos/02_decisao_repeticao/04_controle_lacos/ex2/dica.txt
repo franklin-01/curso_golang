@@ -1,0 +1,2 @@
+Laço de fora: uma volta por linha. Laço de dentro: uma volta por
+asterisco, com fmt.Print. Depois do laço de dentro, um fmt.Println().

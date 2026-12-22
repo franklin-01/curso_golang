@@ -1,0 +1,11 @@
+1. Uma tarefa so com espacos era aceita. O texto era conferido antes de
+   tirar os espacos. Teste: TestAdicionarErros/so espacos.
+2. As prioridades seguiam a ordem alfabetica (alta, baixa, media).
+   Teste: TestOrdem.
+3. Tarefas(true) devolvia a propria lista, e nao uma copia.
+   Teste: TestTarefasDevolveCopia.
+4. Um ID removido voltava a ser usado depois de carregar, porque o
+   campo proximo do arquivo era ignorado.
+   Teste: TestIDNaoEReaproveitado.
+5. A tarefa ficava atrasada durante o proprio dia do vencimento.
+   Teste: TestAtrasada.

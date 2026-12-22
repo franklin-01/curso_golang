@@ -1,0 +1,11 @@
+EXERCÍCIO 00/01/2 - O ARQUIVO OCULTO
+========================================================================
+
+Na pasta deste exercício (ex2) existe um arquivo oculto. Dentro dele há
+uma palavra secreta.
+
+1. Descubra o nome do arquivo oculto.
+2. Leia o conteúdo dele.
+3. Use echo e > para gravar a palavra secreta em resposta.txt.
+
+O arquivo resposta.txt deve ter só a palavra secreta.

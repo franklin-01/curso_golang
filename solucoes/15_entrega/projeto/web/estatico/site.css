@@ -1,0 +1,5 @@
+body { font-family: sans-serif; max-width: 40em; margin: 1em auto; padding: 0 1em; }
+article { border-top: 1px solid #ccc; }
+textarea { width: 100%; }
+.texto { white-space: pre-wrap; }
+.erro { color: #b00020; }

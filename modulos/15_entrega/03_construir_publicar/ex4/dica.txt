@@ -1,0 +1,5 @@
+Faça o VACUUM INTO em um nome provisório, na mesma pasta (.parcial), e
+um defer os.Remove dele. Depois de conferir, os.Link(provisorio, final)
+falha se o final já existe; o os.Rename trocaria sem avisar. Para só
+ler: "file:"+arquivo+"?mode=ro". O integrity_check devolve uma linha com
+ok, ou várias com os problemas. time.Parse decide se um nome é de cópia.

@@ -1,0 +1,14 @@
+EXERCÍCIO 04/01/2 - MONTANDO LISTAS
+========================================================================
+
+Crie main.go na pasta ex2 com duas funções:
+
+  pares(limite int) []int     os números pares de 2 até limite
+  dobrar(numeros []int)       dobra cada item do próprio slice; não
+                              devolve nada
+
+A main lê o limite e mostra a lista antes e depois de dobrar:
+
+  Limite: 7
+  Pares: [2 4 6]
+  Dobrados: [4 8 12]

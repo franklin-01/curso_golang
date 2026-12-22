@@ -1,0 +1,3 @@
+São 6 problemas. Dois impedem de compilar. Depois, procure: um laço que
+não termina quando deveria, a ordem das faixas de desconto, um item
+ignorado que mesmo assim é somado e a divisão quando não há itens.

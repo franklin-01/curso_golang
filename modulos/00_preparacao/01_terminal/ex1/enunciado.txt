@@ -1,0 +1,23 @@
+EXERCÍCIO 00/01/1 - ONDE ESTOU?
+========================================================================
+
+Descubra o caminho desta pasta e guarde-o em um arquivo.
+
+1. Entre na pasta deste exercício (o caminho começa na pasta principal
+   do curso):
+
+     cd modulos/00_preparacao/01_terminal/ex1
+
+2. Complete o comando, trocando ??? pelo comando que mostra a pasta
+   atual:
+
+     ??? > onde.txt
+
+3. Confira o resultado:
+
+     cat onde.txt
+
+Depois volte para a pasta principal e corrija:
+
+     cd ../../../..
+     ./curso testar 00/01/1

@@ -1,0 +1,27 @@
+EXERCÍCIO 10/02/5 - DESAFIO: PROCURAR EM PARALELO
+========================================================================
+
+REVISA: módulo 07, 08/02 e 10/01 a 10/02
+
+Crie main.go na pasta ex5: um grep que procura um texto em todos os
+arquivos de uma pasta e das pastas dentro dela, com vários
+trabalhadores.
+
+  $ ./procurar -n 4 TODO projeto
+  projeto/a.txt:3: TODO: arrumar
+  projeto/sub/b.txt:1: isto e um TODO
+
+  - os resultados saem ordenados por arquivo e, em cada arquivo, por
+    linha, seja qual for a ordem em que os trabalhadores terminam;
+  - arquivos e pastas cujo nome começa com ponto são ignorados (menos a
+    pasta informada, que pode ser ".");
+  - -n é o número de trabalhadores, 4 por padrão. Menor que 1: "Erro: -n
+    deve ser maior que zero", código 2;
+  - um arquivo que não pode ser lido: "Erro: " e o erro no stderr, e a
+    busca continua. No fim, o código é 1;
+  - nada encontrado, sem erros: nenhuma saída, código 0;
+  - pasta inexistente: "Erro: " e o erro, código 1;
+  - argumentos errados: "Uso: procurar [-n N] TEXTO PASTA", código 2.
+
+O caminhar pela pasta é uma etapa, a busca é outra, e só a main escreve
+na tela.

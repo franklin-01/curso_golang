@@ -1,0 +1,11 @@
+EXERCÍCIO 06/02/1 - SENTINELA
+========================================================================
+
+O programa compara a mensagem do erro, o que é frágil. Crie a variável
+de pacote ErrEsgotado, com a mensagem "produto esgotado", devolva-a em
+comprar e troque a comparação da main por errors.Is.
+
+O resultado continua sendo:
+
+  caneta comprada
+  caderno: avisaremos quando chegar

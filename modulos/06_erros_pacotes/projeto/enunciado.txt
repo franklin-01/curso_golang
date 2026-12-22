@@ -1,0 +1,65 @@
+PROJETO 06 - AGENDA REFATORADA
+========================================================================
+
+REVISA: módulo 05 e todo o módulo 06
+
+Reorganize a agenda do projeto 05. Os comandos e as respostas continuam
+os mesmos; o que muda é o código por dentro. Copie o seu main.go do
+projeto 05 para começar.
+
+A NOVA ORGANIZAÇÃO
+------------------------------------------------------------------------
+
+Dentro da pasta projeto, crie o módulo exemplo.com/agenda:
+
+  go.mod
+  main.go                    só o laço que lê a entrada
+  contatos/contatos.go       os tipos Contato e Agenda e as regras
+  comandos/comandos.go       interpreta uma linha e devolve o texto da
+                             resposta
+  leia.txt
+
+O PACOTE CONTATOS
+------------------------------------------------------------------------
+
+  type Contato struct        Nome, Telefone, Email; método String()
+  type Agenda struct         com os campos privados
+  Nova() *Agenda
+  (a *Agenda) Adicionar(c Contato) error
+  (a *Agenda) MudarTelefone(nome, telefone string) error
+  (a *Agenda) Remover(nome string) error
+  (a *Agenda) Buscar(texto string) []Contato
+  (a *Agenda) Listar() []Contato
+
+Os erros são sentinelas exportadas:
+
+  ErrNomeVazio          "nome vazio"
+  ErrEmailInvalido      "email invalido"
+  ErrJaExiste           "contato ja existe"
+  ErrNaoEncontrado      "contato nao encontrado"
+
+O PACOTE COMANDOS
+------------------------------------------------------------------------
+
+  ErrInvalido                                       "comando invalido"
+  Executar(a *contatos.Agenda, linha string) (string, error)
+
+Executar devolve o texto da resposta, sem mostrar nada. Assim, no
+futuro, a mesma lógica pode servir a uma página web.
+
+Os erros que envolvem um contato são embrulhados com o nome dele, e é
+isso que aparece na tela, a ÚNICA mudança para o usuário:
+
+  Erro: Leo: contato nao encontrado
+  Erro: Ana Souza: contato ja existe
+
+Nome vazio, e-mail inválido e comando inválido aparecem como antes.
+
+ENTREGA
+------------------------------------------------------------------------
+
+  - a main.go tem no máximo 35 linhas;
+  - contatos e comandos não usam fmt.Print;
+  - cada nome exportado tem um comentário de documentação;
+  - go vet ./... e gofmt sem avisos;
+  - programa compilado com o nome agenda: go build -o agenda .

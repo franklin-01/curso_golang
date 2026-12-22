@@ -1,0 +1,30 @@
+EXERCÍCIO 11/03/3 - UM SITE COM LAYOUT
+========================================================================
+
+REVISA: 11/01 (404 próprio), layout, FuncMap, arquivos estáticos
+
+Crie, na pasta ex3, um site de três páginas, com rotas() http.Handler:
+
+  paginas/layout.html      o esqueleto: o título, o menu e o rodapé
+  paginas/inicio.html      /
+  paginas/precos.html      /precos
+  paginas/erro.html        qualquer outro endereço, com status 404
+  estatico/site.css        em /estatico/site.css
+
+O layout tem:
+
+  <title>Precos - Oficina</title>        o título muda em cada página:
+                                         Inicio, Precos, Nao encontrada
+  <link rel="stylesheet" href="/estatico/site.css">
+  <nav> com links para / e /precos. O da página atual tem a classe:
+      <a href="/precos" class="atual">Precos</a>
+      <a href="/">Inicio</a>
+  <footer>Oficina do Go</footer>
+
+A página de preços mostra uma linha para cada serviço, com os valores,
+que estão em centavos no programa, formatados por uma função:
+
+  <li>Troca de oleo: R$ 120,00</li>
+  <li>Alinhamento: R$ 89,90</li>
+
+A de erro mostra o caminho pedido: <p>/xyz nao existe.</p>

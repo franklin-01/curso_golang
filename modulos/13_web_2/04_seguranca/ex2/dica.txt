@@ -1,0 +1,4 @@
+Guarde para cada chave as fichas (float64) e a hora da última conta. Não
+é preciso um relógio enchendo os baldes: na hora de usar, some o tempo
+que passou vezes a velocidade, sem passar da rajada. math.Ceil arredonda
+para cima.

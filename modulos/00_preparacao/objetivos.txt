@@ -1,0 +1,22 @@
+MÓDULO 00 - PREPARAÇÃO
+========================================================================
+
+Duração: 2 dias de estudo.
+
+Ao terminar, você será capaz de:
+
+  - andar pelas pastas do Linux usando o terminal;
+  - criar, copiar, mover e apagar arquivos;
+  - editar textos no RSCode;
+  - instalar o Go e conferir se ele funciona;
+  - escrever, executar e compilar seu primeiro programa.
+
+Tópicos:
+
+  01  O terminal
+  02  Arquivos e editores
+  03  Instalando o Go
+  04  O primeiro programa
+  Projeto: ola
+
+Não é preciso saber nada antes de começar.

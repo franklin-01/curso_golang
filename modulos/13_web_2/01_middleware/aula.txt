@@ -1,0 +1,132 @@
+AULA 13/01 - MIDDLEWARE
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Cuidar, em um lugar só, do que todas as rotas precisam: registro de
+pedidos, proteção contra panic, identificação, tempo.
+
+UM HANDLER EM VOLTA DE OUTRO
+------------------------------------------------------------------------
+
+  func Registrar(h http.Handler) http.Handler {
+      return http.HandlerFunc(
+          func(w http.ResponseWriter, r *http.Request) {
+              inicio := time.Now()
+              h.ServeHTTP(w, r)
+              log.Println(r.Method, r.URL.Path, time.Since(inicio))
+          })
+  }
+
+Um middleware recebe um handler e devolve outro. O que está antes do
+h.ServeHTTP acontece na ida; o que está depois, na volta. Sem chamar o
+h.ServeHTTP, o pedido para ali: é assim que se barra alguém.
+
+  srv.Handler = Registrar(Recuperar(mux))
+
+O de fora vê o pedido primeiro e a resposta por último. A ordem importa:
+aqui, Registrar também anota os pedidos que terminaram em panic.
+
+Para proteger só uma parte do site, embrulhe só essa parte:
+
+  mux.Handle("/admin/", SoAdmin(muxAdmin))
+  mux.Handle("GET /conta", ExigeLogin(http.HandlerFunc(s.conta)))
+
+O STATUS DA RESPOSTA
+------------------------------------------------------------------------
+
+O ResponseWriter não conta o que já foi mandado. Coloque outro no lugar,
+que anota e repassa (composição, aula 05/04):
+
+  type gravador struct {
+      http.ResponseWriter
+      status int
+  }
+
+  func (g *gravador) WriteHeader(status int) {
+      if g.status == 0 {
+          g.status = status
+      }
+      g.ResponseWriter.WriteHeader(status)
+  }
+
+  func (g *gravador) Write(b []byte) (int, error) {
+      if g.status == 0 {
+          g.status = http.StatusOK    // Write sem WriteHeader
+      }
+      return g.ResponseWriter.Write(b)
+  }
+
+  func (g *gravador) Unwrap() http.ResponseWriter {
+      return g.ResponseWriter
+  }
+
+O Unwrap deixa o http.ResponseController achar o ResponseWriter
+original. Se o handler não escrever nada, status fica 0: vale 200.
+
+PANIC
+------------------------------------------------------------------------
+
+O net/http já impede que um panic em um handler derrube o servidor, mas
+o visitante fica sem resposta. Um middleware resolve:
+
+  defer func() {
+      e := recover()
+      if e == nil {
+          return
+      }
+      if e == http.ErrAbortHandler {
+          panic(e)     // é o jeito oficial de desistir: deixe passar
+      }
+      log.Printf("panic: %v\n%s", e, debug.Stack())
+      http.Error(w, "erro interno", 500)
+  }()
+
+Isso não vale para as goroutines que o handler criar: um panic nelas
+derruba o programa.
+
+VALORES NO CONTEXTO
+------------------------------------------------------------------------
+
+Um middleware pode deixar um dado para os handlers:
+
+  type chave int
+  const chaveID chave = 0
+
+  ctx := context.WithValue(r.Context(), chaveID, "abc")
+  h.ServeHTTP(w, r.WithContext(ctx))
+
+  // no handler
+  id, _ := r.Context().Value(chaveID).(string)
+
+A chave tem um tipo seu, não exportado, para nenhum outro pacote usar a
+mesma. Ofereça uma função, como ID(ctx) string, e esconda o resto. Use
+isso só para dados do pedido (quem é, qual o número), nunca para passar
+parâmetros comuns.
+
+r.WithContext devolve uma CÓPIA do pedido. O ServeMux anota no pedido a
+rota escolhida, em r.Pattern: se houve uma cópia no meio, quem está fora
+não a vê.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/camadas. Peça /, /panico e /nada, e olhe o
+terminal. Troque a ordem de Registrar e Recuperar, e compare.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  http: superfluous response.WriteHeader call from ...
+      Dois lugares mandaram o status. Um middleware que responde não
+      pode chamar também o handler.
+
+  O registro mostra status 0
+      O handler não escreveu nada: trate 0 como 200.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 13/01
+  ./curso abrir 13/01/1

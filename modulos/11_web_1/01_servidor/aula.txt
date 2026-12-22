@@ -1,0 +1,167 @@
+AULA 11/01 - SERVIDOR HTTP
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Entender a conversa entre o navegador e o servidor, e criar o seu.
+
+A CONVERSA
+------------------------------------------------------------------------
+
+Quando você abre um endereço, o navegador (o CLIENTE) manda um PEDIDO
+pela rede. Um programa do outro lado, o SERVIDOR, devolve uma RESPOSTA.
+As regras dessa conversa são o HTTP. É texto, e você pode vê-lo:
+
+  $ curl -v http://localhost:8080/ola
+
+  > GET /ola HTTP/1.1            o método e o caminho
+  > Host: localhost:8080         cabeçalhos: informações extras
+  > User-Agent: curl/8.0
+
+  < HTTP/1.1 200 OK              o status
+  < Content-Type: text/plain     cabeçalhos
+  <
+  < Ola!                         o corpo
+
+O endereço http://localhost:8080/ola tem três partes: a máquina
+(localhost é a sua própria), a PORTA (como o número de um apartamento) e
+o caminho.
+
+O MENOR SERVIDOR
+------------------------------------------------------------------------
+
+  package main
+
+  import (
+      "fmt"
+      "log"
+      "net/http"
+  )
+
+  func ola(w http.ResponseWriter, r *http.Request) {
+      fmt.Fprintln(w, "Ola!")
+  }
+
+  func main() {
+      http.HandleFunc("/ola", ola)
+      log.Fatal(http.ListenAndServe("localhost:8080", nil))
+  }
+
+Execute, e abra http://localhost:8080/ola. O programa fica parado,
+atendendo; encerre com Ctrl+C.
+
+A função ola é um HANDLER: ela atende um pedido.
+
+  w   onde escrever a resposta. É um io.Writer, como no módulo 08!
+  r   o pedido: r.Method, r.URL.Path, r.Header, r.Body
+
+ListenAndServe só retorna se algo der errado, como a porta ocupada. Por
+isso o log.Fatal, que mostra o erro e encerra.
+
+Com "localhost:8080", só a sua máquina acessa. Com ":8080", outras da
+rede também.
+
+O MUX
+------------------------------------------------------------------------
+
+Quem escolhe o handler de cada caminho é o ServeMux. Crie o seu, em vez
+de usar o global, que qualquer pacote pode mudar:
+
+  func rotas() http.Handler {
+      mux := http.NewServeMux()
+      mux.HandleFunc("/ola", ola)
+      mux.HandleFunc("/sobre", sobre)
+      return mux
+  }
+
+  http.ListenAndServe("localhost:8080", rotas())
+
+http.Handler é uma interface de um método só, ServeHTTP(w, r). O mux é
+um handler que chama outros handlers. O que ele não conhece vira 404.
+
+O caminho "/" sozinho vale para TUDO que não tiver outra rota. Para só a
+página inicial, use "/{$}".
+
+O STATUS
+------------------------------------------------------------------------
+
+  2xx  deu certo        200 OK, 201 criado, 204 sem conteúdo
+  3xx  vá para outro    301 mudou para sempre, 303 veja este outro
+  4xx  o cliente errou  400 pedido errado, 403 proibido, 404 não existe
+  5xx  o servidor errou 500 erro interno
+
+Use as constantes: http.StatusNotFound é mais claro que 404.
+
+  http.Error(w, "nao encontrei", http.StatusNotFound)
+  return                      // http.Error NAO encerra a funcao!
+  http.Redirect(w, r, "/novo", http.StatusSeeOther)
+
+A ORDEM DA RESPOSTA
+------------------------------------------------------------------------
+
+  w.Header().Set("Content-Type", "text/plain; charset=utf-8")   // 1
+  w.WriteHeader(http.StatusCreated)                             // 2
+  fmt.Fprintln(w, "criado")                                     // 3
+
+Escrever no corpo já manda o status 200 e os cabeçalhos. Depois disso,
+não dá mais para mudá-los.
+
+O Content-Type diz o que é o corpo. Sem ele, o Go tenta adivinhar.
+
+CADA PEDIDO, UMA GOROUTINE
+------------------------------------------------------------------------
+
+O servidor atende muitos pedidos ao mesmo tempo. Se os handlers usam o
+mesmo dado, tudo do módulo 10 vale: proteja-o com um mutex ou atomic.
+Guarde o estado em uma struct, com handlers que são métodos dela:
+
+  type servidor struct {
+      visitas atomic.Int64
+  }
+
+  func (s *servidor) inicio(w http.ResponseWriter, r *http.Request) {
+      fmt.Fprintln(w, "Visitas:", s.visitas.Add(1))
+  }
+
+  mux.HandleFunc("/", s.inicio)
+
+TESTAR SEM REDE
+------------------------------------------------------------------------
+
+O pacote httptest cria pedidos e grava respostas de mentira:
+
+  r := httptest.NewRequest("GET", "/ola", nil)
+  w := httptest.NewRecorder()
+  rotas().ServeHTTP(w, r)
+  // confira w.Code, w.Header() e w.Body.String()
+
+Neste módulo, os exercícios trazem o arquivo ajuda_test.go, com uma
+função pedir que faz isso. Pode usá-la nos seus testes.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/ola. Execute e visite cada caminho no
+navegador e com curl -i, que mostra os cabeçalhos.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  listen tcp 127.0.0.1:8080: bind: address already in use
+      Outro programa usa a porta. Talvez o seu, em outro terminal.
+
+  http: superfluous response.WriteHeader call
+      O status foi mandado duas vezes. Quase sempre, falta um return.
+
+  Mudei o código e nada mudou
+      É preciso parar e executar de novo.
+
+  curl: (7) Failed to connect to localhost
+      O servidor não está no ar, ou a porta é outra.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 11/01
+  ./curso abrir 11/01/1

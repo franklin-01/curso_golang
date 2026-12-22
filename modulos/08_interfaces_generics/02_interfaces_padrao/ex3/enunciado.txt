@@ -1,0 +1,18 @@
+EXERCÍCIO 08/02/3 - UM TEE DE VERDADE
+========================================================================
+
+REVISA: 07/01 (OpenFile), 07/04 (flag), io.Copy, io.MultiWriter
+
+O comando tee, do Linux, copia a entrada para a tela e, ao mesmo tempo,
+para arquivos. Crie o seu, em main.go na pasta ex3:
+
+  $ echo ola | ./tee a.txt b.txt
+  ola                       (e também em a.txt e b.txt)
+  $ echo mais | ./tee -a a.txt
+  mais                      (acrescenta em a.txt)
+
+  - sem -a, os arquivos começam vazios;
+  - sem nenhum arquivo, só copia para a tela;
+  - a cópia é byte a byte: nada muda, nem o último fim de linha. Não use
+    Scanner nem leia tudo para a memória;
+  - se um arquivo não abrir, "Erro: " e o erro no stderr, código 1.

@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head><meta charset="utf-8"><title>Enquetes</title></head>
+<body>
+  <h1>Enquetes</h1>
+  <ul>
+    {{range .}}<li><a href="/enquetes/{{.ID}}">{{.Pergunta}}</a></li>
+    {{else}}<li>Nenhuma ainda.</li>{{end}}
+  </ul>
+  <p><a href="/nova">Nova enquete</a></p>
+</body>
+</html>

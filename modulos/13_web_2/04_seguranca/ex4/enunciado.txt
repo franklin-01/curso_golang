@@ -1,0 +1,24 @@
+EXERCÍCIO 13/04/4 - O ÁLBUM DE FOTOS
+========================================================================
+
+REVISA: 07/01 (arquivos), 11/03 (templates), 11/04 (413), 13/04
+
+O go.mod (module album) já existe na pasta ex4. Crie o pacote album:
+
+  Novo(pasta string, maximo int64) (*Album, error)
+        um http.Handler, com Fechar. pasta já existe. maximo é o tamanho
+        do maior pedido aceito, em bytes
+
+  GET /               o formulário de envio e, para cada foto da pasta,
+                      em ordem de nome, um <img src="/fotos/NOME">
+  POST /fotos         o arquivo vem no campo "arquivo". 303 para /
+  GET /fotos/{nome}   a foto, com o Content-Type certo e
+                      X-Content-Type-Options: nosniff. 404 se não existe
+
+  - só PNG e JPEG, pelo conteúdo, e não pelo nome: o resto é 415;
+  - maior que maximo: 413. Sem arquivo, ou que não é multipart: 400;
+  - o nome na pasta é um código de rand.Text, com .png ou .jpg. O nome
+    que veio é ignorado;
+  - outros arquivos que estejam na pasta não aparecem, nem são
+    entregues;
+  - se a gravação falhar, não sobra um pedaço de arquivo.

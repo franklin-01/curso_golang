@@ -1,0 +1,23 @@
+EXERCÍCIO 03/03/5 - DESAFIO: ARRUMANDO A CASA
+========================================================================
+
+REVISA: módulos 01 a 03
+
+O programa da pasta ex5 funciona, mas repete o mesmo código para cada
+aluno. Refaça-o com funções, SEM mudar o que aparece na tela:
+
+  - a leitura das três notas, o cálculo da média e a escolha da
+    situação aparecem uma vez só no código;
+  - há pelo menos 3 funções, além da main, e nenhuma variável de
+    pacote;
+  - a média mínima é uma constante de pacote;
+  - estas duas funções existem:
+
+      media(a, b, c float64) float64
+      situacao(m float64) string
+
+  - a main tem no máximo 15 linhas.
+
+Isso se chama REFATORAR: melhorar o código por dentro, sem mudar o
+resultado. Guarde a saída do programa antes e depois, e compare com o
+comando diff.

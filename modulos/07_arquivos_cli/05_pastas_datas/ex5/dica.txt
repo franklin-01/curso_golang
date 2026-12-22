@@ -1,0 +1,4 @@
+Uma função caminho(data time.Time) string monta o nome:
+filepath.Join(pasta, data.Format("2006"), data.Format("01"), ...). Uma
+função dias() ([]string, error), com WalkDir, serve para listar e para
+buscar. O WalkDir já percorre em ordem.

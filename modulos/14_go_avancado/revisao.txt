@@ -1,0 +1,74 @@
+REVISÃO DO MÓDULO 14
+========================================================================
+
+Responda sem consultar as aulas. Depois confira.
+
+PERGUNTAS
+------------------------------------------------------------------------
+
+  1. Qual é a assinatura de uma iter.Seq[int]?
+  2. O que quer dizer yield devolver false? O que fazer então?
+  3. Que vantagem um iterador tem sobre devolver um slice?
+  4. Para que serve o iter.Pull? Que cuidado ele pede?
+  5. Qual é a diferença entre Type e Kind na reflexão?
+  6. Por que reflect.ValueOf(x).SetInt(5) causa um panic?
+  7. Quando preferir generics à reflexão?
+  8. O que faz um valor ir para o heap?
+  9. O que é uma alocação, e por que ela custa duas vezes?
+ 10. Em que ordem se otimiza um programa?
+ 11. O que mostram as colunas flat e cum do pprof?
+ 12. Para que serve o sync.Pool? O que não se deve pôr nele?
+
+DESCUBRA O PROBLEMA
+------------------------------------------------------------------------
+
+  func Impares(max int) iter.Seq[int] {
+      return func(yield func(int) bool) {
+          for i := 1; i <= max; i += 2 {
+              yield(i)
+          }
+      }
+  }
+
+  for n := range Impares(100) {
+      if n > 5 {
+          break
+      }
+  }
+
+EU CONSIGO...
+------------------------------------------------------------------------
+
+  [ ] encadear iteradores que filtram e transformam
+  [ ] ler as etiquetas de uma struct
+  [ ] tirar um perfil e dizer onde o tempo é gasto
+  [ ] provar, com números, que uma mudança melhorou o programa
+
+RESPOSTAS
+------------------------------------------------------------------------
+
+  1. func(yield func(int) bool).
+  2. O for parou (break ou return). Retorne na hora, sem chamar yield
+     outra vez.
+  3. Produz um valor por vez: usa pouca memória, pode ser infinito, e só
+     faz o trabalho que for pedido.
+  4. Para pedir os valores um a um, sem um for; por exemplo, para andar
+     em duas sequências juntas. Chame stop, com defer.
+  5. Type é o tipo exato, como time.Duration; Kind é a família, como
+     int64.
+  6. O reflect recebeu uma cópia. Passe &x e use Elem().
+  7. Quase sempre que os tipos são conhecidos na compilação: é mais
+     rápido, e o compilador confere.
+  8. Quando ele pode ser usado depois que a função termina, ou quando o
+     tamanho só é conhecido na execução.
+  9. Um pedido de memória no heap. Custa ao reservar e, depois, ao
+     coletor de lixo.
+ 10. Medir, trocar o algoritmo, reduzir alocações e, por último,
+     paralelizar. Medir de novo a cada passo.
+ 11. flat: o tempo na própria função. cum: somando o das que ela chama.
+ 12. Reaproveitar objetos temporários entre chamadas. Nada que precise
+     durar: o coletor pode esvaziá-lo a qualquer momento.
+
+  Descubra o problema: o iterador ignora o false de yield e continua. O
+  programa cai com "range function continued iteration after function
+  for loop body returned false". O certo é if !yield(i) { return }.

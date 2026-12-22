@@ -1,0 +1,13 @@
+EXERCÍCIO 07/02/2 - LER UM CARDÁPIO
+========================================================================
+
+O arquivo cardapio.json tem uma lista de pratos. Abra-o e veja os nomes
+dos campos. Crie main.go na pasta ex2, que lê o arquivo e mostra os
+pratos disponíveis, com o preço:
+
+  Moqueca: R$ 45.90
+  Feijoada: R$ 38.00
+  Disponiveis: 2 de 3
+
+Se o arquivo não existir ou tiver um erro de formato, mostre "Erro: " e
+o erro.

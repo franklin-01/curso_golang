@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head><meta charset="utf-8"><title>{{.Titulo}}</title></head>
+<body>
+  <h1>{{.Titulo}}</h1>
+  <time>{{.Dia}}</time>
+  {{range .Paragrafos}}
+  <p>{{.}}</p>
+  {{end}}
+  <p><a href="/">Voltar</a></p>
+</body>
+</html>

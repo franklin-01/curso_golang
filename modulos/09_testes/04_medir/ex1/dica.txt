@@ -1,0 +1,5 @@
+A saída com mais de uma linha:
+
+  // Output:
+  // 1h30
+  // 45min

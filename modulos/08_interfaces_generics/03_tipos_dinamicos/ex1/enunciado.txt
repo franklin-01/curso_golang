@@ -1,0 +1,14 @@
+EXERCÍCIO 08/03/1 - O QUE É ISTO?
+========================================================================
+
+Complete a função descrever com um type switch, para que o programa
+mostre:
+
+  inteiro: 7
+  texto com 3 letras: "ola"
+  verdadeiro
+  lista com 2 numeros
+  nada
+  desconhecido: float64
+
+Para false, o texto é "falso". A lista é um []int.

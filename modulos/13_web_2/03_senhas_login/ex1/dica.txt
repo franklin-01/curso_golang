@@ -1,0 +1,4 @@
+utf8.RuneCountInString conta caracteres, e len, bytes. A
+slices.ContainsFunc, com strings.EqualFold, procura sem diferenciar
+maiúsculas. Em Conferir, são três casos: nil,
+ErrMismatchedHashAndPassword e o resto.

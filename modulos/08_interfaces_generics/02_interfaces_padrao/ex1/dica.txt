@@ -1,0 +1,2 @@
+Troque fmt.Printf(...) por fmt.Fprintf(w, ...). Na main, chame duas
+vezes, ou uma só com io.MultiWriter(os.Stdout, arquivo).

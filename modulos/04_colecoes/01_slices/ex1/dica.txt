@@ -1,0 +1,2 @@
+Percorra com for _, n := range numeros e acumule em total. O último
+item é numeros[len(numeros)-1].

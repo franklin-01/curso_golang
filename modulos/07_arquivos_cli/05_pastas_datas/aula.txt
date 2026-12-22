@@ -1,0 +1,141 @@
+AULA 07/05 - PASTAS E DATAS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Percorrer e organizar pastas, e fazer contas com datas.
+
+CAMINHOS
+------------------------------------------------------------------------
+
+Monte caminhos com o pacote path/filepath, e não juntando textos:
+
+  filepath.Join("dados", "2026", "a.txt")    dados/2026/a.txt
+  filepath.Base("dados/a.txt")               a.txt
+  filepath.Dir("dados/a.txt")                dados
+  filepath.Ext("foto.jpg")                   .jpg
+
+LISTAR UMA PASTA
+------------------------------------------------------------------------
+
+  itens, err := os.ReadDir("dados")
+  if err != nil {
+      return err
+  }
+  for _, item := range itens {
+      fmt.Println(item.Name(), item.IsDir())
+  }
+
+A lista vem em ordem alfabética, e item.Name() é só o nome, sem a
+pasta. Para saber o tamanho e a data:
+
+  info, err := item.Info()
+  info.Size()                 tamanho em bytes
+  info.ModTime()              última modificação
+
+Para um caminho qualquer, use os.Stat(caminho).
+
+CRIAR, MOVER, APAGAR
+------------------------------------------------------------------------
+
+  os.MkdirAll("dados/2026", 0o755)      cria todas as que faltam
+  os.Rename("a.txt", "dados/a.txt")     move ou renomeia
+  os.Remove("a.txt")                    apaga um arquivo
+
+CUIDADO: o Rename substitui o destino sem avisar, e o Remove não tem
+lixeira. Confira antes com os.Stat. É um bom costume oferecer uma opção
+-simular, que mostra o que seria feito sem fazer.
+
+PERCORRER TUDO, COM AS SUBPASTAS
+------------------------------------------------------------------------
+
+  err := filepath.WalkDir("dados",
+      func(caminho string, item fs.DirEntry, err error) error {
+          if err != nil {
+              return err
+          }
+          if !item.IsDir() {
+              fmt.Println(caminho)
+          }
+          return nil
+      })
+
+A função é chamada para cada item encontrado. O tipo fs.DirEntry vem do
+pacote io/fs.
+
+DATAS E HORAS
+------------------------------------------------------------------------
+
+  agora := time.Now()
+  agora.Year(), agora.Month(), agora.Day(), agora.Hour()
+
+Para converter entre data e texto, o Go usa um EXEMPLO de formato. É
+sempre a mesma data de referência:
+
+  segunda-feira, 2 de janeiro de 2006, 15:04:05
+
+  agora.Format("2006-01-02")           2026-03-10
+  agora.Format("02/01/2006 15:04")     10/03/2026 14:30
+
+Para lembrar, conte no estilo americano: mês 1, dia 2, hora 3 (15),
+minuto 4, segundo 5, ano 6. O pacote já traz alguns prontos, como
+time.DateOnly, que é "2006-01-02".
+
+De texto para data:
+
+  d, err := time.Parse(time.DateOnly, "2026-03-10")
+
+O erro aparece também para datas impossíveis, como 2026-02-30.
+
+CONTAS COM DATAS
+------------------------------------------------------------------------
+
+  amanha := d.AddDate(0, 0, 1)         anos, meses, dias
+  d.Before(outra)   d.After(outra)   d.Equal(outra)
+
+A diferença entre dois momentos é uma time.Duration:
+
+  dias := int(fim.Sub(inicio).Hours() / 24)
+
+Isso é exato para datas lidas com time.Parse, que ficam em UTC, sem
+horário de verão. Para obter "hoje" sem as horas e no mesmo formato:
+
+  texto := time.Now().Format(time.DateOnly)
+  hoje, _ := time.Parse(time.DateOnly, texto)
+
+Uma Duration também se escreve com unidades: 90 * time.Minute aparece
+como 1h30m0s.
+
+PROGRAMAS QUE DEPENDEM DE HOJE
+------------------------------------------------------------------------
+
+São difíceis de testar: amanhã o resultado muda. A saída é receber a
+data de fora. Nos exercícios, a opção -hoje faz isso; quando não é
+usada, vale o dia atual.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/recentes: ele mostra os arquivos de uma pasta
+e há quantos dias mudaram.
+
+  $ go run . ~
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  parsing time "10/03/2026" as "2006-01-02": cannot parse ...
+      O texto não está no formato informado.
+
+  Format("AAAA-MM-DD") mostra AAAA-MM-DD
+      O formato é o exemplo 2006-01-02, e não letras.
+
+  O arquivo existe, mas os.Stat diz que não
+      Name() não inclui a pasta. Use filepath.Join(pasta, nome).
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 07/05
+  ./curso abrir 07/05/1

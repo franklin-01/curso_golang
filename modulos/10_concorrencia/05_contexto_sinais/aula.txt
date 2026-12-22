@@ -1,0 +1,145 @@
+AULA 10/05 - CONTEXTO E SINAIS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Cancelar trabalhos em andamento e encerrar um programa com cuidado.
+
+O PROBLEMA
+------------------------------------------------------------------------
+
+Uma goroutine não pode ser morta de fora. Ela precisa ser AVISADA e
+decidir parar. E o aviso deve chegar a tudo o que ela começou: se o
+usuário fechou a página, a busca, a consulta ao banco e o download
+perderam o sentido.
+
+O pacote context padroniza esse aviso. Você já fez algo parecido com o
+canal parar.
+
+CRIAR E CANCELAR
+------------------------------------------------------------------------
+
+  ctx, cancel := context.WithCancel(context.Background())
+  defer cancel()
+
+  go trabalhar(ctx)
+  ...
+  cancel()               avisa quem usa ctx, e tudo o que veio dele
+
+context.Background() é o ponto de partida, na main ou em um teste.
+
+  ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
+
+Este é cancelado sozinho quando o prazo vence. Chame o cancel mesmo
+assim, com defer: ele libera o cronômetro.
+
+Os contextos formam uma árvore. Cancelar o pai cancela os filhos;
+cancelar um filho não afeta o pai.
+
+OBEDECER
+------------------------------------------------------------------------
+
+  func trabalhar(ctx context.Context) error {
+      for {
+          select {
+          case <-ctx.Done():
+              return ctx.Err()
+          case t := <-tarefas:
+              fazer(t)
+          }
+      }
+  }
+
+  ctx.Done()     um canal que é fechado no cancelamento
+  ctx.Err()      nil; depois, context.Canceled ou
+                 context.DeadlineExceeded
+
+Em um cálculo longo, sem canais, confira de vez em quando:
+
+  if err := ctx.Err(); err != nil {
+      return err
+  }
+
+E no lugar do time.Sleep, que não pode ser interrompido:
+
+  select {
+  case <-time.After(d):
+  case <-ctx.Done():
+      return ctx.Err()
+  }
+
+AS CONVENÇÕES
+------------------------------------------------------------------------
+
+  - ctx é sempre o PRIMEIRO parâmetro, com esse nome;
+  - não o guarde em uma struct: passe-o a cada chamada;
+  - nunca passe nil. Na dúvida, context.TODO();
+  - toda função que espera por algo deveria receber um.
+
+Boa parte da biblioteca padrão segue isso, como os pedidos web e as
+consultas a bancos, que veremos nos próximos módulos.
+
+O MOTIVO
+------------------------------------------------------------------------
+
+  ctx, cancel := context.WithCancelCause(pai)
+  cancel(errFalhou)
+  context.Cause(ctx)            devolve errFalhou
+
+SINAIS
+------------------------------------------------------------------------
+
+Quando você tecla Ctrl+C, o Linux manda ao programa um SINAL, o SIGINT.
+O comando kill e o desligamento mandam o SIGTERM. Sem tratamento, os
+dois matam o programa na hora, no meio de uma gravação que seja.
+
+  ctx, stop := signal.NotifyContext(context.Background(),
+      os.Interrupt, syscall.SIGTERM)
+  defer stop()
+
+Pronto: agora o sinal cancela o ctx, e o seu programa termina do jeito
+dele. Os pacotes são os/signal e syscall. Depois de receber o primeiro
+sinal, chame stop(), e um segundo Ctrl+C volta a matar o programa: é a
+saída de emergência do usuário.
+
+O SIGKILL (kill -9) não pode ser tratado por ninguém.
+
+ENCERRAR COM CUIDADO
+------------------------------------------------------------------------
+
+A ordem é quase sempre esta:
+
+  1. Pare de aceitar trabalho novo.
+  2. Espere o que está em andamento, com um PRAZO.
+  3. Grave o que falta e feche os recursos.
+  4. Saia.
+
+Sem o prazo do passo 2, uma tarefa travada impediria o programa de sair.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/relogio. Execute e tecle Ctrl+C.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  the cancel function is not used on all paths  (go vet)
+      Falta o defer cancel().
+
+  O Ctrl+C não faz nada
+      Você recebeu o sinal, mas ninguém olha para o ctx.Done().
+
+  O programa não termina depois do cancelamento
+      Alguma goroutine está parada em um canal ou em um time.Sleep, sem
+      select com o ctx.
+
+  context deadline exceeded
+      Não é um defeito: é a mensagem de um prazo vencido.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 10/05
+  ./curso abrir 10/05/1

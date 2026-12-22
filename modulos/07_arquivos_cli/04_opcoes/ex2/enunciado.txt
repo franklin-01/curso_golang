@@ -1,0 +1,21 @@
+EXERCÍCIO 07/04/2 - TABUADA CONFIGURÁVEL
+========================================================================
+
+Crie main.go na pasta ex2: um comando que mostra a tabuada de um número,
+com as opções:
+
+  -de N        começa em N (padrão 1)
+  -ate N       termina em N (padrão 10)
+  -op TEXTO    a operação: soma ou mult (padrão mult)
+
+  $ ./tabuada -ate 3 7
+  7 x 1 = 7
+  7 x 2 = 14
+  7 x 3 = 21
+  $ ./tabuada -op soma -de 5 -ate 6 7
+  7 + 5 = 12
+  7 + 6 = 13
+
+O número é obrigatório. Se ele faltar, não for inteiro, a operação for
+outra ou -de for maior que -ate, mostre no stderr "Uso: tabuada [opcoes]
+NUMERO", seguido da lista de opções, e saia com o código 2.

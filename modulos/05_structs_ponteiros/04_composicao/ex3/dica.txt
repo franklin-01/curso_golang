@@ -1,0 +1,3 @@
+Em Adicionar, percorra com o índice e use return quando achar o
+produto; senão, append. Em Total, confira p.Cupom != nil antes de usar
+p.Cupom.Percentual. Desconto: total * percentual / 100.

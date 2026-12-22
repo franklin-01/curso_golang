@@ -1,0 +1,45 @@
+CRONOGRAMA
+========================================================================
+
+O plano é de 65 dias de estudo, com 3 a 4 horas por dia. Estudando 5
+dias por semana, são 13 semanas (cerca de 3 meses).
+
+  DIAS     MÓDULO                          PROJETO
+  1-2      00 Preparação                   ola
+  3-6      01 Lógica e primeiros passos    conversor de medidas
+  7-10     02 Decisão e repetição          jogo de adivinhação
+  11-13    03 Funções                      calculadora
+  14-18    04 Coleções                     contador de palavras
+  19-22    05 Structs e ponteiros          agenda de contatos
+  23-25    06 Erros e pacotes              agenda refatorada
+  26-29    07 Arquivos e CLI               gerenciador de tarefas
+  30-33    08 Interfaces e generics        armazenamento plugável
+  34-36    09 Testes                       testes do gerenciador
+  37-41    10 Concorrência                 verificador de sites
+  42-45    11 Web I                        mural de recados
+  46-50    12 Banco e API                  API de tarefas
+  51-54    13 Web II                       login na aplicação
+  55-57    14 Go avançado                  otimizar um programa
+  58-60    15 Entrega                      publicar a aplicação
+  61-65    16 Projeto final                controle financeiro
+
+Todos os módulos estão disponíveis: 00 a 15, e o projeto final (16).
+
+UM DIA DE ESTUDO
+------------------------------------------------------------------------
+
+  ETAPA                               DIA DE 3 H    DIA DE 4 H
+  Revisão de um exercício antigo      15 min        20 min
+  Aula e exemplos digitados           50 min        60 min
+  Exercícios 1 a 3                    45 min        55 min
+  Pausa                               10 min        15 min
+  Exercícios 4 e 5, ou projeto        50 min        75 min
+  Anotações                           10 min        15 min
+
+Use o último dia de cada módulo para o projeto e as pendências.
+
+Informe quantas horas pretende estudar por dia:
+
+  ./curso meta 3
+
+O comando ./curso hoje usa essa meta para montar a lista do dia.

@@ -1,0 +1,3 @@
+Horas: total / 3600. O que sobrou das horas é total % 3600; divida essa
+sobra por 60 para ter os minutos. Os segundos são o resto de tudo por
+60. Nos minutos por km, converta para float64 antes de dividir.

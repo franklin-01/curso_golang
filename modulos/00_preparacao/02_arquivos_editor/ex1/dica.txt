@@ -1,0 +1,3 @@
+A opção é uma letra só, vinda de "parents" (pastas de cima, em inglês).
+O comando que cria arquivo vazio é o touch, e ele aceita um caminho:
+touch projetos/go/ola/leia.txt

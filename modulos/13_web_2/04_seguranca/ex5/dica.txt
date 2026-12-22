@@ -1,0 +1,5 @@
+Dois maps: um de struct{nome, ip string} para {quantas, ultima, ate}, e
+outro de ip para {quantas, inicio, ultima}. Um limite no dobro:
+time.Minute << n dá um número absurdo com n grande. Para tirar o mais
+antigo, percorra o map; com um maximo de alguns milhares, é rápido o
+bastante.

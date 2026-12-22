@@ -1,0 +1,28 @@
+EXERCÍCIO 14/01/3 - O MAP EM ORDEM
+========================================================================
+
+REVISA: 05/02 (ponteiros), 08/03 (recursão), 08/04 (generics), Seq2
+
+Um map não tem ordem. Uma ÁRVORE DE BUSCA tem: cada nó guarda uma chave,
+um valor e dois ponteiros; as chaves menores ficam à esquerda, e as
+maiores, à direita:
+
+            f
+          /   \
+         b     k
+          \
+           d
+
+O go.mod (module arvore) já existe na pasta ex3. Crie o pacote arvore:
+
+  type Mapa[K cmp.Ordered, V any] struct     o valor zero está pronto
+                                             para usar
+  (m *Mapa[K, V]) Por(chave K, valor V)      troca, se a chave já existe
+  (m *Mapa[K, V]) Buscar(chave K) (V, bool)
+  (m *Mapa[K, V]) Tamanho() int
+  (m *Mapa[K, V]) All() iter.Seq2[K, V]      em ordem de chave
+  (m *Mapa[K, V]) Intervalo(de, ate K) iter.Seq2[K, V]
+        as chaves de de até ate, com os dois. Não visita os ramos em que
+        elas não podem estar
+
+Não é preciso equilibrar a árvore.

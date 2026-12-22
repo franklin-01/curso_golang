@@ -1,0 +1,2 @@
+Use strings.Split com ";" e confira se há 3 partes. Limpe cada uma com
+TrimSpace antes de converter. O map guarda a soma por produto.

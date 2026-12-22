@@ -1,0 +1,3 @@
+Use um map[string]map[string]string: gaveta, chave, texto. Antes de
+gravar em uma gaveta nova, crie o map de dentro. Uma sentinela ErrUso,
+como no exercício 07/03/5, separa os códigos 1 e 2.

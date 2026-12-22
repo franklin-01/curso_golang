@@ -1,0 +1,20 @@
+EXERCÍCIO 12/01/1 - PERGUNTAS À LOJA
+========================================================================
+
+O arquivo loja.sql, na pasta ex1, cria a tabela produtos. Olhe-o e
+complete as consultas, uma em cada arquivo. A primeira já está começada.
+
+  1.sql   nome e preço dos produtos da categoria alimento, do mais
+          barato para o mais caro
+  2.sql   os nomes que começam com can, em ordem alfabética
+  3.sql   os nomes dos três produtos mais caros, começando pelo maior
+  4.sql   nome e valor em estoque (preco * estoque), do maior valor para
+          o menor, só dos produtos que têm estoque
+  5.sql   quantos produtos há, o menor preço e o maior preço, em uma
+          linha só
+
+Para experimentar:
+
+  $ sqlite3 loja.db
+  sqlite> .read loja.sql
+  sqlite> .read 1.sql

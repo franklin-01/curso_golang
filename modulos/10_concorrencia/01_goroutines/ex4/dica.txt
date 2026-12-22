@@ -1,0 +1,3 @@
+Uma struct resultado { palavras int; err error } e um slice delas. As
+goroutines só preenchem o slice; quem escreve na tela é a main, depois
+do Wait. O Scanner conta palavras com leitor.Split(bufio.ScanWords).

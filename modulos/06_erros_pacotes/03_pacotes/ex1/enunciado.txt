@@ -1,0 +1,18 @@
+EXERCÍCIO 06/03/1 - PRIMEIRO PACOTE
+========================================================================
+
+A pasta ex1 já tem o go.mod (module bomdia) e a main.go, que usa um
+pacote chamado saudacao. Ele ainda não existe. Crie-o:
+
+  ex1/
+    go.mod
+    main.go
+    saudacao/
+      saudacao.go
+
+O pacote deve ter a função Para, que recebe um nome e devolve
+"Bom dia, NOME!". Execute com go run . dentro de ex1:
+
+  Bom dia, Ana!
+
+O arquivo saudacao_test.go, que já está na pasta, faz parte da correção.

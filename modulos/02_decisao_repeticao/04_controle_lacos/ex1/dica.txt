@@ -1,0 +1,2 @@
+O break só pode ser executado quando n for igual a zero. Escreva o if
+logo depois da leitura e apague o break do fim do laço.

@@ -1,0 +1,3 @@
+No teste: agora := time.Date(...); c := cambio.Novo(f, func() time.Time
+{ return agora }); depois, agora = agora.Add(59 * time.Minute). A fonte
+falsa tem os campos cotacao, erro e chamadas.

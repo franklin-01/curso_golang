@@ -1,0 +1,5 @@
+Tabelas: produtos, pedidos e itens. Com _txlock=immediate, a transação
+inteira é exclusiva: dentro dela, dá para ler o estoque, conferir e
+gravar. Percorra os códigos em ordem, com
+slices.Sorted(maps.Keys(itens)). Cancelar: UPDATE pedidos SET cancelado
+= 1 WHERE id = ? AND cancelado = 0, e RowsAffected.

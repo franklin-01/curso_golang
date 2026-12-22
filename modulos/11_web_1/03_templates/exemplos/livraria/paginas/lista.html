@@ -1,0 +1,10 @@
+{{define "conteudo"}}
+<h1>Livros ({{len .}})</h1>
+<ul>
+  {{range .}}
+  <li><a href="/livros/{{.ID}}">{{.Titulo}}</a>: {{reais .Preco}}</li>
+  {{else}}
+  <li>Nenhum livro.</li>
+  {{end}}
+</ul>
+{{end}}

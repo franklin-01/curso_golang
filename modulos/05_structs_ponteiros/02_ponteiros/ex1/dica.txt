@@ -1,0 +1,2 @@
+O parâmetro vira n *int, o corpo usa *n dos dois lados, e a chamada
+envia &numero.

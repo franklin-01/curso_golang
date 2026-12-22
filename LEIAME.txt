@@ -1,0 +1,109 @@
+CURSO DE GO - DO ZERO AO AVANÇADO
+========================================================================
+
+Este curso ensina programação a quem nunca programou, usando a
+linguagem Go. Tudo é feito no Linux, pelo terminal.
+
+COMO COMEÇAR
+------------------------------------------------------------------------
+
+1. Abra um terminal e entre na pasta do curso. Por exemplo:
+
+     cd ~/curso_golang
+
+2. Veja o que fazer hoje:
+
+     ./curso hoje
+
+   Se aparecer "Permissão negada", digite uma única vez:
+
+     chmod +x curso
+
+3. Abra a primeira aula:
+
+     ./curso proximo
+
+A aula abre no RSCode, em uma janela com a pasta do curso inteira: a
+lista de arquivos fica ao lado do texto. O terminal continua livre para
+os outros comandos.
+
+A aula 00/02 mostra como instalar e usar o RSCode. Para conferir se o
+terminal o encontra:
+
+     rscode --version
+
+Enquanto ele não estiver instalado, as aulas aparecem direto na tela.
+
+COMO ESTUDAR
+------------------------------------------------------------------------
+
+Cada tópico tem uma aula e pelo menos 5 exercícios:
+
+  1  Fixação       só o assunto novo, com quase tudo pronto
+  2  Variação      o assunto novo, feito do zero
+  3  Combinação    junta tópicos do mesmo módulo
+  4  Acumulado     junta o que veio de módulos anteriores
+  5  Desafio       um pequeno trabalho completo, sem roteiro
+
+A linha REVISA, no enunciado, diz o que reler se você travar.
+
+Cada módulo também tem os objetivos, para ler no começo, e uma revisão
+com perguntas e respostas, para o fim:
+
+  ./curso abrir 01
+  ./curso abrir 01/revisao
+
+O caminho de cada tópico é sempre este:
+
+  a) leia a aula e DIGITE os exemplos, sem copiar e colar;
+  b) marque a aula como lida:       ./curso feito 01/02
+  c) abra o exercício:              ./curso abrir 01/02/1
+  d) resolva na pasta do exercício;
+  e) corrija:                       ./curso testar 01/02/1
+
+Só peça a dica ou a solução depois de tentar. Errar faz parte: ler a
+mensagem de erro e tentar de novo é o que mais ensina.
+
+Todos os comandos ./curso são dados na pasta principal do curso. Uma
+boa ideia é manter dois terminais abertos: um na pasta principal e o
+outro na pasta do exercício.
+
+SEU PROGRESSO
+------------------------------------------------------------------------
+
+  ./curso status       quanto já foi feito em cada módulo
+  ./curso status 01    detalhes de um módulo
+  ./curso ritmo        previsão de término
+  ./curso nota "..."   guarda uma anotação
+  ./curso ajuda        lista todos os comandos
+
+O plano conta dias de estudo, e não datas. Se você faltar um dia, nada
+se perde: é só continuar de onde parou. Veja o CRONOGRAMA.txt.
+
+O QUE VOCÊ VAI PRECISAR
+------------------------------------------------------------------------
+
+O curso foi feito para o Linux Mint 22 ou mais novo, de 64 bits.
+
+  módulo 00         o RSCode (aula 00/02) e o Go, versão 1.26 ou mais
+                    nova (aula 00/03)
+  módulo 10         o gcc, para procurar corridas de dados
+  módulos 11 a 16   o curl, o sqlite3 e um navegador
+
+Para instalar o gcc, o curl e o sqlite3 de uma vez:
+
+     sudo apt install build-essential curl sqlite3
+
+A partir do módulo 12, a primeira correção com banco de dados baixa
+pacotes: esteja com internet nessa hora. Depois, eles ficam guardados no
+seu computador.
+
+O QUE HÁ EM CADA PASTA
+------------------------------------------------------------------------
+
+  modulos/      aulas, exercícios e projetos
+  solucoes/     soluções (tente antes de olhar!)
+  progresso/    seu histórico e suas anotações
+  base/         arquivos internos do comando ./curso
+
+Para ter uma cópia de segurança, guarde a pasta do curso inteira.

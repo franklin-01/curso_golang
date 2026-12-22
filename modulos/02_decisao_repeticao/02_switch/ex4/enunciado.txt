@@ -1,0 +1,25 @@
+EXERCÍCIO 02/02/4 - CONTA DE ENERGIA
+========================================================================
+
+REVISA: 00/04 (gofmt), 01/03 (conversão), 01/05 (colunas), 02/01 (if)
+
+Leia o consumo em kWh (int) e o tipo do cliente: r (residencial) ou c
+(comercial). O preço de cada kWh depende do consumo e vale para o
+consumo todo:
+
+  até 100 kWh        0.50
+  até 200 kWh        0.70
+  acima de 200       0.90
+
+O cliente comercial paga uma taxa de 10% sobre esse valor. Mostre os
+valores em colunas: texto com 10 posições, à esquerda, e número com 8,
+à direita, com 2 casas decimais.
+
+  Consumo: 150
+  Tipo: c
+  Energia     105.00
+  Taxa         10.50
+  Total       115.50
+
+Se o tipo não for r nem c, mostre só: Tipo invalido
+Use um switch sem valor para as faixas. Formate com gofmt.

@@ -1,0 +1,3 @@
+É o mesmo desenho do exercício 1, dentro de uma função. O resultado:
+make([]R, len(lista)). A conta do tempo: time.Since(inicio) <
+300*time.Millisecond.

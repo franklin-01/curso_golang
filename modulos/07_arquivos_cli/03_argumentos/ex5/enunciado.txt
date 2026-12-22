@@ -1,0 +1,40 @@
+EXERCÍCIO 07/03/5 - DESAFIO: DIÁRIO DE NOTAS
+========================================================================
+
+REVISA: módulos 04 a 06, 07/01 a 07/03
+
+Crie main.go na pasta ex5: um comando que guarda as notas da escola em
+JSON. Desta vez, cada execução faz UMA coisa e termina:
+
+  $ ./notas adicionar Ana 8.5
+  Ana: 1 nota(s), media 8.50
+  $ ./notas adicionar Ana 6
+  Ana: 2 nota(s), media 7.25
+  $ ./notas media Ana
+  7.25
+  $ ./notas listar
+  Ana          8.5 6.0  media 7.25
+  Rui          9.0  media 9.00
+  $ ./notas remover Rui
+
+  - os dados ficam em notas.json, na pasta atual. Se a variável de
+    ambiente NOTAS_ARQUIVO existir, o arquivo é o que ela indicar;
+  - listar mostra em ordem alfabética: o nome em 12 posições, um
+    espaço, cada nota com 1 casa decimal, separadas por um espaço, dois
+    espaços e a média;
+  - remover não mostra nada quando dá certo;
+  - os erros saem no stderr, com "Erro: " e o código 1:
+
+      nota invalida: "11"             não é um número de 0 a 10
+      aluno nao encontrado: Leo
+
+  - comando desconhecido, ou com a quantidade errada de argumentos,
+    mostra o uso no stderr, com o código 2:
+
+      Uso:
+        notas adicionar NOME NOTA
+        notas media NOME
+        notas listar
+        notas remover NOME
+
+  - um comando com erro não altera o arquivo.

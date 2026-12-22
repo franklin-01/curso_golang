@@ -1,0 +1,5 @@
+Primeiro ache os limites: para cada corte, tamanho*i/partes, avance até
+depois do próximo \n. Cortes iguais dão pedaços vazios, que são
+inofensivos. Cada goroutine usa um io.NewSectionReader com um bufio.
+Scanner, e o seu próprio map[string]*Cidade; m[string(b)] só aloca na
+primeira vez de cada cidade. Junte os maps no fim.

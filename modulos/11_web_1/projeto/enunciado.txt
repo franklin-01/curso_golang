@@ -1,0 +1,98 @@
+PROJETO 11 - MURAL DE RECADOS
+========================================================================
+
+REVISA: 08/projeto (armazém), módulo 09, 10/05 (sinais), módulo 11
+
+Um mural em que qualquer pessoa deixa um recado. É a sua primeira
+aplicação web completa, e ela vai crescer: no módulo 13, ganhará
+usuários e senhas. Por isso, capriche na organização.
+
+A ORGANIZAÇÃO
+------------------------------------------------------------------------
+
+  go.mod                    module exemplo.com/mural (pronto)
+  main.go                   opções, servidor e encerramento
+  mural/mural.go            as regras e os tipos
+  mural/arquivo.go          o armazém em JSON
+  web/web.go                rotas e handlers
+  web/paginas/*.html        as páginas, com um layout
+  web/estatico/site.css
+  os seus testes, em cada pacote
+  leia.txt
+
+O PACOTE MURAL
+------------------------------------------------------------------------
+
+  type Recado struct        ID int; Autor, Texto string; Criado
+                            time.Time
+  type ErroCampo struct     Campo, Mensagem string; é um erro
+  ErrNaoExiste              "recado nao existe"
+
+  Validar(autor, texto string) (Recado, error)
+      tira os espaços das pontas. O autor tem de 1 a 30 caracteres, e o
+      texto, de 1 a 300. Junta TODOS os erros com errors.Join, cada um
+      sendo um *ErroCampo: autor ou texto, com "campo obrigatorio" ou
+      "maximo de 30 caracteres" (ou 300)
+
+  type Armazem interface
+      Incluir(r Recado) (Recado, error)   preenche o ID, que não se
+                                          repete
+      Listar(busca string, pagina, tamanho int) (r []Recado, total int,
+          err error)                      do mais novo para o mais
+                                          antigo; a busca olha autor e
+                                          texto, sem diferenciar
+                                          maiúsculas; total é quantos
+                                          foram achados ao todo
+      Apagar(id int) error                ErrNaoExiste
+
+  Abrir(arquivo string) (*Arquivo, error)
+      um Armazem em JSON, que pode ser usado por várias goroutines. O
+      próximo ID também é guardado no arquivo
+
+O PACOTE WEB
+------------------------------------------------------------------------
+
+  Novo(a mural.Armazem, agora func() time.Time) http.Handler
+
+  GET /                    os recados, 5 por página, cada um em um
+                           <article>, com o autor em <strong>, a data
+                           como 10/03/2026 15:04 e o texto; o
+                           formulário; e a busca, com method="get"
+  GET /?busca=x&pagina=2   com os links "mais novos" e "mais antigos"
+                           quando existem. Página inválida ou que não
+                           existe: 404
+  POST /recados            os campos autor e texto. 303 para /, ou 422,
+                           com os erros e os campos preenchidos
+  POST /recados/{id}/apagar   303 ou 404
+  GET /estatico/site.css
+
+  - corpo com mais de 10 KB: 413;
+  - um erro do armazém: 500 e "erro interno", sem os detalhes, que vão
+    para o log;
+  - o texto do visitante nunca vira marcação.
+
+O PROGRAMA
+------------------------------------------------------------------------
+
+  $ ./mural -porta 8080 -arquivo mural.json
+  Mural em http://localhost:8080
+
+Com Ctrl+C ou SIGTERM, encerra com cuidado: para de aceitar pedidos,
+espera os que estão em andamento por até 5 segundos, mostra "Encerrado"
+e sai com o código 0. O pacote net/http já sabe fazer isso:
+
+  srv := &http.Server{Addr: endereco, Handler: h}
+  go func() { erros <- srv.ListenAndServe() }()
+  // espere por um sinal ou por um erro, com select; depois:
+  err := srv.Shutdown(ctx)
+
+Depois do Shutdown, o ListenAndServe devolve http.ErrServerClosed, que
+não é uma falha.
+
+ENTREGA
+------------------------------------------------------------------------
+
+  - pelo menos 12 testes seus, nos dois pacotes, com cobertura de 70% em
+    cada um. Teste o pacote web com um dublê que devolve erros também;
+  - formatado, aprovado pelo go vet e pelo detector de corridas;
+  - leia.txt com o que é, como executar e como testar.

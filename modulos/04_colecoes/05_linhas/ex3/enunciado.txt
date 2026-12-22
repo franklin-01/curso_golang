@@ -1,0 +1,20 @@
+EXERCÍCIO 04/05/3 - SOMA RESISTENTE
+========================================================================
+
+REVISA: 04/01 (slices), 04/04 (strings), strconv
+
+Crie main.go na pasta ex3 com a função:
+
+  separarNumeros(linha string) (numeros []int, invalidos []string)
+
+Ela separa uma linha pelos espaços: o que for número inteiro vai para
+um slice; o resto, para o outro. A main aplica a função a cada linha da
+entrada e mostra, no fim, o resumo:
+
+  10 20 abc
+  5 7.5
+  Soma: 35
+  Numeros: 3
+  Invalidos: abc, 7.5
+
+Sem inválidos, a última linha é: Invalidos: nenhum

@@ -1,0 +1,9 @@
+EXERCÍCIO 03/03/1 - A SOMA QUE NÃO SOMA
+========================================================================
+
+A função somaAte deveria devolver a soma de 1 até n, mas devolve sempre
+0. Há um sombreamento. Corrija trocando um único símbolo.
+
+O programa deve mostrar:
+
+  Soma ate 4: 10

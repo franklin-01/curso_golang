@@ -1,0 +1,4 @@
+Um nó falso (a sentinela), que liga o fim ao começo, evita todos os if
+de ponteiro nil: a lista vazia é a sentinela apontando para si mesma. Só
+há duas operações: soltar(n) e porNaFrente(n). O nó precisa guardar a
+chave também, para tirá-la do map quando for esquecido.

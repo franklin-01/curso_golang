@@ -1,0 +1,17 @@
+EXERCÍCIO 14/03/2 - UM ARQUIVO MAIOR QUE A MEMÓRIA
+========================================================================
+
+O go.mod (module somar) já existe na pasta ex2. Crie, do zero, somar.go,
+no pacote somar:
+
+  Campos(linha []byte, sep byte) iter.Seq[[]byte]
+        os campos da linha, como bytes.Split, mas sem nenhuma alocação
+
+  Coluna(r io.Reader, n int) (int64, error)
+        soma os números inteiros da coluna n (a partir de 0) de um
+        arquivo com campos separados por ;. Linhas vazias são puladas.
+        Se a coluna não existe ou não é um número, o erro diz a linha:
+        "linha 7: ..."
+
+As linhas têm até 1 MB. A quantidade de alocações de Coluna não pode
+depender da quantidade de linhas do arquivo.

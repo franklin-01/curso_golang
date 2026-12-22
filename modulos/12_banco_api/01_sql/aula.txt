@@ -1,0 +1,175 @@
+AULA 12/01 - SQL
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Guardar dados em tabelas, e fazer perguntas a elas.
+
+POR QUE UM BANCO
+------------------------------------------------------------------------
+
+Um arquivo JSON é lido e gravado inteiro a cada mudança. Com muitos
+dados, ou muitos programas ao mesmo tempo, isso não serve. Um BANCO DE
+DADOS acha, muda e protege cada linha.
+
+Vamos usar o SQLite: o banco é um arquivo só, sem um servidor à parte.
+Ele está no seu celular e no seu navegador. Os outros, como o
+PostgreSQL, falam quase a mesma linguagem: o SQL.
+
+  $ sqlite3 loja.db             cria ou abre o banco
+  sqlite> .tables               as tabelas
+  sqlite> .schema produtos      como a tabela foi criada
+  sqlite> .mode box             mostra os resultados em um quadro
+  sqlite> .read arquivo.sql     executa um arquivo
+  sqlite> .quit
+
+Todo comando SQL termina com ponto e vírgula. Se aparecer ...>, falta
+ele.
+
+CRIAR
+------------------------------------------------------------------------
+
+  CREATE TABLE produtos (
+      id     INTEGER PRIMARY KEY,
+      nome   TEXT    NOT NULL UNIQUE,
+      preco  INTEGER NOT NULL CHECK (preco >= 0),
+      ativo  INTEGER NOT NULL DEFAULT 1,
+      nota   REAL
+  );
+
+Os tipos principais: INTEGER, REAL, TEXT e BLOB (bytes). As RESTRIÇÕES
+são regras que o banco faz cumprir, venha o dado de onde vier:
+
+  PRIMARY KEY   identifica a linha. Um INTEGER PRIMARY KEY é preenchido
+                sozinho
+  NOT NULL      é obrigatório
+  UNIQUE        não se repete
+  CHECK (...)   a condição precisa ser verdadeira
+  DEFAULT x     o valor quando nada é informado
+
+Guarde dinheiro em centavos, com INTEGER, e datas como TEXT no formato
+2026-03-10, que fica em ordem alfabética e de tempo.
+
+GRAVAR, MUDAR, APAGAR
+------------------------------------------------------------------------
+
+  INSERT INTO produtos (nome, preco) VALUES ('cafe', 1590), ('pao', 80);
+  UPDATE produtos SET preco = preco + 100 WHERE nome = 'cafe';
+  DELETE FROM produtos WHERE id = 2;
+
+Os textos ficam entre aspas SIMPLES. Uma aspa dentro do texto é
+duplicada: 'copo d''agua'.
+
+CUIDADO: sem o WHERE, o UPDATE e o DELETE valem para a tabela toda.
+
+CONSULTAR
+------------------------------------------------------------------------
+
+  SELECT nome, preco FROM produtos
+  WHERE preco < 1000 AND ativo = 1
+  ORDER BY preco DESC, nome
+  LIMIT 10 OFFSET 20;
+
+Leia assim: destas tabelas (FROM), só estas linhas (WHERE), nesta ordem
+(ORDER BY), no máximo tantas (LIMIT), pulando as primeiras (OFFSET).
+Sem o ORDER BY, a ordem não é garantida.
+
+  *                     todas as colunas
+  preco * 2 AS dobro    uma conta, com um nome
+  LIKE 'ca%'            começa com ca. % é qualquer texto; _, uma letra
+  IN ('a', 'b')         é um destes
+  BETWEEN 10 AND 20     inclui os dois
+
+NULL
+------------------------------------------------------------------------
+
+NULL é a ausência de valor, e não zero nem texto vazio. Comparar com ele
+dá NULL, que não é verdadeiro. Use IS NULL e IS NOT NULL. Para trocar
+por outro valor: COALESCE(nota, 0).
+
+RESUMIR
+------------------------------------------------------------------------
+
+  SELECT COUNT(*), SUM(preco), AVG(preco), MIN(preco), MAX(preco)
+  FROM produtos;
+
+  SELECT categoria, COUNT(*) AS quantos
+  FROM produtos
+  GROUP BY categoria
+  HAVING COUNT(*) > 1
+  ORDER BY quantos DESC;
+
+O GROUP BY faz uma linha para cada grupo. O WHERE escolhe as linhas
+antes; o HAVING escolhe os grupos depois. COUNT(coluna) não conta os
+NULL, e AVG os ignora.
+
+LIGAR TABELAS
+------------------------------------------------------------------------
+
+Não repita os dados do cliente em cada pedido: guarde o id dele.
+
+  CREATE TABLE pedidos (
+      id          INTEGER PRIMARY KEY,
+      cliente_id  INTEGER NOT NULL REFERENCES clientes (id),
+      total       INTEGER NOT NULL
+  );
+
+O REFERENCES (CHAVE ESTRANGEIRA) proíbe um pedido de um cliente que não
+existe. No SQLite, é preciso ligar isso em cada conexão:
+
+  PRAGMA foreign_keys = ON;
+
+O JOIN junta as linhas que combinam:
+
+  SELECT c.nome, p.total
+  FROM pedidos p
+  JOIN clientes c ON c.id = p.cliente_id;
+
+Um cliente sem pedidos não aparece. Com LEFT JOIN, ele aparece, com NULL
+nas colunas de pedidos:
+
+  SELECT c.nome, COUNT(p.id)
+  FROM clientes c LEFT JOIN pedidos p ON p.cliente_id = c.id
+  GROUP BY c.id;
+
+Quando os dois lados podem ter muitos (alunos e cursos), use uma
+terceira tabela, com um id de cada: matriculas (aluno_id, curso_id), e
+PRIMARY KEY (aluno_id, curso_id).
+
+ÍNDICES E VISÕES
+------------------------------------------------------------------------
+
+  CREATE INDEX pedidos_cliente ON pedidos (cliente_id);
+  CREATE VIEW totais AS SELECT cliente_id, SUM(total) AS total ...;
+
+O índice acelera a busca por uma coluna, como o índice de um livro, e
+deixa a gravação um pouco mais lenta. A visão dá nome a uma consulta,
+que passa a ser usada como uma tabela.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+  $ sqlite3 loja.db
+  sqlite> .read exemplos/loja.sql
+
+Leia o arquivo, e refaça as consultas mudando uma coisa por vez.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  Parse error: no such column: cafe
+      Texto sem aspas, ou com aspas duplas.
+
+  CHECK constraint failed: preco >= 0
+  UNIQUE constraint failed: produtos.nome
+      O banco recusou, como você pediu.
+
+  Uma soma muito maior que o certo
+      Um JOIN com duas tabelas de muitos repete as linhas.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 12/01
+  ./curso abrir 12/01/1

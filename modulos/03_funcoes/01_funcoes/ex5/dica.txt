@@ -1,0 +1,3 @@
+Teste cada função sozinha antes de montar a main. O modelo da linha é
+"%-10s%10.2f%10.2f%10.2f\n". Leia o nome primeiro: se for "fim", saia
+do laço antes de pedir as horas.

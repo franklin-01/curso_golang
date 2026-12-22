@@ -1,0 +1,5 @@
+Não feche o canal de trabalhos direto: um Enviar pode estar no meio. Use
+um RWMutex: Enviar segura o RLock enquanto envia; Encerrar primeiro
+fecha um canal fechando (com Once), que faz os Enviar parados
+desistirem; depois pega o Lock, marca fechada e então fecha o canal de
+trabalhos.

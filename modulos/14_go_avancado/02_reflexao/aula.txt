@@ -1,0 +1,109 @@
+AULA 14/02 - REFLEXÃO
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Escrever funções que examinam um valor de qualquer tipo durante a
+execução. É assim que o encoding/json conhece os campos da sua struct.
+
+TIPO E VALOR
+------------------------------------------------------------------------
+
+  import "reflect"
+
+  t := reflect.TypeOf(x)      // o tipo: t.Name(), t.Kind(), t.String()
+  v := reflect.ValueOf(x)     // o valor: v.Int(), v.String(), v.Len()
+
+Kind é a família do tipo: reflect.Int, String, Slice, Struct, Pointer...
+O tipo type Reais int tem o nome Reais e o Kind Int. Quase todo código
+de reflexão é um switch no Kind:
+
+  switch v.Kind() {
+  case reflect.Int, reflect.Int64:
+      return strconv.FormatInt(v.Int(), 10)
+  case reflect.String:
+      return v.String()
+  }
+
+v.Interface() volta para um any comum, que serve para um type switch.
+
+OS CAMPOS DE UMA STRUCT
+------------------------------------------------------------------------
+
+  type Livro struct {
+      Titulo  string `json:"titulo" validar:"obrigatorio"`
+      Paginas int
+      preco   int
+  }
+
+  for i := range t.NumField() {
+      campo := t.Field(i)              // reflect.StructField
+      if !campo.IsExported() {
+          continue                     // preco: não pode ser lido
+      }
+      fmt.Println(campo.Name, campo.Type, campo.Tag.Get("json"))
+      fmt.Println(v.Field(i).Interface())
+  }
+
+A etiqueta é só um texto. Quem decide o que ela quer dizer é o pacote
+que a lê. campo.Tag.Lookup("json") diz também se ela existe.
+
+MUDAR UM VALOR
+------------------------------------------------------------------------
+
+ValueOf recebe uma cópia. Para mudar o original, passe um ponteiro e
+siga-o com Elem:
+
+  v := reflect.ValueOf(&livro)
+  if v.Kind() != reflect.Pointer || v.IsNil() ||
+      v.Elem().Kind() != reflect.Struct {
+      return errors.New("passe um ponteiro para struct")
+  }
+  v = v.Elem()
+  v.FieldByName("Paginas").SetInt(100)
+
+Para um slice: reflect.MakeSlice(t, 0, n) e reflect.Append(v, item).
+Para um valor novo: reflect.New(t) devolve um ponteiro.
+
+O PREÇO
+------------------------------------------------------------------------
+
+  - os erros aparecem na execução, como panic, e não na compilação;
+  - é dezenas de vezes mais lento que o código comum;
+  - é difícil de ler.
+
+Antes de usar, tente nesta ordem: uma interface, generics, um type
+switch. A reflexão é para quando os tipos só existem no programa de quem
+vai usar o seu pacote: codificar, validar, ler configuração.
+
+Confira tudo na entrada, e devolva um erro claro. Um panic do reflect no
+meio da execução assusta quem usa.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/raiox. Acrescente à lista um slice de structs
+e um ponteiro nil.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  panic: reflect: reflect.Value.SetInt using unaddressable value
+      Faltou passar o ponteiro, e usar Elem.
+
+  panic: reflect.Value.Interface: cannot return value obtained from
+  unexported field or method
+      O campo começa com minúscula. Confira IsExported.
+
+  panic: reflect: call of reflect.Value.NumField on ptr Value
+      É um ponteiro para a struct: use Elem antes.
+
+  A etiqueta não é achada
+      Um espaço sobrando: `json: "x"` está errado. O go vet avisa.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 14/02
+  ./curso abrir 14/02/1

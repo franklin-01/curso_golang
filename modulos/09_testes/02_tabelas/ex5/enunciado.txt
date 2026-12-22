@@ -1,0 +1,26 @@
+EXERCÍCIO 09/02/5 - DESAFIO: NÚMEROS ROMANOS
+========================================================================
+
+REVISA: 03/01 (funções), 04/04 (textos), 09/01 e 09/02
+
+Crie o código e os testes do pacote romano. O go.mod (module romano) já
+existe na pasta ex5:
+
+  De(n int) (string, error)          4 vira "IV"
+  Para(s string) (int, error)        "IV" vira 4
+
+  ErrLimite          De só aceita de 1 a 3999
+  ErrInvalido        Para recusa o que não é um número romano BEM
+                     escrito: "", "IIII", "IC", "VX", "ABC", "iv"
+
+Os símbolos: I 1, V 5, X 10, L 50, C 100, D 500, M 1000. As subtrações
+permitidas são só seis: IV 4, IX 9, XL 40, XC 90, CD 400 e CM 900.
+
+Os testes, em romano_test.go, no pacote romano_test, têm:
+
+  - uma tabela para De, com pelo menos 10 casos;
+  - uma tabela para os inválidos de Para;
+  - um teste de IDA E VOLTA: para todo n de 1 a 3999, Para(De(n)) é n.
+    Um laço, e não um t.Run para cada número.
+
+São pelo menos 16 casos com nome.

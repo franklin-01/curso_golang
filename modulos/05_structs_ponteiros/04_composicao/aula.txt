@@ -1,0 +1,125 @@
+AULA 05/04 - COMPOSIÇÃO
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Montar tipos maiores com tipos menores, aproveitando o que já existe.
+
+UM CAMPO QUE É OUTRA STRUCT
+------------------------------------------------------------------------
+
+  type Endereco struct {
+      Rua    string
+      Cidade string
+  }
+
+  type Cliente struct {
+      Nome     string
+      Endereco Endereco
+  }
+
+  c := Cliente{
+      Nome:     "Ana",
+      Endereco: Endereco{Rua: "Rua A, 10", Cidade: "Natal"},
+  }
+  fmt.Println(c.Endereco.Cidade)      // Natal
+
+Leia como "um cliente TEM um endereço".
+
+CAMPOS QUE SÃO LISTAS
+------------------------------------------------------------------------
+
+  type Pedido struct {
+      Cliente Cliente
+      Itens   []Item
+  }
+
+Cada tipo cuida da sua parte. O Item sabe o seu subtotal; o Pedido soma
+os subtotais:
+
+  func (p Pedido) Total() float64 {
+      total := 0.0
+      for _, item := range p.Itens {
+          total += item.Subtotal()
+      }
+      return total
+  }
+
+Assim, se a regra do subtotal mudar, só o Item muda.
+
+EMBUTIR
+------------------------------------------------------------------------
+
+Quando o campo não tem nome, só o tipo, ele é EMBUTIDO:
+
+  type Funcionario struct {
+      Nome    string
+      Salario float64
+  }
+
+  func (f Funcionario) Apresentar() string {
+      return "Sou " + f.Nome
+  }
+
+  type Gerente struct {
+      Funcionario               // embutido
+      Setor string
+  }
+
+Os campos e métodos do Funcionario ficam acessíveis direto no Gerente:
+
+  g := Gerente{
+      Funcionario: Funcionario{Nome: "Rui", Salario: 9000},
+      Setor:       "Vendas",
+  }
+  fmt.Println(g.Nome)               // e nao g.Funcionario.Nome
+  fmt.Println(g.Apresentar())       // Sou Rui
+
+Ao criar, use o nome do tipo, como acima. A partir do Go 1.27, também é
+aceito escrever Gerente{Nome: "Rui"}, mas só se o go.mod do módulo pedir
+essa versão. O do curso pede a 1.22, para funcionar em mais máquinas.
+
+MUDAR UM COMPORTAMENTO
+------------------------------------------------------------------------
+
+Se o Gerente tiver um método com o mesmo nome, vale o dele. O original
+continua disponível pelo nome do tipo:
+
+  func (g Gerente) Apresentar() string {
+      return g.Funcionario.Apresentar() + ", gerente de " + g.Setor
+  }
+
+Atenção: o método do Funcionario não sabe que está dentro de um
+Gerente. Se ele chamar outro método, será sempre o do Funcionario.
+
+Quem conhece outras linguagens pode achar que isso é herança. Não é: um
+Gerente não pode ser usado onde se pede um Funcionario. Embutir é só um
+atalho para "tem um".
+
+NOMEADO OU EMBUTIDO?
+------------------------------------------------------------------------
+
+Prefira o campo com nome, que é mais claro. Embuta quando quiser mesmo
+oferecer todos os métodos do outro tipo como se fossem seus.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/pedido.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  use of promoted field Funcionario.Nome in struct literal ...
+  ou unknown field Nome in struct literal of type Gerente
+      Ao criar, use Funcionario: Funcionario{Nome: ...}.
+
+  ambiguous selector g.Nome
+      Dois tipos embutidos têm um campo Nome. Escreva o caminho todo.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 05/04
+  ./curso abrir 05/04/1

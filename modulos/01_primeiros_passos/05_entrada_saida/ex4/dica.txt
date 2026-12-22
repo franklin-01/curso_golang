@@ -1,0 +1,2 @@
+Use parênteses: peso / (altura * altura). A faixa são duas comparações
+unidas por && . Para testar sem digitar: echo 70 1.75 | go run main.go

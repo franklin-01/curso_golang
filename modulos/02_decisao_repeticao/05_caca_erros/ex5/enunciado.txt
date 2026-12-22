@@ -1,0 +1,32 @@
+EXERCÍCIO 02/05/5 - DESAFIO: O MERCADO QUEBRADO
+========================================================================
+
+REVISA: todo o módulo 02
+
+O caixa deste mercado tem erros dos três tipos. Não reescreva do zero:
+encontre e corrija cada erro.
+
+O que ele deveria fazer:
+
+  - ler o preço e a quantidade de cada item, até o preço 0;
+  - ignorar itens com quantidade menor que 1, mostrando "Item
+    ignorado";
+  - dar desconto de 10% a partir de 100 e de 20% a partir de 500;
+  - mostrar a média por item, isto é, o total com desconto dividido
+    pela quantidade de itens; sem itens, mostrar só "Nenhum item".
+
+Exemplo de execução:
+
+  Preco: 50
+  Quantidade: 3
+  Preco: 25.5
+  Quantidade: 0
+  Item ignorado
+  Preco: 10
+  Quantidade: 5
+  Preco: 0
+  Itens: 8
+  Total: R$ 180.00
+  Media por item: R$ 22.50
+
+O go vet também não deve reclamar de nada.

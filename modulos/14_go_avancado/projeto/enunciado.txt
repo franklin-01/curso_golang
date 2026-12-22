@@ -1,0 +1,49 @@
+PROJETO 14 - OTIMIZAR UM PROGRAMA
+========================================================================
+
+REVISA: 04/03 (maps), 07/01 (arquivos), módulo 09, módulo 14
+
+Você recebeu um programa que faz o relatório de vendas da empresa. Ele
+está certo, mas é lento, e piora depressa com o tamanho: 50 vezes mais
+linhas levam muito mais que 50 vezes o tempo. Com 1 milhão, depois de 45
+segundos ele ainda não tinha terminado.
+
+O QUE JÁ EXISTE
+------------------------------------------------------------------------
+
+  original/main.go      o programa. Não altere: ele é a referência
+  gerar/main.go         inventa arquivos de vendas, de qualquer tamanho
+
+  $ go run ./gerar -n 20000 > vendas.csv
+  $ go build -o antes ./original
+  $ time ./antes < vendas.csv
+
+Cada linha tem data;loja;produto;quantidade;preço em centavos:
+
+  2026-03-10;centro;cafe;3;1590
+
+O QUE FAZER
+------------------------------------------------------------------------
+
+Copie original/main.go para main.go, na raiz do projeto, e melhore-o até
+que:
+
+  - a saída continue igual à do original, byte por byte, para qualquer
+    entrada, com linhas erradas também;
+  - com 20 mil linhas, seja pelo menos 10 vezes mais rápido;
+  - com 1 milhão, termine em menos de 10 segundos, e use menos de 40 MB
+    de memória. O arquivo tem 30 MB: não cabe guardá-lo inteiro.
+
+Trabalhe como na aula: primeiro os testes, depois as medidas, e uma
+mudança de cada vez.
+
+ENTREGA
+------------------------------------------------------------------------
+
+  - a lógica em uma função que recebe um io.Reader e um io.Writer, para
+    poder ser testada;
+  - pelo menos 8 testes e 1 benchmark;
+  - medidas.txt: para cada mudança, o que o perfil mostrava, o que você
+    fez, e os tempos de antes e depois. Pelo menos 4 mudanças. No fim,
+    uma linha dizendo por que você parou ali;
+  - formatado e aprovado pelo go vet.

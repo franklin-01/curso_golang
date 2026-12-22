@@ -1,0 +1,2 @@
+Em salvar: if metas == nil { metas = []Meta{} }. As metas já feitas
+aparecem com [x].

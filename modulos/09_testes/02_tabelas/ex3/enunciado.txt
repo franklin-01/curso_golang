@@ -1,0 +1,17 @@
+EXERCÍCIO 09/02/3 - TESTAR ARQUIVOS
+========================================================================
+
+REVISA: 07/01 e 07/02 (arquivos e JSON), 09/01 (erros), TempDir, Helper
+
+O pacote perfil salva e carrega um perfil em JSON, e está certo:
+
+  Salvar(arquivo, p)       o nome é obrigatório: ErrSemNome. Neste caso,
+                           o arquivo existente não é alterado
+  Carregar(arquivo)        se o arquivo não existe, devolve Padrao() e
+                           nil; se está corrompido, um erro
+  Caminho()                o valor da variável de ambiente
+                           PERFIL_ARQUIVO, ou "perfil.json"
+
+Crie perfil_test.go, no pacote perfil_test, com pelo menos 6 testes.
+Regras: nenhum teste escreve fora de t.TempDir(), e há pelo menos uma
+função auxiliar com t.Helper().

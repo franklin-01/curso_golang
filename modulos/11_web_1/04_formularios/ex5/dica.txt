@@ -1,0 +1,4 @@
+Separe em camadas: um tipo com o mutex, o arquivo e os métodos criar,
+votar, ver e listar; e os handlers, que só leem, chamam e mostram. Os
+navegadores mandam \r\n nas linhas de um textarea: TrimSpace em cada
+linha resolve. Para arredondar: (votos*100 + total/2) / total.

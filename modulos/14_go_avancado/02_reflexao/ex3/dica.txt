@@ -1,0 +1,5 @@
+Duas etapas: ler o texto para um map[string]string, e percorrer a
+struct, com uma função recursiva que recebe o prefixo ("banco."). Tire
+do map o que usar: o que sobrar é desconhecido. time.Duration tem o Kind
+Int64: teste o tipo, com um type switch em campo.Addr().Interface(),
+antes do Kind.

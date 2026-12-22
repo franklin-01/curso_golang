@@ -1,0 +1,28 @@
+EXERCÍCIO 08/04/3 - CONJUNTO
+========================================================================
+
+REVISA: 04/03 (map), 05/03 (métodos), 08/01 (Stringer), comparable
+
+Um CONJUNTO guarda valores sem repetição. Crie main.go na pasta ex3 com
+o tipo genérico Conjunto e:
+
+  NovoConjunto(itens ...T) *Conjunto[T]
+  Adicionar(item T) bool               false se já estava lá
+  Remover(item T)
+  Contem(item T) bool
+  Tamanho() int
+  Uniao(outro *Conjunto[T]) *Conjunto[T]
+  Intersecao(outro *Conjunto[T]) *Conjunto[T]
+
+União tem os itens de qualquer um dos dois; interseção, só os que estão
+em ambos. As duas criam um conjunto novo, sem mudar os originais.
+
+Crie também uma FUNÇÃO (não um método), que só vale para tipos que podem
+ser ordenados:
+
+  Ordenados(c *Conjunto[T]) []T
+
+A main tem os alunos de duas turmas (ana, bia, leo) e (bia, rui, leo):
+
+  Todos: [ana bia leo rui]
+  Nas duas: [bia leo]

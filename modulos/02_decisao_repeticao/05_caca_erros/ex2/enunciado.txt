@@ -1,0 +1,10 @@
+EXERCÍCIO 02/05/2 - QUASE CERTO
+========================================================================
+
+O programa lê n e deveria somar os números de 1 até n, mas o resultado
+sai errado. Para n = 4, o certo é:
+
+  Soma: 10
+
+São 2 erros de lógica. Use uma linha DEBUG para achá-los e apague-a no
+fim.

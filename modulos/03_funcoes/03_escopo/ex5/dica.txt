@@ -1,0 +1,3 @@
+Crie uma função atender(nome string) float64, que lê as notas de um
+aluno, mostra o resultado e devolve a média. A main a chama três vezes
+e soma as respostas.

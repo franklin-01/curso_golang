@@ -1,0 +1,27 @@
+EXERCÍCIO 12/03/3 - IMPORTAR TUDO OU NADA
+========================================================================
+
+REVISA: 12/02 (Exec, erros), transação, upsert, Prepare
+
+O go.mod (module importar) já existe na pasta ex3. Crie importar.go, no
+pacote importar:
+
+  ComTx(db *sql.DB, f func(tx *sql.Tx) error) error
+        executa f em uma transação. Um erro, ou um panic, desfaz tudo
+
+  Criar(db *sql.DB) error
+        a tabela precos: codigo, TEXT e chave; valor, INTEGER, em
+        centavos, maior que zero
+
+  Importar(db *sql.DB, r io.Reader) (Resultado, error)
+        lê linhas como: cafe;1590
+
+O Resultado diz quantos preços são Novos, quantos foram Mudados e
+quantos já eram Iguais.
+
+  - linhas em branco são ignoradas, e os espaços em volta também;
+  - um código repetido no mesmo arquivo é um erro;
+  - com qualquer linha errada, nada é gravado, e o erro diz a linha:
+    linha 3: valor invalido: "abc". Valem também: falta o ;, código
+    vazio, e valor que não é maior que zero;
+  - mil linhas entram em bem menos de um segundo.

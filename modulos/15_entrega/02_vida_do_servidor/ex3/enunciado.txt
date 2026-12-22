@@ -1,0 +1,25 @@
+EXERCÍCIO 15/02/3 - TAREFAS DE FUNDO
+========================================================================
+
+REVISA: 10/03 (select), 10/05 (contexto), 13/01 (recover), 15/01 (slog)
+
+O go.mod (module fundo) já existe na pasta ex3. Crie o pacote fundo:
+
+  type Tarefa func(ctx context.Context) error
+
+  Novo(l *slog.Logger) *Fundo
+  (f *Fundo) Uma(nome string, t Tarefa) bool
+        executa t uma vez, em outra goroutine
+  (f *Fundo) Cada(nome string, intervalo time.Duration, t Tarefa) bool
+        executa t de intervalo em intervalo; a primeira, depois de um
+        intervalo. Nunca há duas da mesma ao mesmo tempo
+  (f *Fundo) Parar(ctx context.Context) error
+        cancela o contexto de todas, e espera que terminem. Se o ctx
+        acabar antes, devolve um erro que contém ctx.Err() e os nomes
+        das que ainda estão em execução, em ordem
+
+  - depois de Parar, Uma e Cada não começam nada, e devolvem false;
+  - um erro ou um panic vira uma linha Error no registro, com os campos
+    tarefa e erro, e a tarefa periódica continua na próxima vez. Um erro
+    causado por Parar (context.Canceled) não é registrado;
+  - Parar pode ser chamado mais de uma vez, e por várias goroutines.

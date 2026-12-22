@@ -1,0 +1,3 @@
+Comece pelos pacotes que não dependem de ninguém: moeda e cardapio.
+pedido usa cardapio. Embrulhe com fmt.Errorf("%s: %w", produto, err). Na
+main, uma variável bool lembra se houve um ErrProduto.

@@ -1,0 +1,4 @@
+Um método só faz tudo: fazer(ctx, metodo, caminho string, corpo any,
+esperado int, destino any) error. Os outros têm duas ou três linhas.
+url.Values{"busca": {busca}}.Encode() cuida dos caracteres especiais.
+http.StatusText(502) é "Bad Gateway".

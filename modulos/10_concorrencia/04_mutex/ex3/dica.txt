@@ -1,0 +1,3 @@
+Uma chave só, para o banco todo, evita a trava mortal entre duas contas.
+Transferir confere e move com a mesma chave, sem chamar Saldo nem
+Depositar, que também a pediriam.

@@ -1,0 +1,4 @@
+Comece com uma regra que não muda nada:
+regra := func(p float64) float64 { return p }
+A cada nova regra: regra = combinar(regra, desconto(n)). No fim, chame
+regra(preco). Leia o nome primeiro, e só depois o número.

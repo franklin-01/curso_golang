@@ -1,0 +1,4 @@
+Copie para versoes/.VERSAO.parcial, e só no fim mude o nome da pasta.
+Para o link: os.Symlink com um nome provisório, e os.Rename por cima do
+atual. Para limpar depois do cancelamento: context.WithoutCancel(ctx). A
+espera entre tentativas é um select com ctx.Done() e time.After.

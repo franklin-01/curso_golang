@@ -1,0 +1,16 @@
+EXERCÍCIO 00/04/4 - CONSERTO
+========================================================================
+
+REVISA: 00/02 (cp), 00/01 (>), mensagens de erro, go build
+
+O main.go da pasta ex4 tem 3 erros e não compila.
+
+1. Antes de mexer, copie main.go para quebrado.txt.
+2. Conserte os erros, um de cada vez, lendo as mensagens do Go. O
+   programa deve mostrar:
+
+     Iniciando...
+     Tudo funcionando!
+
+3. Compile o programa com o nome conserto.
+4. Execute ./conserto e grave o resultado em saida.txt.

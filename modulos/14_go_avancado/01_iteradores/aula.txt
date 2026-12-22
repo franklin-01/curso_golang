@@ -1,0 +1,132 @@
+AULA 14/01 - ITERADORES
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Criar sequências que o for percorre com range, um valor por vez.
+
+O QUE VOCÊ JÁ USOU
+------------------------------------------------------------------------
+
+slices.Sorted(maps.Keys(m)) funciona porque maps.Keys não devolve um
+slice, e sim um ITERADOR: uma função que entrega os valores a quem
+pedir.
+
+  package iter
+
+  type Seq[V any]     func(yield func(V) bool)
+  type Seq2[K, V any] func(yield func(K, V) bool)
+
+CRIAR UM
+------------------------------------------------------------------------
+
+  func Contar(ate int) iter.Seq[int] {
+      return func(yield func(int) bool) {
+          for i := 1; i <= ate; i++ {
+              if !yield(i) {
+                  return
+              }
+          }
+      }
+  }
+
+  for n := range Contar(1_000_000) {
+      if n > 3 {
+          break
+      }
+      fmt.Println(n)
+  }
+
+O corpo do for vira a função yield. Cada chamada de yield executa uma
+volta. Quando há um break ou um return no for, yield devolve false, e o
+iterador tem de parar na hora. É a única regra, e esquecê-la derruba o
+programa.
+
+Aqui, só quatro números foram produzidos, e não um milhão. O valor só é
+calculado quando alguém o pede. Por isso, uma sequência pode ser enorme,
+ou nem ter fim.
+
+ENCADEAR
+------------------------------------------------------------------------
+
+  func Filtrar[T any](s iter.Seq[T], f func(T) bool) iter.Seq[T] {
+      return func(yield func(T) bool) {
+          for v := range s {
+              if f(v) && !yield(v) {
+                  return
+              }
+          }
+      }
+  }
+
+Um iterador que percorre outro com for já o faz parar, quando retorna.
+
+NA BIBLIOTECA PADRÃO
+------------------------------------------------------------------------
+
+  slices.Values(s)       slices.Collect(seq)     de e para um slice
+  slices.All(s)          slices.Sorted(seq)
+  slices.Chunk(s, 100)   maps.Keys(m)            maps.Collect(seq2)
+  strings.SplitSeq(s, ",")     strings.Lines(s)  (Go 1.24)
+
+Por costume, o método que percorre tudo se chama All.
+
+ERROS E LIMPEZA
+------------------------------------------------------------------------
+
+Um iterador que pode falhar costuma ser Seq2[T, error]:
+
+  for linha, err := range Linhas(arquivo) {
+      if err != nil {
+          return err
+      }
+      ...
+  }
+
+Ele entrega o erro uma vez, e termina. Se abriu alguma coisa, use defer
+dentro do iterador: ele é executado mesmo quando o for tem um break.
+
+PEDIR UM A UM
+------------------------------------------------------------------------
+
+Às vezes o for não serve: para andar em duas sequências ao mesmo tempo,
+por exemplo. O iter.Pull inverte o controle:
+
+  proximo, parar := iter.Pull(seq)
+  defer parar()
+  v, ok := proximo()       // ok é false no fim
+
+O parar é obrigatório: sem ele, o iterador fica suspenso para sempre.
+
+QUANDO USAR
+------------------------------------------------------------------------
+
+Devolver um slice é mais simples, e continua sendo o normal. Use um
+iterador quando a coleção é grande, quando vem aos poucos (arquivo,
+rede, banco) ou quando esconder a estrutura interna ajuda quem usa.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/fibonacci. Troque Primeiros por um break, e
+faça uma função EnquantoMenor(seq, limite).
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  panic: runtime error: range function continued iteration after
+  function for loop body returned false
+      Falta o return depois de um yield que devolveu false.
+
+  cannot use x (variable of type func(yield func(int))) as iter.Seq[int]
+      O yield precisa devolver bool.
+
+  O programa nunca termina
+      slices.Collect em uma sequência sem fim.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 14/01
+  ./curso abrir 14/01/1

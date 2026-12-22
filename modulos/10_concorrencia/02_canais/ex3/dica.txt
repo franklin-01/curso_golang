@@ -1,0 +1,3 @@
+Mande pelo canal os ÍNDICES, e não os itens. O trabalhador faz
+resultados[i] = f(itens[i]). Como cada índice vai para um só, não há
+corrida.

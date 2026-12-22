@@ -1,0 +1,41 @@
+EXERCÍCIO 15/01/5 - DESAFIO: DE ONDE VEIO ESTE VALOR?
+========================================================================
+
+REVISA: 06/02 (erros), 07/01 (arquivos), 07/04 (flag), módulo 09
+
+O go.mod (module config) já existe na pasta ex5. Crie config.go, no
+pacote config:
+
+  type Segredo string        Valor() string dá o texto. No fmt (%v, %+v,
+                             %#v, %s, %q), no slog e no JSON, aparece
+                             como [oculto]
+
+  type Config struct    Porta int; Banco string; Prazo time.Duration;
+                        Chave Segredo
+
+  Carregar(args []string, buscar func(string) (string, bool))
+      (Config, error)
+
+  nome    opção    ambiente      arquivo         padrão
+  porta   -porta   LOJA_PORTA    porta = 8080    8080      1 a 65535
+  banco   -banco   LOJA_BANCO    banco = x.db    loja.db
+  prazo   -prazo   LOJA_PRAZO    prazo = 5s      10s       maior que 0
+
+  - vence a fonte que está mais à esquerda. O arquivo é o da opção
+    -config ou, sem ela, o da LOJA_CONFIG; sem nenhuma das duas, não há
+    arquivo. O formato é o de 14/02/3, com # e linhas vazias. Se ele foi
+    pedido e não pode ser lido, é um erro;
+  - uma variável vazia não conta. Uma opção vazia conta: -banco= é um
+    erro, porque o banco não pode ser vazio;
+  - a chave é obrigatória, com pelo menos 16 bytes. Vem de LOJA_CHAVE,
+    ou do arquivo cujo caminho está em LOJA_CHAVE_ARQUIVO, sem os
+    espaços e quebras das pontas. As duas juntas são um erro. Ela não
+    pode ser uma opção, nem estar no arquivo de configuração;
+  - um valor só é conferido se for o que venceu;
+  - junte todos os erros. Cada um diz de onde veio o valor: "-porta",
+    "LOJA_PORTA", ou o nome do arquivo e "linha 3". Nenhum erro mostra a
+    chave;
+  - opções desconhecidas ou argumentos a mais são erros. Nada é escrito
+    na tela.
+
+Crie config_test.go com pelo menos 10 testes.

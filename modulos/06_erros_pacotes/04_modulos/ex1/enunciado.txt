@@ -1,0 +1,8 @@
+EXERCÍCIO 06/04/1 - MEU PRIMEIRO MÓDULO
+========================================================================
+
+Na pasta ex1, crie um módulo chamado exemplo.com/ola:
+
+1. Use o comando go mod init para criar o go.mod.
+2. Crie main.go, que mostra: Ola, modulo!
+3. Compile a pasta toda, com o nome ola: go build -o ola .

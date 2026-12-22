@@ -1,0 +1,2 @@
+Uma leitura só resolve: fmt.Scan(&a, &op, &b). Os cases são textos:
+case "+":. Dentro do case "/", use um if para testar se b é zero.

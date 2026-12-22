@@ -1,0 +1,135 @@
+AULA 07/02 - JSON
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Gravar e ler structs inteiras em um formato que outros programas
+entendem.
+
+O FORMATO
+------------------------------------------------------------------------
+
+JSON é um texto que descreve dados. É o formato mais usado para trocar
+informações entre programas, e será a base das nossas APIs na parte web:
+
+  {
+    "nome": "Ana",
+    "idade": 30,
+    "ativa": true,
+    "notas": [8.5, 9],
+    "endereco": { "cidade": "Natal" }
+  }
+
+  { }        objeto: struct ou map em Go
+  [ ]        lista: slice em Go
+  "texto"    sempre com aspas duplas
+  null       nenhum valor: nil em Go
+
+Não há vírgula depois do último item, nem comentários.
+
+DE STRUCT PARA JSON
+------------------------------------------------------------------------
+
+  type Pessoa struct {
+      Nome  string `json:"nome"`
+      Idade int    `json:"idade"`
+  }
+
+  p := Pessoa{Nome: "Ana", Idade: 30}
+  dados, err := json.Marshal(p)
+  fmt.Println(string(dados))        // {"nome":"Ana","idade":30}
+
+O texto entre crases é uma ETIQUETA (tag). Ela diz ao pacote
+encoding/json o nome do campo no JSON. Sem ela, sairia "Nome".
+
+Só campos EXPORTADOS, com maiúscula, participam. Um campo com minúscula
+é ignorado em silêncio.
+
+Outras etiquetas:
+
+  `json:"apelido,omitempty"`     não aparece se estiver vazio (zero)
+  `json:"-"`                     nunca aparece: use para senhas
+
+Para um arquivo agradável de ler, use recuo:
+
+  dados, err := json.MarshalIndent(p, "", "  ")
+
+DE JSON PARA STRUCT
+------------------------------------------------------------------------
+
+  var p Pessoa
+  err := json.Unmarshal(dados, &p)
+
+O & é necessário, porque a função preenche a sua variável. Campos que
+não estão no JSON ficam como estavam; campos desconhecidos são
+ignorados. Funciona igual com slices e maps:
+
+  var lista []Pessoa
+  err := json.Unmarshal(dados, &lista)
+
+O JSON só diz se o FORMATO está certo. Conferir as regras, como idade
+negativa ou nome vazio, continua sendo tarefa sua.
+
+GUARDAR EM ARQUIVO
+------------------------------------------------------------------------
+
+  func salvar(arquivo string, lista []Pessoa) error {
+      dados, err := json.MarshalIndent(lista, "", "  ")
+      if err != nil {
+          return err
+      }
+      return os.WriteFile(arquivo, dados, 0o644)
+  }
+
+  func carregar(arquivo string) ([]Pessoa, error) {
+      dados, err := os.ReadFile(arquivo)
+      if errors.Is(err, os.ErrNotExist) {
+          return nil, nil
+      }
+      if err != nil {
+          return nil, err
+      }
+      var lista []Pessoa
+      if err := json.Unmarshal(dados, &lista); err != nil {
+          return nil, fmt.Errorf("ler %s: %w", arquivo, err)
+      }
+      return lista, nil
+  }
+
+Esse par, salvar e carregar, aparecerá em quase todos os seus programas
+daqui em diante.
+
+Um slice nil vira null no JSON; um slice vazio ([]Pessoa{}) vira [].
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/filmes. Execute duas vezes e abra o
+filmes.json no editor.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  O JSON sai como {}
+      Os campos começam com minúscula.
+
+  json: Unmarshal(non-pointer main.Pessoa)
+      Faltou o & .
+
+  json: cannot unmarshal string into Go struct field Pessoa.idade of
+  type int
+      O arquivo tem "30", com aspas, e o campo é um número.
+
+  invalid character '}' looking for beginning of object key string
+      Há uma vírgula sobrando antes do } .
+
+  A etiqueta é ignorada
+      O formato é exato: crases, json, dois-pontos e aspas, sem
+      espaços. O go vet avisa quando está errado.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 07/02
+  ./curso abrir 07/02/1

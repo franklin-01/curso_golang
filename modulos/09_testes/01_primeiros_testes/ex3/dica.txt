@@ -1,0 +1,3 @@
+Os casos que mais ensinam: 23:59 e 00:00 são válidos; 24:00 e 12:60,
+não. Uma hora e um minuto diferentes, como 08:30, revelam a troca.
+Para o formato: "8:30", "08-30" e "ab:cd".

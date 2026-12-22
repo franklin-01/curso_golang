@@ -1,0 +1,19 @@
+EXERCÍCIO 03/03/2 - CONSTANTES DE TODOS
+========================================================================
+
+Crie main.go na pasta ex2 com duas constantes de pacote, fora das
+funções:
+
+  taxaEntrega = 5.0
+  percentualDesconto = 10.0
+
+E duas funções que usam as constantes:
+
+  comEntrega(valor float64) float64     soma a taxa
+  comDesconto(valor float64) float64    tira o percentual
+
+A main mostra o total de uma compra de 200, com desconto e depois com
+entrega:
+
+  Com desconto: 180.00
+  Com entrega: 185.00

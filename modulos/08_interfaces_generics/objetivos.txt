@@ -1,0 +1,22 @@
+MÓDULO 08 - INTERFACES E GENERICS
+========================================================================
+
+Duração: 4 dias de estudo.
+
+Ao terminar, você será capaz de:
+
+  - escrever código que depende do que um tipo FAZ, e não do que ele É;
+  - usar as interfaces da biblioteca padrão, como io.Reader e io.Writer;
+  - lidar com valores cujo tipo só se conhece durante a execução;
+  - escrever funções e tipos que servem para vários tipos.
+
+Tópicos:
+
+  01  Interfaces
+  02  Interfaces da biblioteca padrão
+  03  Tipos dinâmicos
+  04  Generics
+  Projeto: armazenamento plugável
+
+Aqui começa a segunda metade do curso. Os exercícios ficam menos
+guiados: o enunciado diz O QUE fazer, e o COMO é cada vez mais seu.

@@ -1,0 +1,14 @@
+{{define "conteudo"}}
+<h1>Sua conta</h1>
+<form method="post" action="/conta">
+  <h2>Trocar a senha</h2>
+  <p><label>Atual <input name="atual" type="password" autocomplete="current-password"></label></p>
+  <p><label>Nova <input name="nova" type="password" autocomplete="new-password"></label></p>
+  <button>Trocar</button>
+</form>
+<h2>Tokens da API</h2>
+{{with .Token}}<p>Copie agora; ele não será mostrado outra vez:</p>
+<p><code>{{.}}</code></p>{{end}}
+<form method="post" action="/tokens"><button>Criar um token</button></form>
+<form method="post" action="/tokens/apagar"><button>Apagar todos</button></form>
+{{end}}

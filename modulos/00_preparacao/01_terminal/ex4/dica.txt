@@ -1,0 +1,3 @@
+São três comandos. O primeiro usa > para começar o arquivo; os outros
+dois usam >> para acrescentar. Se errar a ordem, comece de novo: o
+primeiro comando apaga o que havia.

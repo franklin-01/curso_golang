@@ -1,0 +1,3 @@
+O destino existe quando os.Stat devolve err == nil. Lembre-se de juntar
+a pasta: filepath.Join(pasta, sub, nome). strings.TrimPrefix tira o
+ponto de filepath.Ext.

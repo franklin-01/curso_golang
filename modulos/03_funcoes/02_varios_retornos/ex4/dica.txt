@@ -1,0 +1,2 @@
+O modelo é "%02d:%02d:%02d". Na main, use separar só para saber se a
+volta é válida: _, _, _, ok := separar(volta)

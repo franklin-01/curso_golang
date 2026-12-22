@@ -1,0 +1,20 @@
+EXERCÍCIO 06/04/3 - UM MÓDULO USA O OUTRO
+========================================================================
+
+REVISA: 06/03 (pacotes), replace, go mod tidy
+
+Na pasta ex3 há um módulo pronto, na pasta texto, chamado
+exemplo.com/texto. Leia o código dele e a documentação:
+
+  cd texto
+  go doc -all
+
+Agora, crie ao lado dele a pasta app, com o módulo exemplo.com/app. O
+programa deve usar o módulo texto para mostrar:
+
+  +-------------+
+  | Ola, Gopher |
+  +-------------+
+
+Como o módulo texto não está na internet, o go.mod do app precisa de um
+replace. Não mude nada na pasta texto e não copie o código dela.

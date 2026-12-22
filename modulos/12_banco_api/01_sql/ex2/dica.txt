@@ -1,0 +1,3 @@
+Uma restrição com duas colunas fica em uma linha própria, no fim do
+CREATE TABLE: UNIQUE (autor, titulo). CHECK (lido IN (0, 1)). Um CHECK
+aceita NULL. A aspa do copo é duplicada.

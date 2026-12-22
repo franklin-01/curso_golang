@@ -1,0 +1,36 @@
+EXERCÍCIO 05/03/4 - DESFAZER
+========================================================================
+
+REVISA: 02/02 (switch), 04/01 (slices), 04/02 (fatias), 04/05 (linhas)
+
+Uma PILHA é uma lista em que o último a entrar é o primeiro a sair. É
+assim que funciona o "desfazer" dos editores. Crie main.go na pasta ex4
+com o tipo Pilha, que guarda textos em um slice, e os métodos:
+
+  Empilhar(texto string)
+  Desempilhar() (string, bool)     tira e devolve o último; false se
+                                   estiver vazia
+  Topo() (string, bool)            mostra o último, sem tirar
+  Tamanho() int
+
+O valor zero (var p Pilha) deve funcionar, sem precisar de função Novo.
+
+A main é um editor de uma linha só. Cada linha da entrada é um comando:
+
+  escrever TEXTO     guarda o estado atual e acrescenta o texto
+  desfazer           volta ao estado anterior
+  mostrar            mostra o texto entre colchetes
+
+  escrever bom dia
+  escrever , mundo
+  mostrar
+  desfazer
+  mostrar
+  desfazer
+  desfazer
+
+Resultado:
+
+  [bom dia, mundo]
+  [bom dia]
+  Nada para desfazer

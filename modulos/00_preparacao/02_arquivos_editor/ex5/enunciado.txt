@@ -1,0 +1,23 @@
+EXERCÍCIO 00/02/5 - DESAFIO: DIÁRIO DE ESTUDOS
+========================================================================
+
+REVISA: 00/01 e tudo o que foi visto nesta aula
+
+Monte um diário de estudos dentro da pasta ex5:
+
+  diario/
+    semana1/
+      dia1.txt
+      dia2.txt
+    modelos/
+      dia.txt
+  indice.txt
+
+O que cada arquivo deve ter:
+
+  - modelos/dia.txt: três linhas que começam com "Data:", "Estudei:" e
+    "Duvidas:", sem mais nada escrito nelas;
+  - dia1.txt e dia2.txt: cópias do modelo, com as três linhas
+    preenchidas por você;
+  - indice.txt: a lista de arquivos da pasta semana1, gravada por um
+    comando.

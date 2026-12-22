@@ -1,0 +1,3 @@
+Um canal de struct { texto string; err error } com buffer de
+len(fontes): ninguém fica preso. Crie o time.After ANTES do for, para o
+prazo valer para tudo.

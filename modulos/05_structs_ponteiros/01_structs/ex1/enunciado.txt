@@ -1,0 +1,10 @@
+EXERCÍCIO 05/01/1 - FICHA DO PET
+========================================================================
+
+Complete a struct Pet com os campos Idade (int) e Peso (float64). Na
+main, crie um pet com nome Rex, idade 4 e peso 12.5, mude a idade para
+5 e mostre:
+
+  Nome: Rex
+  Idade: 5
+  Peso: 12.5

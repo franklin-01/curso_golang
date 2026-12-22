@@ -1,0 +1,21 @@
+MÓDULO 14 - GO AVANÇADO
+========================================================================
+
+Duração: 3 dias de estudo.
+
+Ao terminar, você será capaz de:
+
+  - criar sequências que o for percorre, sem guardar tudo na memória;
+  - escrever funções que entendem qualquer struct, pelas etiquetas;
+  - medir um programa, achar o que é lento e melhorar só isso.
+
+Tópicos:
+
+  01  Iteradores
+  02  Reflexão
+  03  Desempenho
+  Projeto: otimizar um programa
+
+Este módulo é curto, mas denso. São ferramentas que você vai usar pouco,
+e que explicam como funcionam muitas das bibliotecas que você já usa: o
+slices.Collect, o encoding/json, o go test -bench.

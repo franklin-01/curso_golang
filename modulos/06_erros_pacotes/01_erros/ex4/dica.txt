@@ -1,0 +1,2 @@
+f, ok := operacoes[partes[1]]; se !ok, operador inválido. Depois, a
+função já devolve o que calcular precisa: return f(a, b).

@@ -1,0 +1,4 @@
+Cada comando com opções tem o seu FlagSet. dia LIKE '2026-03-%' acha o
+mês, depois de validá-lo com time.Parse("2006-01", mes). Converta o
+valor sem float: separe na vírgula, com strings.Cut, e complete os
+centavos. fmt: %-10s e %8s.

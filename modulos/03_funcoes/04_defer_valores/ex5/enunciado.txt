@@ -1,0 +1,31 @@
+EXERCÍCIO 03/04/5 - DESAFIO: MÁQUINA DE PREÇOS
+========================================================================
+
+REVISA: módulos 01 a 03
+
+Uma loja combina regras de preço. Cada regra é uma função que recebe um
+preço e devolve outro. Crie main.go na pasta ex5 com:
+
+  desconto(percentual float64) func(float64) float64
+  taxa(valor float64) func(float64) float64
+      soma um valor fixo
+  combinar(f, g func(float64) float64) func(float64) float64
+      devolve uma função que aplica f e, depois, g
+
+A main lê um preço e, em seguida, regras, até ser digitada a palavra
+"fim". Cada regra tem um nome e um número. No fim, aplica todas, na
+ordem em que foram digitadas:
+
+  Preco: 200
+  Regra: desconto 10
+  Regra: taxa 15
+  Regra: fim
+  Preco final: 195.00
+  Obrigado!
+
+Uma regra desconhecida mostra "Regra ignorada". Se o preço for zero ou
+negativo, mostre "Preco invalido". O "Obrigado!" deve aparecer sempre,
+por meio de um único defer.
+
+A main só faz UMA conta de preço, no fim: até lá, ela apenas combina
+funções.

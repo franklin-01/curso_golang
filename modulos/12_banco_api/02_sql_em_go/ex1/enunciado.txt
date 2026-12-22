@@ -1,0 +1,14 @@
+EXERCÍCIO 12/02/1 - OS FILMES VISTOS
+========================================================================
+
+O pacote filmes, na pasta ex1, já abre o banco e cria a tabela.
+Complete, em filmes.go:
+
+  Incluir(db *sql.DB, f Filme) (int64, error)      devolve o id
+  Contar(db *sql.DB) (int, error)
+  Listar(db *sql.DB, minima int) ([]Filme, error)
+        os filmes com nota de pelo menos minima, da maior nota para a
+        menor e, no empate, por título
+
+Teste com ./curso testar 12/02/1. Na primeira vez, o Go vai baixar e
+compilar o SQLite.

@@ -1,0 +1,28 @@
+EXERCÍCIO 07/03/4 - PROCURAR (UM MINI GREP)
+========================================================================
+
+REVISA: 03/02 (retornos), 04/04 (textos), 06/02 (%w), 07/01 (Scanner)
+
+Crie main.go na pasta ex4: um comando que mostra as linhas que contêm um
+texto, sem diferenciar maiúsculas:
+
+  $ ./procurar erro app.log web.log
+  app.log:3: Erro no banco
+  web.log:1: sem erros
+
+Sem nenhum arquivo, ele lê a entrada, o que permite usar o | :
+
+  $ cat app.log | ./procurar erro
+  3: Erro no banco
+
+Os códigos de saída são os do grep:
+
+  0      encontrou alguma linha
+  1      não encontrou nada (sem mensagem)
+  2      houve erro, ou uso incorreto: Uso: procurar TEXTO [ARQUIVO...]
+
+Um arquivo que não abre gera um aviso no stderr, e a busca continua nos
+outros; o código final é 2.
+
+Leia linha por linha. A mesma função deve servir para os arquivos e para
+a entrada.

@@ -1,0 +1,5 @@
+Separe: colunas(reflect.Type) ([]coluna, error), com o índice e o nome
+de cada campo; paraTexto(v) string; deTexto(s, v) error.
+reflect.TypeFor[T]() dá o tipo sem precisar de um valor. O csv.Reader
+tem FieldPos(i), que diz a linha. Escrever: w.Flush() e depois
+w.Error().

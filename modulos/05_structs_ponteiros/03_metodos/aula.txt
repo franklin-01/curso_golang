@@ -1,0 +1,136 @@
+AULA 05/03 - MÉTODOS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Juntar os dados às operações que trabalham com eles.
+
+DE FUNÇÃO A MÉTODO
+------------------------------------------------------------------------
+
+Um MÉTODO é uma função que pertence a um tipo. Compare:
+
+  func area(r Retangulo) float64 {              // funcao
+      return r.Largura * r.Altura
+  }
+  area(sala)
+
+  func (r Retangulo) Area() float64 {           // metodo
+      return r.Largura * r.Altura
+  }
+  sala.Area()
+
+O (r Retangulo) antes do nome é o RECEPTOR: a variável que está à
+esquerda do ponto na chamada. O nome dele costuma ser a primeira letra
+do tipo.
+
+Vantagens: a leitura fica natural, e tudo o que um Retangulo sabe fazer
+fica junto dele.
+
+RECEPTOR DE VALOR OU DE PONTEIRO
+------------------------------------------------------------------------
+
+Um receptor comum é uma CÓPIA. Para mudar os campos, use um ponteiro:
+
+  type Conta struct {
+      Dono  string
+      saldo int
+  }
+
+  func (c *Conta) Depositar(valor int) {
+      c.saldo += valor            // muda a conta original
+  }
+
+  func (c Conta) Saldo() int {
+      return c.saldo              // so le
+  }
+
+  conta := Conta{Dono: "Ana"}
+  conta.Depositar(50)             // o Go usa &conta sozinho
+
+Como escolher:
+
+  - se algum método muda o tipo, use ponteiro;
+  - o costume é ser coerente: se um método precisa de ponteiro, use
+    ponteiro em todos os do mesmo tipo.
+
+PROTEGER AS REGRAS
+------------------------------------------------------------------------
+
+O campo saldo começa com minúscula. É um aviso: não mexa nele direto,
+use os métodos. (No módulo 06, com pacotes, o próprio Go vai impedir.)
+Assim, a regra fica em um lugar só:
+
+  func (c *Conta) Sacar(valor int) bool {
+      if valor <= 0 || valor > c.saldo {
+          return false
+      }
+      c.saldo -= valor
+      return true
+  }
+
+MÉTODOS EM OUTROS TIPOS
+------------------------------------------------------------------------
+
+Dá para criar um tipo a partir de outro, e dar métodos a ele:
+
+  type Celsius float64
+
+  func (c Celsius) Fahrenheit() float64 {
+      return float64(c)*9/5 + 32
+  }
+
+  t := Celsius(25)
+  fmt.Println(t.Fahrenheit())      // 77
+
+Celsius e float64 são tipos DIFERENTES: é preciso converter para
+misturar. Isso evita somar graus com metros por engano.
+
+O MÉTODO STRING
+------------------------------------------------------------------------
+
+Se um tipo tem o método String() string, o fmt o usa para mostrar o
+valor com Println, %v e %s:
+
+  func (c Celsius) String() string {
+      return fmt.Sprintf("%.1f C", float64(c))
+  }
+
+  fmt.Println(Celsius(25))         // 25.0 C
+
+Dentro de String, converta o valor (float64(c)). Usar o próprio c com
+%v chamaria String de novo, sem fim.
+
+O MAP PRECISA SER CRIADO
+------------------------------------------------------------------------
+
+Uma struct com um map precisa de uma função que o prepare:
+
+  func NovoEstoque() *Estoque {
+      return &Estoque{itens: make(map[string]int)}
+  }
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/conta.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  O método roda, mas nada muda
+      O receptor é um valor. Use ponteiro: (c *Conta).
+
+  sala.Area sem parênteses mostra um número estranho
+      É o endereço da função. Escreva sala.Area().
+
+  String method on *T, mas o Println mostra {…}
+      Você passou um valor, e String só existe no ponteiro. Use
+      receptor de valor em String, ou passe o ponteiro.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 05/03
+  ./curso abrir 05/03/1

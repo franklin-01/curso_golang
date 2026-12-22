@@ -1,0 +1,2 @@
+descrever não mostra nada: monta o texto com fmt.Sprintf e devolve.
+Teste o ok primeiro e devolva o texto "impossivel" logo ali.

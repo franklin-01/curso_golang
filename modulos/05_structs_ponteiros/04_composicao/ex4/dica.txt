@@ -1,0 +1,2 @@
+O modelo da duração é "%d:%02d". Escreva um método Mostrar() para a
+Playlist e use-o duas vezes. Em String, converta: int(d)/60.

@@ -1,0 +1,144 @@
+AULA 05/02 - PONTEIROS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Entender o que é um endereço e permitir que uma função mude uma
+variável de quem a chamou.
+
+A MEMÓRIA É UMA RUA
+------------------------------------------------------------------------
+
+Imagine a memória como uma rua cheia de casas. Cada variável mora em
+uma casa, e cada casa tem um ENDEREÇO. Um PONTEIRO é uma variável que
+guarda um endereço.
+
+  x := 10
+  p := &x               // & : "o endereco de" x
+  fmt.Println(p)        // algo como 0xc000012028
+  fmt.Println(*p)       // * : "o que mora em" p, ou seja, 10
+
+  *p = 50               // muda o que mora la
+  fmt.Println(x)        // 50
+
+Um desenho:
+
+    p                    x
+  +-----------+       +------+
+  | endereço  | ----> |  50  |
+  +-----------+       +------+
+
+O tipo de p é *int: "ponteiro para int".
+
+O * TEM DOIS PAPÉIS
+------------------------------------------------------------------------
+
+  var p *int       em um TIPO: ponteiro para int
+  *p = 50          em um VALOR: o que está no endereço
+
+PARA QUE SERVE
+------------------------------------------------------------------------
+
+Uma função recebe CÓPIAS. Se ela precisa mudar a variável original,
+entregue o endereço:
+
+  func dobrar(n *int) {
+      *n = *n * 2
+  }
+
+  x := 5
+  dobrar(&x)
+  fmt.Println(x)        // 10
+
+Agora o fmt.Scan(&idade) faz sentido: sem o endereço, ele não teria como
+guardar o valor na sua variável.
+
+PONTEIROS PARA STRUCTS
+------------------------------------------------------------------------
+
+É o uso mais comum:
+
+  func aniversario(p *Pessoa) {
+      p.Idade++
+  }
+
+Repare: p.Idade, e não (*p).Idade. O Go segue o ponteiro sozinho para
+acessar campos.
+
+Para criar uma struct e já ficar com o endereço:
+
+  p := &Pessoa{Nome: "Ana", Idade: 20}
+
+Em Go, é seguro devolver o endereço de uma variável criada dentro da
+função. Ela continua existindo enquanto alguém a usar.
+
+NIL: NENHUM ENDEREÇO
+------------------------------------------------------------------------
+
+Um ponteiro sem valor é nil. Usar *p com p nil causa um dos erros mais
+famosos da programação:
+
+  panic: runtime error: invalid memory address or nil pointer
+  dereference
+
+Uma função de busca pode devolver nil para dizer "não achei". Quem
+chama deve conferir:
+
+  conta := buscar(contas, "Ana")
+  if conta == nil {
+      fmt.Println("Conta nao encontrada")
+      return
+  }
+
+O CUIDADO COM O RANGE
+------------------------------------------------------------------------
+
+  for _, c := range contas {
+      if c.Nome == nome {
+          return &c            // endereco da COPIA!
+      }
+  }
+
+Mudar essa cópia não muda o slice. O certo é o endereço do item:
+
+  for i := range contas {
+      if contas[i].Nome == nome {
+          return &contas[i]
+      }
+  }
+
+QUANDO USAR
+------------------------------------------------------------------------
+
+  A função precisa mudar o valor recebido       ponteiro
+  Pode não haver valor (nil)                    ponteiro
+  A struct é muito grande                       ponteiro
+  Só precisa ler um valor pequeno               valor comum
+
+Slices e maps já compartilham os dados. Raramente é preciso usar
+ponteiros para eles.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/enderecos. Desenhe as casas e as setas em um
+papel, linha por linha.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  cannot use x (variable of type int) as *int value in argument
+      Faltou o & na chamada.
+
+  invalid operation: p + 1 (mismatched types *int and untyped int)
+      Faltou o * para usar o valor.
+
+  nil pointer dereference
+      Confira se o ponteiro é nil antes de usá-lo.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 05/02
+  ./curso abrir 05/02/1

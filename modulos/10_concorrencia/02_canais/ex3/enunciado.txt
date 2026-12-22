@@ -1,0 +1,21 @@
+EXERCÍCIO 10/02/3 - TRABALHADORES
+========================================================================
+
+REVISA: 08/04 (generics), 10/01 (WaitGroup), canais
+
+No Mapear do tópico anterior, havia uma goroutine por item. Crie main.go
+na pasta ex3 com:
+
+  Processar[T, R any](itens []T, n int, f func(T) R) []R
+
+São n trabalhadores, que pegam os itens de um canal. Nunca há mais de n
+chamadas de f ao mesmo tempo, e, havendo itens, todos trabalham. Os
+resultados saem na ordem dos itens. n menor que 1 vale 1.
+
+A main processa os números de 1 a 6 com 3 trabalhadores. Cada um leva
+100 milissegundos e devolve o dobro:
+
+  [2 4 6 8 10 12]
+  Tempo certo: true
+
+"Tempo certo" quer dizer entre 200 e 350 milissegundos.

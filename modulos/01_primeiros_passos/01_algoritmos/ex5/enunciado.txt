@@ -1,0 +1,17 @@
+EXERCÍCIO 01/01/5 - DESAFIO: A PLACA MISTERIOSA
+========================================================================
+
+REVISA: módulo 00 e tudo o que foi visto nesta aula
+
+O arquivo modelo.txt, na pasta ex5, mostra o resultado que o seu
+programa deve ter. Leia-o com cat e escreva o programa em main.go.
+
+  - O resultado deve ser igual ao modelo, sem tirar nem pôr.
+  - Use comentários para separar as partes do desenho.
+  - Formate o código com gofmt.
+
+Para comparar os dois resultados, o Linux tem o comando diff. Se ele
+não mostrar nada, os arquivos são iguais:
+
+  go run main.go > saida.txt
+  diff modelo.txt saida.txt

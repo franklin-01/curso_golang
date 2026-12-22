@@ -1,0 +1,9 @@
+EXERCÍCIO 07/05/1 - QUANTOS DIAS?
+========================================================================
+
+Complete a função dias, que recebe duas datas no formato 2026-03-10 e
+devolve quantos dias há da primeira até a segunda. O número é negativo
+se a segunda vier antes. Uma data inválida devolve o erro do time.Parse.
+
+  $ ./dias 2026-01-01 2026-03-01
+  59 dia(s)

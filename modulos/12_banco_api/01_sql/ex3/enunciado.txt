@@ -1,0 +1,17 @@
+EXERCÍCIO 12/01/3 - A ESCOLA
+========================================================================
+
+REVISA: WHERE, ORDER BY, NULL, GROUP BY, JOIN
+
+O arquivo escola.sql, na pasta ex3, cria alunos, cursos e matriculas.
+Olhe-o antes. Escreva uma consulta em cada arquivo:
+
+  1.sql   aluno, curso e nota, só de quem já tem nota, em ordem de aluno
+          e depois de curso
+  2.sql   cada curso e quantos alunos tem, em ordem de curso. Um curso
+          sem alunos aparece com 0
+  3.sql   aluno e média das notas, só com média 7 ou mais, da maior para
+          a menor
+  4.sql   os alunos que não se matricularam em nada
+  5.sql   cada aluno e o total de horas dos cursos dele, do maior total
+          para o menor; no empate, por nome. Sem cursos, 0

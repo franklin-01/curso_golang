@@ -1,0 +1,31 @@
+EXERCÍCIO 11/04/4 - INSCRIÇÃO EM UM EVENTO
+========================================================================
+
+REVISA: 05/01 (structs), 06 (validação), 09/02 (tabelas), 11/03 e 11/04
+
+Crie main.go na pasta ex4 com a inscrição em um evento:
+
+  rotas(hoje func() time.Time) http.Handler
+
+  GET /inscricao       o formulário
+  POST /inscricao      valida e grava; redireciona para /inscritos
+  GET /inscritos       uma <li> por inscrito, na ordem alfabética dos
+                       nomes: <li>Ana (30 anos): go, web</li>
+
+Os campos, e as mensagens quando estão errados:
+
+  nome          "informe o nome", ou "nome longo demais" acima de 40
+                CARACTERES
+  email         "email invalido", se mail.ParseAddress recusar ou se
+                houver algo além do endereço; "email ja inscrito", sem
+                diferenciar maiúsculas
+  nascimento    no formato 2000-12-31: "data invalida", também se for no
+                futuro; "menor de 16 anos", conforme hoje. Quem faz 16
+                hoje pode
+  tema          um ou mais, entre go, web e banco: "escolha um tema" ou
+                "tema invalido"
+
+Com erros: 422 e a página, com TODOS os erros de uma vez, cada um em
+<p class="erro">...</p>, e com os campos preenchidos como foram
+digitados, inclusive os temas marcados: <input type="checkbox"
+name="tema" value="go" checked>.

@@ -1,0 +1,10 @@
+EXERCÍCIO 01/05/1 - BOAS-VINDAS
+========================================================================
+
+Complete o programa da pasta ex1 para ler o nome do usuário e mostrar
+uma saudação. Exemplo de execução:
+
+  Seu nome: Ana
+  Bem-vindo(a), Ana!
+
+Falta a instrução que lê o nome, e o modelo do Printf está incompleto.

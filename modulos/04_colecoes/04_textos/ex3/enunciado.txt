@@ -1,0 +1,22 @@
+EXERCÍCIO 04/04/3 - PALÍNDROMOS
+========================================================================
+
+REVISA: 04/01 (índices), 04/02 (inverter), runes
+
+Um PALÍNDROMO é um texto que se lê igual de trás para a frente. Crie
+main.go na pasta ex3 com:
+
+  limpar(texto string) string
+      só as letras e os dígitos, em minúsculas
+  inverter(texto string) string
+      funciona também com acentos
+  ehPalindromo(texto string) bool
+      usa limpar; um texto sem letras nem dígitos não é palíndromo
+
+A main testa uma lista fixa de textos: "Ovo", "A base do teto desaba",
+"Golang" e "...". Mostra:
+
+  Ovo: true
+  A base do teto desaba: true
+  Golang: false
+  ...: false

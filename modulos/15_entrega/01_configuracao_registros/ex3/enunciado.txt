@@ -1,0 +1,25 @@
+EXERCÍCIO 15/01/3 - A HISTÓRIA DE CADA PEDIDO
+========================================================================
+
+REVISA: 13/01 (middleware, contexto, r.Pattern), 13/02 (rand.Text)
+
+O go.mod (module pedidos) já existe na pasta ex3. Crie o pacote pedidos:
+
+  Registrar(l *slog.Logger, proximo http.Handler) http.Handler
+  Logger(ctx context.Context) *slog.Logger
+        o registro do pedido, para ser usado dentro dos handlers. Fora
+        de um pedido, slog.Default()
+
+  - cada pedido tem um código: o do cabeçalho X-Request-ID, se tiver de
+    1 a 64 letras sem acento, algarismos, - ou _; se não, um sorteado;
+  - a resposta devolve o código, no mesmo cabeçalho;
+  - tudo o que é escrito com Logger(ctx) tem o campo pedido, com o
+    código;
+  - no fim, uma linha com a mensagem "pedido", e os campos pedido,
+    metodo, rota (o r.Pattern), caminho (sem o ?...), status, bytes e
+    ms. O nível é Error para status de 500 em diante, e Info para os
+    outros;
+  - um panic vira uma linha Error com a mensagem "panic" e o campo
+    valor, e um 500, se nada foi escrito ainda. Menos o
+    http.ErrAbortHandler, que segue adiante;
+  - quem usa http.NewResponseController precisa continuar funcionando.

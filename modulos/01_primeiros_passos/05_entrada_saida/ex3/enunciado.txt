@@ -1,0 +1,21 @@
+EXERCÍCIO 01/05/3 - NOTA FISCAL
+========================================================================
+
+REVISA: 01/02 (constantes), 01/03 (conversão), 01/04 (contas)
+
+Crie na pasta ex3 um programa que leia, nesta ordem: o nome do produto
+(uma palavra), a quantidade (int) e o preço de cada unidade (float64).
+A taxa de entrega é uma constante de 5.90.
+
+Exemplo de execução:
+
+  Produto: caneta
+  Quantidade: 3
+  Preco: 2.5
+  3 x caneta
+  Subtotal: R$ 7.50
+  Entrega: R$ 5.90
+  Total: R$ 13.40
+  Compra acima de R$ 50: false
+
+A última linha compara o SUBTOTAL com 50.

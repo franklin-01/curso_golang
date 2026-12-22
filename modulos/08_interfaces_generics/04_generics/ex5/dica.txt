@@ -1,0 +1,3 @@
+Jeito simples: um map[K]V e um []K em ordem de uso. Usar uma chave é
+tirá-la do slice (slices.Index e slices.Delete) e pô-la no fim.
+Descartar é tirar a primeira.

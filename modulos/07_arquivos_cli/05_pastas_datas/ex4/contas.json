@@ -1,0 +1,6 @@
+[
+  { "nome": "internet", "valor": 99.9, "vencimento": "2026-03-15" },
+  { "nome": "agua", "valor": 85.5, "vencimento": "2026-03-05" },
+  { "nome": "aluguel", "valor": 1200, "vencimento": "2026-03-05", "paga": true },
+  { "nome": "luz", "valor": 142.3, "vencimento": "2026-03-10" }
+]

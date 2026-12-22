@@ -1,0 +1,23 @@
+EXERCÍCIO 09/02/4 - ARQUIVO DE REFERÊNCIA
+========================================================================
+
+REVISA: 08/02 (io.Writer), 07/04 (flag), testdata, golden files
+
+O pacote fatura escreve uma fatura em qualquer io.Writer, e está certo.
+O texto é comprido, e conferi-lo em pedaços seria chato. Use arquivos de
+referência:
+
+  testdata/simples.golden       a fatura com 2 itens, sem desconto
+  testdata/desconto.golden      a fatura com desconto
+  testdata/vazia.golden         a fatura sem itens
+
+Crie fatura_test.go com uma tabela em que cada caso compara a saída
+inteira com o seu arquivo. Os três precisam ser casos diferentes.
+
+O teste deve aceitar a opção -atualizar, que grava a saída atual nos
+arquivos em vez de comparar:
+
+  $ go test -atualizar
+
+Ela é útil quando o formato muda DE PROPÓSITO. Leia os arquivos gerados
+antes de confiar neles: eles viram a definição do que é certo!

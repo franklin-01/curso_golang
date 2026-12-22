@@ -1,0 +1,20 @@
+[Unit]
+Description=Controle financeiro
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+ExecStart=/opt/financas/atual/financas
+EnvironmentFile=/etc/financas/financas.env
+DynamicUser=yes
+StateDirectory=financas
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=45
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

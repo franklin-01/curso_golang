@@ -1,0 +1,21 @@
+EXERCÍCIO 04/03/3 - QUANTAS VEZES?
+========================================================================
+
+REVISA: 04/01 (slices, append), 04/02 (ordenar)
+
+Crie main.go na pasta ex3 com:
+
+  contar(itens []string) map[string]int
+      quantas vezes cada item aparece
+  chavesOrdenadas(m map[string]int) []string
+      as chaves do map em ordem alfabética
+
+A main lê palavras até "fim" e mostra a contagem em ordem alfabética:
+
+  Palavra: uva
+  Palavra: kiwi
+  Palavra: uva
+  Palavra: fim
+  kiwi: 1
+  uva: 2
+  Diferentes: 2

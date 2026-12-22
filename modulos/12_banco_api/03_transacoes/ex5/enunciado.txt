@@ -1,0 +1,42 @@
+EXERCÍCIO 12/03/5 - DESAFIO: OS PEDIDOS DA LOJA
+========================================================================
+
+REVISA: 06/02 (erros com dados), módulo 09, 10/01, 12/01 a 12/03
+
+O go.mod (module loja) já existe na pasta ex5. Crie loja.go, no pacote
+loja, com um banco que controla pedidos e estoque:
+
+  Abrir(arquivo string) (*Loja, error)
+  Fechar() error
+  Produto(codigo string, preco, estoque int) error
+        cria, ou troca o preço e o estoque se já existe
+  Estoque(codigo string) (int, error)                 ErrProduto
+  Pedir(cliente string, itens map[string]int) (int, error)
+        grava o pedido, tira do estoque e devolve o número. Tudo ou nada
+  Pedido(numero int) (Pedido, error)                  ErrPedido
+  Cancelar(numero int) error
+        devolve os itens ao estoque. ErrPedido, ou ErrCancelado se já
+        estava cancelado
+
+  type Pedido struct    Numero int; Cliente string; Itens []Item, em
+                        ordem de código; Total int; Cancelado bool
+  type Item struct      Codigo string; Quantidade, Preco int
+
+Os erros de Pedir:
+
+  *ErroFalta            tem Codigo, Pedido e Disponivel. A mensagem é:
+                        cafe: pedidos 5, ha 2. Se faltam vários, o
+                        primeiro em ordem alfabética
+  ErrProduto            um código que não existe
+  ErrVazio              sem itens, ou com quantidade menor que 1
+
+As regras:
+
+  - o preço fica gravado no item: mudar o produto depois não muda um
+    pedido antigo;
+  - com muitos pedidos ao mesmo tempo, o estoque nunca fica negativo, e
+    ninguém recebe um erro de banco ocupado;
+  - um pedido que falha não gasta estoque de nenhum item.
+
+Crie loja_test.go com pelo menos 8 testes. O corretor vai pôr defeitos
+no código.

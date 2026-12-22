@@ -1,0 +1,19 @@
+EXERCÍCIO 15/03/2 - UM COMANDO PARA CONSTRUIR TUDO
+========================================================================
+
+O programa, em main.go, e o seu teste já existem. Escreva, do zero,
+construir.sh:
+
+  $ ./construir.sh 1.2.0
+
+  dist/loja-1.2.0-linux-amd64
+  dist/loja-1.2.0-linux-arm64
+  dist/SHA256SUMS                 as somas dos dois, só com os nomes
+
+  - sem argumento, ou com mais de um: a forma de usar, no stderr, e o
+    código 1, sem construir nada;
+  - go vet e go test vêm antes. Se um deles falhar, o script para, com
+    um código diferente de 0, e a pasta dist não tem executáveis novos;
+  - o que havia em dist, de outra versão, é apagado;
+  - os executáveis não dependem do sistema, não guardam os caminhos do
+    seu computador, e sabem a versão.

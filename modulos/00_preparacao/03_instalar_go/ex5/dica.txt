@@ -1,0 +1,3 @@
+Crie as pastas primeiro. Se você entrar em laboratorio, pode gravar com
+caminhos curtos, como: go version > ambiente/versao.txt
+A ajuda vem do comando go doc.

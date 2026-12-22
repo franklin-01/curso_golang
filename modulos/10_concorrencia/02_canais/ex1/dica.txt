@@ -1,0 +1,3 @@
+Há dois problemas: a main envia, mas quem receberia é ela mesma, mais
+abaixo; e o range não sabe quando acabar. Ponha o envio em uma
+goroutine, que fecha o canal no fim.

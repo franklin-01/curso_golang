@@ -1,0 +1,37 @@
+EXERCÍCIO 13/03/5 - DESAFIO: CHAVES DE ACESSO
+========================================================================
+
+REVISA: módulo 09, 12/02 (SQLite), 13/01 (Bearer), 13/02 (hash), 13/03
+
+Um programa que usa a sua API não deve saber a senha da pessoa: ela cria
+uma chave para ele, com permissões e validade, e a revoga quando quiser.
+O go.mod (module chaves) já existe na pasta ex5. Crie chaves.go, no
+pacote chaves:
+
+  Abrir(arquivo string, agora func() time.Time) (*Chaves, error)
+  (c *Chaves) Fechar() error
+
+  (c *Chaves) Criar(ctx, dono, nome string, permissoes []string,
+      validade time.Duration) (string, error)
+        a chave: curso_ e mais um código de rand.Text. É a única vez em
+        que ela aparece: no banco fica só o hash
+  (c *Chaves) Conferir(ctx, chave, permissao string) (dono string, err
+      error)
+        ErrChave, se é desconhecida, venceu ou foi revogada;
+        ErrPermissao, se ela não tem essa permissão
+  (c *Chaves) Listar(ctx, dono string) ([]Info, error)
+        type Info struct   ID int64; Nome, Inicio string; Permissoes
+                           []string; Vence, Usada time.Time
+        em ordem de ID. Inicio são os 10 primeiros caracteres, para a
+        pessoa reconhecer a chave. Permissoes em ordem alfabética. Usada
+        é a última vez em que Conferir deu certo; zero, se nunca. Datas
+        em UTC
+  (c *Chaves) Revogar(ctx, dono string, id int64) error
+        ErrNaoExiste também quando a chave é de outra pessoa
+
+  (c *Chaves) Exigir(permissao string, h http.Handler) http.Handler
+        lê Authorization: Bearer ...: 401 para ErrChave, 403 para
+        ErrPermissao, 500 para o resto, sem detalhes
+  Dono(ctx) string      o dono da chave, para o handler
+
+Crie chaves_test.go com pelo menos 8 testes.

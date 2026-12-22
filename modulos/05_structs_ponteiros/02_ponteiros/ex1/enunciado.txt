@@ -1,0 +1,10 @@
+EXERCÍCIO 05/02/1 - DOBRAR DE VERDADE
+========================================================================
+
+A função dobrar deveria mudar a variável da main, mas trabalha com uma
+cópia. Mude o parâmetro para um ponteiro, ajuste o corpo e a chamada.
+
+O programa deve mostrar:
+
+  Antes: 21
+  Depois: 42

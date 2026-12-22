@@ -1,0 +1,27 @@
+EXERCÍCIO 05/04/3 - PEDIDO COMPLETO
+========================================================================
+
+REVISA: 05/01 (structs), 05/02 (ponteiros), 05/03 (métodos)
+
+Crie main.go na pasta ex3 com:
+
+  type Item struct        Produto (string), Preco (int, em centavos),
+                          Quantidade (int); método Subtotal() int
+  type Pedido struct      Cliente (string), Itens ([]Item) e Cupom
+                          (*Cupom)
+  type Cupom struct       Codigo (string), Percentual (int)
+
+E os métodos do Pedido:
+
+  Adicionar(i Item)       se o produto já estiver no pedido, só aumenta
+                          a quantidade
+  Total() int             a soma dos subtotais, com o desconto do cupom,
+                          se houver um
+
+O pedido sem cupom tem o campo Cupom igual a nil. A main adiciona 2
+cafés de 1500, 1 pão de 800 e mais 1 café, mostra o total e depois
+aplica um cupom de 10%:
+
+  Itens: 2
+  Total: 5300
+  Com o cupom GO10: 4770

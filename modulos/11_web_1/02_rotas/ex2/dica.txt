@@ -1,0 +1,3 @@
+Trabalhe com uma cópia (slices.Clone ou um slice novo): ordenar o slice
+global seria uma corrida entre pedidos. Uma função lerNumero(q,
+"maximo", padrao) (int, error) serve para as duas opções.

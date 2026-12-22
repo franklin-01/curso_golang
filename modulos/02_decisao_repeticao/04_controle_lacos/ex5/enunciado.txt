@@ -1,0 +1,21 @@
+EXERCÍCIO 02/04/5 - DESAFIO: NÚMEROS PRIMOS
+========================================================================
+
+REVISA: 01/04 (resto), 01/05 (colunas), 02/01 a 02/04
+
+Um número primo é maior que 1 e só pode ser dividido por 1 e por ele
+mesmo. Leia um limite e mostre todos os primos até ele, 5 por linha,
+cada um ocupando 4 posições à direita. Depois, mostre a quantidade, a
+soma e o maior deles:
+
+  Limite: 20
+  Primos:
+     2   3   5   7  11
+    13  17  19
+  Quantidade: 8
+  Soma: 77
+  Maior: 19
+
+Se o limite não for pelo menos 2, repita a pergunta, depois de mostrar:
+
+  O limite deve ser 2 ou mais

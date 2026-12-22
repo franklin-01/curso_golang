@@ -1,0 +1,7 @@
+Jogo de adivinhacao
+
+O computador escolhe um numero de 1 a 100, e voce tem 7 tentativas para
+acertar. A cada erro, ele diz se o numero e maior ou menor.
+
+Para compilar:  go build -o adivinha main.go
+Para executar:  ./adivinha

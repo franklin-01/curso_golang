@@ -1,0 +1,26 @@
+EXERCÍCIO 08/04/4 - AGRUPAR DADOS
+========================================================================
+
+REVISA: 05/01 (structs), 07/02 (JSON), 07/04 (flag), 08/02 (Writer)
+
+Crie main.go na pasta ex4 com funções genéricas:
+
+  Agrupar(lista, chave)        um map da chave para os itens; chave é
+                               uma função que recebe um item
+  SomarPor(lista, valor)       soma o que a função valor devolve para
+                               cada item; aceita int e float64, e tipos
+                               criados a partir deles
+  Chaves(m)                    as chaves de qualquer map, em ordem
+
+E um comando que resume vendas.json:
+
+  $ ./resumo -por vendedor
+  Ana: 2 venda(s), 350.50
+  Rui: 1 venda(s), 80.00
+  $ ./resumo -por mes
+  1: 1 venda(s), 50.50
+  2: 2 venda(s), 380.00
+
+O mês é um int, e o vendedor, um string: a MESMA função genérica deve
+montar os dois resumos. O padrão é vendedor. Outro valor em -por: "Erro:
+campo invalido: "x"", código 2. O resumo é escrito em um io.Writer.

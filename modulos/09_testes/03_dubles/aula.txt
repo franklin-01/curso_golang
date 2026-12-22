@@ -1,0 +1,145 @@
+AULA 09/03 - DUBLÊS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Testar código que depende da hora, da rede ou de outros sistemas, sem
+usar nenhum deles.
+
+O PROBLEMA
+------------------------------------------------------------------------
+
+  func (l *Loja) Fechar(pedido Pedido) error {
+      ... cobra no cartao ...
+      ... manda um email ...
+  }
+
+Um teste não pode cobrar de verdade nem mandar e-mails. Também não pode
+depender de a internet estar funcionando. No cinema, um dublê substitui
+o ator na cena perigosa. No teste, um DUBLÊ substitui a dependência.
+
+O CAMINHO: INTERFACES
+------------------------------------------------------------------------
+
+O módulo 08 já deu a ferramenta. A loja declara o que precisa:
+
+  type Cobrador interface {
+      Cobrar(cliente string, valor int) error
+  }
+
+  type Loja struct {
+      cobrador Cobrador
+  }
+
+  func Nova(c Cobrador) *Loja { return &Loja{cobrador: c} }
+
+No programa, entra o cobrador de verdade; no teste, um dublê. Entregar
+as dependências de fora chama-se INJEÇÃO DE DEPENDÊNCIA. O nome é
+pomposo, mas é só isto: um parâmetro.
+
+TRÊS DUBLÊS ÚTEIS
+------------------------------------------------------------------------
+
+1. O FIXO responde sempre a mesma coisa:
+
+  type relogioFixo struct{ hora time.Time }
+
+  func (r relogioFixo) Agora() time.Time { return r.hora }
+
+2. O COM DEFEITO devolve um erro, para testar o caminho difícil:
+
+  type cobradorQuebrado struct{}
+
+  func (cobradorQuebrado) Cobrar(string, int) error {
+      return errors.New("sem conexao")
+  }
+
+3. O ESPIÃO anota como foi chamado:
+
+  type espiao struct {
+      cobrancas []string
+      erro      error              // o que devolver
+  }
+
+  func (e *espiao) Cobrar(cliente string, valor int) error {
+      e.cobrancas = append(e.cobrancas,
+          fmt.Sprint(cliente, ":", valor))
+      return e.erro
+  }
+
+Um espião com um campo erro resolve quase tudo.
+
+O TESTE
+------------------------------------------------------------------------
+
+  func TestFecharCobra(t *testing.T) {
+      e := &espiao{}
+      loja := Nova(e)
+      err := loja.Fechar(Pedido{Cliente: "Ana", Total: 50})
+      if err != nil {
+          t.Fatal(err)
+      }
+      if !slices.Equal(e.cobrancas, []string{"Ana:50"}) {
+          t.Errorf("cobrancas = %q", e.cobrancas)
+      }
+  }
+
+Um bom teste deste tipo confere também o que NÃO aconteceu: se a
+cobrança falhou, o e-mail não pode ter sido enviado.
+
+UMA FUNÇÃO TAMBÉM SERVE
+------------------------------------------------------------------------
+
+Para uma dependência de um método só, um campo do tipo função é mais
+simples do que uma interface:
+
+  type Sessao struct {
+      agora func() time.Time
+  }
+
+No programa, agora: time.Now (sem parênteses). No teste, uma função que
+devolve uma hora fixa.
+
+TESTAR UM PROGRAMA INTEIRO
+------------------------------------------------------------------------
+
+A main é difícil de testar: usa os.Args, a tela e os.Exit. Deixe-a com
+uma linha e ponha o resto em uma função que recebe tudo de fora:
+
+  func executar(args []string, entrada io.Reader,
+      saida, erros io.Writer) int { ... }
+
+  func main() {
+      os.Exit(executar(os.Args[1:], os.Stdin, os.Stdout, os.Stderr))
+  }
+
+O teste chama executar com strings.NewReader e strings.Builder, e
+confere o texto e o código devolvido. Com flags, use um FlagSet com
+flag.ContinueOnError, que devolve o erro em vez de encerrar.
+
+NÃO EXAGERE
+------------------------------------------------------------------------
+
+Só troque o que é lento, imprevisível ou externo. Se tudo for dublê, o
+teste só confere os dublês. Para o resto, use o código de verdade.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/pedido.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  does not implement Cobrador (method Cobrar has pointer receiver)
+      Passe &espiao{}, e não espiao{}.
+
+  O espião não anotou nada
+      O receptor é de valor, e a anotação foi feita em uma cópia.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 09/03
+  ./curso abrir 09/03/1

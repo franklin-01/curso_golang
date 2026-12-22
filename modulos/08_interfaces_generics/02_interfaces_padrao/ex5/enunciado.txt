@@ -1,0 +1,28 @@
+EXERCÍCIO 08/02/5 - DESAFIO: CIFRA DE CÉSAR
+========================================================================
+
+REVISA: módulo 03, módulo 07 e io
+
+Na cifra de César, cada letra é trocada pela que está N posições
+adiante. Com N = 3, a vira d, e z vira c. O go.mod (module cesar) já
+existe na pasta ex5. Crie:
+
+  cifra/cifra.go
+      NovoLeitor(origem io.Reader, passo int) io.Reader
+      NovoEscritor(destino io.Writer, passo int) io.Writer
+          o que passa por eles sai cifrado. Só mudam as letras de a a z
+          e de A a Z; os outros bytes ficam como estão. O passo pode ser
+          negativo ou maior que 26
+  main.go
+
+  $ echo "Ola, Zeca!" | ./cesar -passo 3
+  Rod, Chfd!
+  $ echo "Rod, Chfd!" | ./cesar -passo 3 -decifrar
+  Ola, Zeca!
+  $ ./cesar -passo 3 carta.txt > secreta.txt
+
+Sem arquivo, lê a entrada. O passo padrão é 13. Um arquivo que não abre:
+"Erro: " e o erro, código 1. Mais de um arquivo: código 2. O programa
+precisa funcionar com arquivos enormes, sem carregá-los na memória.
+
+Aviso: é um quebra-cabeça, e não proteção de verdade.

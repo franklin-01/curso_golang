@@ -1,0 +1,10 @@
+EXERCÍCIO 00/03/2 - SISTEMA E PROCESSADOR
+========================================================================
+
+Com um único comando go, grave em sistema.txt (na pasta ex2) o sistema
+e o processador que o Go está usando, um por linha, nesta ordem.
+
+O resultado será parecido com:
+
+  linux
+  amd64

@@ -1,0 +1,15 @@
+EXERCÍCIO 09/02/2 - FILTRO DE ETIQUETAS
+========================================================================
+
+A função Limpar, em etiqueta.go, está certa. Ela arruma uma lista de
+etiquetas digitadas:
+
+  - tira os espaços em volta e passa para minúsculas;
+  - descarta as vazias e as repetidas;
+  - mantém a ordem em que apareceram;
+  - não muda a lista recebida;
+  - se nada sobrar, devolve um slice vazio, e não nil (no JSON, isso
+    vira [] em vez de null).
+
+Crie etiqueta_test.go com uma tabela de pelo menos 6 casos, que confira
+o resultado inteiro, e um teste à parte para as duas últimas regras.

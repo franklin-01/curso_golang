@@ -1,0 +1,128 @@
+AULA 07/03 - ARGUMENTOS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Criar comandos que funcionam como os do Linux: recebem argumentos,
+combinam com | e > e avisam os erros corretamente.
+
+OS.ARGS
+------------------------------------------------------------------------
+
+Em cp a.txt b.txt, os textos a.txt e b.txt são os ARGUMENTOS. No seu
+programa, eles chegam em os.Args, um []string:
+
+  $ ./somar 10 20
+
+  os.Args[0]      "./somar"      o próprio programa
+  os.Args[1]      "10"
+  os.Args[2]      "20"
+
+Todos são strings. Os argumentos de verdade são os.Args[1:].
+
+Confira a quantidade ANTES de usar. Sem isso, faltar um argumento causa
+um panic:
+
+  if len(os.Args) != 3 {
+      ...
+  }
+
+Com go run, os argumentos vêm depois do programa: go run . 10 20
+
+As aspas são do terminal: em ./ola "Ana Maria" chega um argumento só.
+E *.txt também: o terminal troca pelos nomes dos arquivos antes de o
+seu programa começar.
+
+DUAS SAÍDAS
+------------------------------------------------------------------------
+
+Todo programa tem duas saídas de texto:
+
+  os.Stdout      a normal, para o RESULTADO
+  os.Stderr      a de erros, para os AVISOS
+
+O Println usa a primeira. Para a segunda:
+
+  fmt.Fprintln(os.Stderr, "Erro:", err)
+
+As duas aparecem na tela, mas só a normal vai para o arquivo no > ou
+para o próximo programa no | . Assim, um aviso não se mistura com os
+dados.
+
+CÓDIGO DE SAÍDA
+------------------------------------------------------------------------
+
+Ao terminar, todo programa devolve um número ao sistema:
+
+  0          deu certo
+  1          algo deu errado
+  2          foi chamado do jeito errado (por costume)
+
+Veja o do último comando com echo $? . É com ele que && e o if do
+terminal decidem o que fazer: go build && ./programa
+
+Para sair com um código:
+
+  os.Exit(1)
+
+CUIDADO: o os.Exit encerra na hora, SEM executar os defer. Por isso, use
+este formato, em que a main só decide o código:
+
+  func executar(args []string) error {
+      // todo o trabalho; aqui os defer funcionam
+  }
+
+  func main() {
+      if err := executar(os.Args[1:]); err != nil {
+          fmt.Fprintln(os.Stderr, "Erro:", err)
+          os.Exit(1)
+      }
+  }
+
+MENSAGEM DE USO
+------------------------------------------------------------------------
+
+Se faltar algo, explique como usar, na saída de erros:
+
+  Uso: somar NUMERO...
+
+Os três pontos significam "um ou mais".
+
+VARIÁVEIS DE AMBIENTE
+------------------------------------------------------------------------
+
+São valores que o terminal passa a todos os programas. Servem para
+configurações:
+
+  casa := os.Getenv("HOME")          // "" se nao existir
+
+  $ COR=azul ./programa              define só para esta execução
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/maiusculas. Compile e experimente:
+
+  $ go build -o maiusculas .
+  $ ./maiusculas main.go | head -n 3
+  $ ./maiusculas nada.txt > saida.txt
+  $ echo $?
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  panic: runtime error: index out of range [1] with length 1
+      Faltou conferir len(os.Args).
+
+  A soma de "10" e "20" deu "1020"
+      Os argumentos são textos. Converta com strconv.
+
+  A mensagem de erro foi parar no arquivo do >
+      Ela foi escrita com Println. Use os.Stderr.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 07/03
+  ./curso abrir 07/03/1

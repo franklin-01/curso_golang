@@ -1,0 +1,2 @@
+Percorra os.Args[1:] e converta com strconv.ParseFloat. O fmt.Println de
+um float64 já mostra 11.5 e 30, sem zeros a mais.

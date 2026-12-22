@@ -1,0 +1,16 @@
+EXERCÍCIO 03/01/3 - O MAIOR DE TRÊS
+========================================================================
+
+REVISA: return, uma função que usa outra, 02/01 (if)
+
+Crie main.go na pasta ex3 com duas funções:
+
+  maior        recebe dois int e devolve o maior
+  maiorDeTres  recebe três int e devolve o maior, USANDO a função maior
+
+A main lê três números e mostra:
+
+  Numeros: 4 9 2
+  Maior: 9
+
+Escreva você mesmo a comparação, sem usar a função max do Go.

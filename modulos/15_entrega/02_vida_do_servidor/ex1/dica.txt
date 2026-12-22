@@ -1,0 +1,4 @@
+Uma goroutine por conferência, cada uma com o seu canal de tamanho 1:
+assim, a que atrasou termina sozinha, sem ninguém para receber. Depois,
+um for espera cada canal com select, junto com ctx.Done(). json.Marshal
+de um map põe as chaves em ordem. Encerrar: um atomic.Bool.

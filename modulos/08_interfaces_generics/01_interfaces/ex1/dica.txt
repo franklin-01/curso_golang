@@ -1,0 +1,2 @@
+Triangulo precisa dos DOIS métodos da interface: Nome() e Area(). Em
+somarAreas, percorra a lista chamando f.Area().

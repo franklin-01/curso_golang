@@ -1,0 +1,120 @@
+AULA 03/02 - VÁRIOS RETORNOS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Devolver mais de um valor e avisar quando uma resposta não existe.
+
+DEVOLVER DOIS VALORES
+------------------------------------------------------------------------
+
+Em Go, uma função pode devolver vários valores. Os tipos ficam entre
+parênteses:
+
+  func dividir(a, b int) (int, int) {
+      return a / b, a % b
+  }
+
+Quem chama recebe todos, na mesma ordem:
+
+  quociente, resto := dividir(17, 5)
+  fmt.Println(quociente, resto)      // 3 2
+
+IGNORAR UM VALOR
+------------------------------------------------------------------------
+
+O Go não permite variáveis sem uso. Para descartar um dos valores, use
+o sublinhado (_):
+
+  _, resto := dividir(17, 5)
+
+DEU CERTO?
+------------------------------------------------------------------------
+
+Às vezes não há resposta possível, como em uma divisão por zero. O
+costume em Go é devolver, junto com o valor, um bool que diz se deu
+certo. Ele costuma se chamar ok:
+
+  func raiz(n float64) (float64, bool) {
+      if n < 0 {
+          return 0, false
+      }
+      return math.Sqrt(n), true
+  }
+
+  r, ok := raiz(-4)
+  if !ok {
+      fmt.Println("Nao existe raiz de numero negativo")
+      return
+  }
+  fmt.Println(r)
+
+O return sozinho encerra uma função sem retorno. Na main, encerra o
+programa.
+
+Esse formato, "valor e situação", aparece em todo o Go. No módulo 06, o
+bool vai virar um erro, com uma mensagem.
+
+math.Sqrt calcula a raiz quadrada. Ela fica no pacote math.
+
+IF COM PREPARAÇÃO
+------------------------------------------------------------------------
+
+É tão comum testar logo depois de chamar que existe uma forma curta:
+
+  if r, ok := raiz(9); ok {
+      fmt.Println("Raiz:", r)
+  } else {
+      fmt.Println("Nao existe")
+  }
+
+As variáveis criadas ali só existem dentro do if e do else.
+
+NOMES NOS RETORNOS
+------------------------------------------------------------------------
+
+Dá para dar nomes aos retornos, para documentar o que é cada um:
+
+  func dividir(a, b int) (quociente, resto int) {
+      quociente = a / b
+      resto = a % b
+      return quociente, resto
+  }
+
+É útil quando os dois têm o mesmo tipo.
+
+MONTAR UM TEXTO: SPRINTF
+------------------------------------------------------------------------
+
+O fmt.Sprintf usa os mesmos códigos do Printf, mas DEVOLVE o texto em
+vez de mostrar:
+
+  func moeda(valor float64) string {
+      return fmt.Sprintf("R$ %.2f", valor)
+  }
+
+Um código novo: %02d completa com zeros à esquerda. O número 7 vira 07.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/trocos.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  assignment mismatch: 1 variable but dividir returns 2 values
+      Receba os dois valores, ou use _ para um deles.
+
+  not enough return values
+      Todo return da função precisa devolver todos os valores.
+
+  O programa usa a resposta mesmo quando não deu certo
+      Teste o ok ANTES de usar o valor.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 03/02
+  ./curso abrir 03/02/1

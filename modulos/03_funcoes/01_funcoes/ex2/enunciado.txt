@@ -1,0 +1,20 @@
+EXERCÍCIO 03/01/2 - TRÊS FUNÇÕES
+========================================================================
+
+Crie main.go na pasta ex2 com estas funções:
+
+  areaRetangulo   recebe largura e altura (float64); devolve a área
+                  (float64)
+  saudacao        recebe um nome (string); devolve "Ola, NOME!"
+                  (string)
+  linha           não recebe nem devolve nada; mostra 10 traços e pula
+                  de linha
+
+A main deve usar as três para mostrar:
+
+  ----------
+  Ola, Ana!
+  Area: 7.5
+  ----------
+
+A área é a de um retângulo de 2.5 por 3.

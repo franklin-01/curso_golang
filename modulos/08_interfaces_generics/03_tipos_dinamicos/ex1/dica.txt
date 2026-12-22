@@ -1,0 +1,2 @@
+Os casos são int, string, bool, []int e nil; o default usa %T. Dentro de
+cada case, x já tem o tipo certo: len(x), if x { ... }.

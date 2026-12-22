@@ -1,0 +1,63 @@
+REVISÃO DO MÓDULO 10
+========================================================================
+
+Responda sem consultar as aulas. Depois confira.
+
+PERGUNTAS
+------------------------------------------------------------------------
+
+  1. O que acontece com as goroutines quando a main termina?
+  2. Para que serve o WaitGroup? Onde deve ficar o Add?
+  3. O que é uma corrida de dados? Como encontrá-la?
+  4. O que acontece ao enviar para um canal sem buffer?
+  5. Quem deve fechar um canal? E o que ocorre com quem recebe dele?
+  6. O que o select faz se dois casos estão prontos? E com default?
+  7. O que é um vazamento de goroutine?
+  8. Qual é a diferença entre Mutex e RWMutex?
+  9. Quando usar um canal, e quando usar um mutex?
+ 10. O que o ctx.Done() devolve?
+ 11. Por que chamar sempre o cancel?
+ 12. Por que limitar o número de goroutines?
+
+DESCUBRA O PROBLEMA
+------------------------------------------------------------------------
+
+  func buscar() string {
+      ch := make(chan string)
+      go func() { ch <- lento() }()
+      select {
+      case r := <-ch:
+          return r
+      case <-time.After(time.Second):
+          return "demorou"
+      }
+  }
+
+EU CONSIGO...
+------------------------------------------------------------------------
+
+  [ ] dividir um trabalho entre várias goroutines e juntar os resultados
+  [ ] ler o relatório do detector de corridas
+  [ ] limitar quantas tarefas são feitas ao mesmo tempo
+  [ ] encerrar um programa com Ctrl+C sem perder dados
+
+RESPOSTAS
+------------------------------------------------------------------------
+
+  1. Elas são interrompidas, onde estiverem.
+  2. Para esperar um grupo de goroutines. Antes do go, fora dela.
+  3. Duas goroutines usam o mesmo dado sem combinar, e ao menos uma
+     escreve. Com -race.
+  4. Quem envia fica parado até alguém receber.
+  5. Quem envia. O range termina, e o recebimento devolve o valor zero
+     com ok = false.
+  6. Escolhe um deles ao acaso. Com default, não espera nunca.
+  7. Uma goroutine que ficou parada para sempre, ocupando memória.
+  8. O RWMutex permite várias leituras ao mesmo tempo.
+  9. Canal: passar dados ou avisar. Mutex: proteger um estado.
+ 10. Um canal, que é fechado quando o contexto é cancelado.
+ 11. Para liberar os recursos do contexto, como o cronômetro.
+ 12. Para não esgotar memória, conexões e arquivos abertos.
+
+  Descubra o problema: se demorar, ninguém recebe de ch, e a goroutine
+  fica presa para sempre. Use make(chan string, 1).

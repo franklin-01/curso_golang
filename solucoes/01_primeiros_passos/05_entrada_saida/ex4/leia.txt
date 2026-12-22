@@ -1,0 +1,4 @@
+Calculadora de IMC
+
+Para compilar:  go build -o imc main.go
+Para executar:  ./imc

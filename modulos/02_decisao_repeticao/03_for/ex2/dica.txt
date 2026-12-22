@@ -1,0 +1,2 @@
+O passo é i-- e a condição é i >= 1. O "Fogo!" fica depois do laço, e
+não dentro dele. Use Printf com %d...\n

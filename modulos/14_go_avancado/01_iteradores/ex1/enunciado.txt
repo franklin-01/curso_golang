@@ -1,0 +1,16 @@
+EXERCÍCIO 14/01/1 - AS PRIMEIRAS SEQUÊNCIAS
+========================================================================
+
+Complete sequencias.go:
+
+  Contar(de, ate, passo int) iter.Seq[int]
+        de, de+passo, ... sem passar de ate. Com passo negativo, conta
+        para baixo. Com passo 0, nenhum valor
+
+  DoFim[T any](s []T) iter.Seq2[int, T]
+        os índices e valores, do último para o primeiro
+
+  Repetir[T any](valores ...T) iter.Seq[T]
+        a, b, c, a, b, c... sem fim. Sem valores, termina logo
+
+Todas param quando o for para.

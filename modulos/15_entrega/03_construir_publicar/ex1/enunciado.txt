@@ -1,0 +1,15 @@
+EXERCÍCIO 15/03/1 - QUE VERSÃO É ESTA?
+========================================================================
+
+"Qual versão está no servidor?" precisa de uma resposta exata. Complete
+main.go, para que ./versao mostre:
+
+  loja 1.2.0 (a1b2c3d4e5f6) go1.27.5 linux/amd64
+  loja 1.2.0 (a1b2c3d4e5f6, alterada) go1.27.5 linux/amd64
+  loja desenvolvimento go1.27.5 linux/amd64
+
+  - a versão vem da variável versao, com -ldflags;
+  - entre parênteses, os 12 primeiros algarismos da revisão do git; com
+    "alterada", se havia mudanças sem commit. Sem revisão, sem
+    parênteses;
+  - o resto vem de debug.ReadBuildInfo.

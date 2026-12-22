@@ -1,0 +1,2 @@
+A conta pode ir direto no Println: fmt.Println("Soma:", a+b)
+Para comparar se são iguais, use == com dois sinais.

@@ -1,0 +1,2 @@
+Troque db por tx em TODOS os comandos, com o defer tx.Rollback() logo
+depois do Begin. RowsAffected diz se cada UPDATE achou a conta.

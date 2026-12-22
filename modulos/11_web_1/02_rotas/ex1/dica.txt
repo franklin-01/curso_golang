@@ -1,0 +1,3 @@
+Uma função auxiliar ajuda: numero(w, r, "a") (int, bool) lê o PathValue,
+converte e, se der errado, já responde com o 400. O handler só faz: se
+não ok, return.

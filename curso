@@ -1,0 +1,606 @@
+#!/usr/bin/env bash
+# Comando do curso de Go: mostra aulas, corrige exercicios e registra
+# o progresso. Uso: ./curso ajuda
+
+set -u
+shopt -s nullglob
+
+RAIZ=$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)
+MODULOS="$RAIZ/modulos"
+SOLUCOES="$RAIZ/solucoes"
+PLANO="$RAIZ/base/plano.txt"
+PROGRESSO="$RAIZ/progresso"
+REGISTRO="$PROGRESSO/registro.txt"
+CONFIG="$PROGRESSO/config.txt"
+ORIGINAIS="$PROGRESSO/.originais"
+HOJE=$(date +%Y-%m-%d)
+
+if ((BASH_VERSINFO[0] < 4)); then
+    echo "O curso precisa do Bash 4 ou mais novo." >&2
+    exit 1
+fi
+
+declare -a ITENS=() MODS=()
+declare -A PASTA=() NOME_MOD=() TOTAL_MOD=() FEITOS_MOD=()
+declare -A DIAS_MOD=() NOME_PLANO=()
+declare -A FEITO=() FEITO_EM=() TENT=() REV=() REV_EM=() DIAS=()
+
+erro() {
+    echo "Erro: $*" >&2
+    exit 1
+}
+
+# ---------------------------------------------------------------- dados
+
+# Monta a lista de itens na ordem do curso. Um item e uma aula (01/02),
+# um exercicio (01/02/3) ou um projeto (01/projeto).
+listar_itens() {
+    local m t e mod top
+    for m in "$MODULOS"/[0-9][0-9]_*/; do
+        m=${m%/}
+        mod=$(basename "$m")
+        NOME_MOD[${mod:0:2}]=$mod
+        mod=${mod:0:2}
+        MODS+=("$mod")
+        for t in "$m"/[0-9][0-9]_*/; do
+            t=${t%/}
+            top=${t##*/}
+            top=${top:0:2}
+            novo_item "$mod/$top" "$t" "$mod"
+            for e in "$t"/ex[0-9]*/; do
+                e=${e%/}
+                novo_item "$mod/$top/${e##*/ex}" "$e" "$mod"
+            done
+        done
+        [[ -d $m/projeto ]] && novo_item "$mod/projeto" "$m/projeto" "$mod"
+    done
+}
+
+novo_item() {
+    ITENS+=("$1")
+    PASTA[$1]=$2
+    TOTAL_MOD[$3]=$((${TOTAL_MOD[$3]:-0} + 1))
+}
+
+ler_plano() {
+    local mod dias nome
+    while IFS='|' read -r mod dias nome; do
+        [[ $mod =~ ^[0-9]+$ ]] || continue
+        DIAS_MOD[$mod]=$dias
+        NOME_PLANO[$mod]=$nome
+    done <"$PLANO"
+}
+
+ler_registro() {
+    local data hora evento id
+    while read -r data hora evento id; do
+        [[ $data =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ && -n $id ]] || continue
+        DIAS[$data]=1
+        case $evento in
+        lida | aprovado)
+            [[ -n ${FEITO[$id]:-} ]] && continue
+            FEITO[$id]=1
+            FEITO_EM[$id]=$data
+            [[ -n ${PASTA[$id]:-} ]] &&
+                FEITOS_MOD[${id%%/*}]=$((${FEITOS_MOD[${id%%/*}]:-0} + 1))
+            ;;
+        tentativa) TENT[$id]=$((${TENT[$id]:-0} + 1)) ;;
+        revisado)
+            REV[$id]=$((${REV[$id]:-0} + 1))
+            REV_EM[$id]=$data
+            ;;
+        esac
+    done <"$REGISTRO"
+}
+
+registrar() {
+    printf '%s  %-10s %s\n' "$(date '+%Y-%m-%d %H:%M')" "$1" "$2" >>"$REGISTRO"
+}
+
+# Guarda uma copia limpa de cada exercicio, usada por "refazer".
+guardar_originais() {
+    local id destino
+    [[ -d $ORIGINAIS ]] ||
+        echo "Preparando os exercicios (so na primeira vez)..." >&2
+    for id in "${ITENS[@]}"; do
+        eh_aula "$id" && continue
+        destino="$ORIGINAIS/$id"
+        [[ -d $destino ]] && continue
+        mkdir -p "$(dirname "$destino")"
+        rm -rf "$destino.parcial"
+        cp -a "${PASTA[$id]}" "$destino.parcial" &&
+            mv "$destino.parcial" "$destino"
+    done
+}
+
+config() {
+    local valor=""
+    [[ -f $CONFIG ]] && valor=$(sed -n "s/^$1=//p" "$CONFIG" | tail -n 1)
+    echo "${valor:-$2}"
+}
+
+salvar_config() {
+    local resto=""
+    [[ -f $CONFIG ]] && resto=$(grep -v "^$1=" "$CONFIG")
+    {
+        [[ -n $resto ]] && echo "$resto"
+        echo "$1=$2"
+    } >"$CONFIG"
+}
+
+# ------------------------------------------------------------- auxiliares
+
+eh_aula() { [[ $1 =~ ^[0-9]{2}/[0-9]{2}$ ]]; }
+
+# Aceita 1/2/3, 01/02/3 ou 01/02/ex3 e devolve o formato padrao em ID.
+ler_id() {
+    local a b c
+    [[ -n ${1:-} ]] || erro "faltou dizer qual item. Exemplo: ./curso $CMD 01/02/3"
+    IFS=/ read -r a b c <<<"${1%/}"
+    [[ $a =~ ^[0-9]{1,2}$ ]] || erro "'$1' nao e valido. Use, por exemplo, 01/02/3."
+    ID=$(printf '%02d' "$((10#$a))")
+    if [[ $b == projeto ]]; then
+        ID+=/projeto
+    elif [[ $b =~ ^[0-9]{1,2}$ ]]; then
+        ID+=/$(printf '%02d' "$((10#$b))")
+        [[ -n $c ]] && ID+=/${c#ex}
+    else
+        erro "'$1' nao e valido. Use, por exemplo, 01/02/3."
+    fi
+    [[ -n ${PASTA[$ID]:-} ]] || erro "o item $ID nao existe. Veja a lista: ./curso status ${ID%%/*}"
+}
+
+exigir_exercicio() {
+    eh_aula "$ID" && erro "$ID e uma aula. Informe tambem o exercicio, como $ID/1."
+    return 0
+}
+
+texto_de() {
+    if eh_aula "$1"; then
+        echo "${PASTA[$1]}/aula.txt"
+    else
+        echo "${PASTA[$1]}/enunciado.txt"
+    fi
+}
+
+titulo() { head -n 1 "$(texto_de "$1")"; }
+
+relativo() { echo "${1#"$RAIZ"/}"; }
+
+# No WSL, o PATH inclui programas do Windows (/mnt/...), que nao servem.
+instalado() {
+    local caminho
+    caminho=$(command -v "$1") && [[ $caminho != /mnt/* ]]
+}
+
+escolher_editor() {
+    local e
+    for e in "$(config editor "")" rscode "${EDITOR:-}"; do
+        [[ -n $e ]] && instalado "${e%% *}" && echo "$e" && return
+    done
+    return 1
+}
+
+# Abre um texto no editor. Sem editor, mostra na tela.
+ler_texto() {
+    local ed
+    if [[ ! -t 1 ]] || ! ed=$(escolher_editor); then
+        cat "$1"
+    elif [[ $ed == rscode ]]; then
+        # Com a pasta do curso, os arquivos ficam todos na mesma janela.
+        if rscode "$RAIZ" "$1"; then
+            echo "Aberto no RSCode: $(relativo "$1")"
+        else
+            cat "$1"
+        fi
+    else
+        $ed "$1"
+    fi
+}
+
+proximo_pendente() {
+    local id
+    for id in "${ITENS[@]}"; do
+        [[ -z ${FEITO[$id]:-} ]] && echo "$id" && return
+    done
+    return 1
+}
+
+barra() { # feitos total largura
+    local cheio=$(($2 > 0 ? $1 * $3 / $2 : 0)) i saida=""
+    for ((i = 0; i < $3; i++)); do
+        ((i < cheio)) && saida+="#" || saida+="."
+    done
+    echo "[$saida]"
+}
+
+passos() {
+    if eh_aula "$1"; then
+        echo "Quando terminar a aula:  ./curso feito $1"
+    else
+        echo "Pasta de trabalho:"
+        echo "  cd $(printf %q "${PASTA[$1]}")"
+        echo "Quando terminar:         ./curso testar $1"
+        echo "Se travar:               ./curso dica $1"
+    fi
+}
+
+# --------------------------------------------------------------- comandos
+
+cmd_ajuda() {
+    cat <<'FIM'
+CURSO DE GO
+
+Estudar
+  ./curso hoje              o que fazer hoje
+  ./curso proximo           abre a proxima aula ou exercicio
+  ./curso abrir 01          abre os objetivos do modulo
+  ./curso abrir 01/02       abre uma aula
+  ./curso abrir 01/02/3     abre o enunciado de um exercicio
+  ./curso abrir 01/projeto  abre o enunciado do projeto do modulo
+  ./curso abrir 01/revisao  abre a revisao do modulo
+
+Praticar
+  ./curso feito 01/02       marca a aula como lida
+  ./curso testar 01/02/3    corrige o exercicio
+  ./curso dica 01/02/3      mostra uma dica
+  ./curso solucao 01/02/3   mostra uma solucao possivel
+  ./curso refazer 01/02/3   guarda sua versao e recomeca do zero
+
+Acompanhar
+  ./curso status            progresso de todos os modulos
+  ./curso status 01         progresso de um modulo
+  ./curso ritmo             compara seu avanco com o plano
+  ./curso nota "texto"      guarda uma anotacao
+
+Configurar
+  ./curso meta 3            horas de estudo por dia
+  ./curso editor rscode     editor usado para abrir os textos
+
+Os numeros sao modulo/topico/exercicio: 01/02/3 e o exercicio 3 do
+topico 02 do modulo 01.
+FIM
+}
+
+cmd_status() {
+    local mod feitos total geral_f=0 geral_t=0 id top
+    if [[ -n ${1:-} ]]; then
+        [[ $1 =~ ^[0-9]{1,2}$ ]] || erro "informe o numero do modulo, como 01."
+        mod=$(printf '%02d' "$((10#$1))")
+        [[ -n ${NOME_MOD[$mod]:-} ]] || erro "o modulo $mod ainda nao esta disponivel."
+        status_modulo "$mod"
+        return
+    fi
+    echo "PROGRESSO DO CURSO"
+    echo
+    for mod in "${MODS[@]}"; do
+        feitos=${FEITOS_MOD[$mod]:-0}
+        total=${TOTAL_MOD[$mod]:-0}
+        geral_f=$((geral_f + feitos))
+        geral_t=$((geral_t + total))
+        printf '%-26s %s %3d/%-3d\n' "${NOME_MOD[$mod]}" \
+            "$(barra "$feitos" "$total" 20)" "$feitos" "$total"
+    done
+    echo
+    echo "Itens concluidos: $geral_f de $geral_t disponiveis"
+    echo "Dias de estudo:   ${#DIAS[@]}"
+    if id=$(proximo_pendente); then
+        echo "Proximo:          $(titulo "$id")"
+    fi
+    echo
+    echo "Detalhes de um modulo: ./curso status ${MODS[0]}"
+}
+
+status_modulo() {
+    local mod=$1 id top ex marca n total linha
+    echo "MODULO ${NOME_MOD[$mod]}"
+    echo
+    for id in "${ITENS[@]}"; do
+        [[ $id == "$mod/"* ]] || continue
+        if eh_aula "$id"; then
+            n=0 total=0 linha=""
+            for ex in "${ITENS[@]}"; do
+                [[ $ex == "$id/"* ]] || continue
+                total=$((total + 1))
+                if [[ -n ${FEITO[$ex]:-} ]]; then
+                    n=$((n + 1))
+                else
+                    linha+=" ${ex##*/}"
+                fi
+            done
+            top=$(basename "${PASTA[$id]}")
+            marca=" "
+            [[ -n ${FEITO[$id]:-} ]] && marca=x
+            printf '%-22s aula [%s]  exercicios %s %d/%d' "$top" "$marca" \
+                "$(barra "$n" "$total" "$total")" "$n" "$total"
+            [[ -n $linha ]] && printf '  faltam:%s' "$linha"
+            echo
+        elif [[ $id == */projeto ]]; then
+            marca=" "
+            [[ -n ${FEITO[$id]:-} ]] && marca=x
+            printf '%-22s      [%s]\n' "projeto" "$marca"
+        fi
+    done
+}
+
+# Exercicio antigo para refazer: primeiro os menos revisados e, entre
+# eles, os que exigiram mais tentativas.
+escolher_revisao() {
+    local id melhor="" r t mr=0 mt=0
+    for id in "${ITENS[@]}"; do
+        eh_aula "$id" && continue
+        [[ ${REV_EM[$id]:-} == "$HOJE" ]] && echo "$id" && return
+    done
+    for id in "${ITENS[@]}"; do
+        eh_aula "$id" || [[ $id == */projeto ]] && continue
+        [[ -n ${FEITO[$id]:-} && ${FEITO_EM[$id]} != "$HOJE" ]] || continue
+        r=${REV[$id]:-0}
+        t=${TENT[$id]:-0}
+        if [[ -z $melhor ]] || ((r < mr || (r == mr && t > mt))); then
+            melhor=$id mr=$r mt=$t
+        fi
+    done
+    [[ -n $melhor ]] && echo "$melhor"
+}
+
+cmd_hoje() {
+    local prox mod dias meta alvo feitos_hoje=0 id falta rev
+    meta=$(config meta 4)
+    if ! prox=$(proximo_pendente); then
+        echo "Parabens! Voce concluiu todo o conteudo disponivel."
+        return
+    fi
+    mod=${prox%%/*}
+    dias=${DIAS_MOD[$mod]:-3}
+    # O plano foi feito para 3,5 horas por dia; a meta ajusta a conta.
+    alvo=$(((TOTAL_MOD[$mod] * meta * 2 + dias * 7 - 1) / (dias * 7)))
+    for id in "${ITENS[@]}"; do
+        [[ ${FEITO_EM[$id]:-} == "$HOJE" ]] && feitos_hoje=$((feitos_hoje + 1))
+    done
+    falta=$((alvo - feitos_hoje))
+
+    echo "ESTUDO DE HOJE - modulo ${NOME_MOD[$mod]} (meta: $meta h)"
+    echo
+    echo "1. Revisao"
+    rev=$(escolher_revisao)
+    if [[ -z $rev ]]; then
+        echo "   Nada para revisar ainda."
+    elif [[ ${REV_EM[$rev]:-} == "$HOJE" ]]; then
+        echo "   Feita: $rev"
+    else
+        echo "   $(titulo "$rev")"
+        echo "   Comece do zero: ./curso refazer $rev"
+    fi
+    echo
+    echo "2. Conteudo ($feitos_hoje de $alvo itens feitos hoje)"
+    if ((falta <= 0)); then
+        echo "   Meta do dia cumprida! Se quiser continuar: ./curso proximo"
+    else
+        for id in "${ITENS[@]}"; do
+            [[ -n ${FEITO[$id]:-} ]] && continue
+            echo "   [ ] $(titulo "$id")"
+            falta=$((falta - 1))
+            ((falta == 0)) && break
+        done
+        echo
+        echo "   Para comecar: ./curso proximo"
+    fi
+    echo
+    echo "3. Fechamento"
+    echo "   Anote o que aprendeu: ./curso nota \"hoje eu aprendi...\""
+}
+
+cmd_proximo() {
+    local id
+    if ! id=$(proximo_pendente); then
+        echo "Parabens! Voce concluiu todo o conteudo disponivel."
+        return
+    fi
+    ler_texto "$(texto_de "$id")"
+    echo
+    titulo "$id"
+    passos "$id"
+}
+
+cmd_abrir() {
+    local mod arq=objetivos.txt
+    if [[ ${1:-} =~ ^([0-9]{1,2})(/revisao)?/?$ ]]; then
+        mod=$(printf '%02d' "$((10#${BASH_REMATCH[1]}))")
+        [[ -n ${BASH_REMATCH[2]} ]] && arq=revisao.txt
+        [[ -n ${NOME_MOD[$mod]:-} ]] || erro "o modulo $mod ainda nao esta disponivel."
+        ler_texto "$MODULOS/${NOME_MOD[$mod]}/$arq"
+        return
+    fi
+    ler_id "${1:-}"
+    ler_texto "$(texto_de "$ID")"
+    echo
+    passos "$ID"
+}
+
+cmd_feito() {
+    ler_id "${1:-}"
+    eh_aula "$ID" || erro "exercicios sao concluidos com ./curso testar $ID"
+    if [[ -n ${FEITO[$ID]:-} ]]; then
+        echo "A aula $ID ja estava marcada."
+        return
+    fi
+    registrar lida "$ID"
+    echo "Aula $ID marcada como lida. Agora pratique: ./curso abrir $ID/1"
+}
+
+cmd_testar() {
+    ler_id "${1:-}"
+    exigir_exercicio
+    titulo "$ID"
+    echo
+    registrar tentativa "$ID"
+    if (cd "${PASTA[$ID]}" && bash "$RAIZ/base/testar.sh"); then
+        echo
+        if [[ -n ${FEITO[$ID]:-} ]]; then
+            registrar revisado "$ID"
+            echo "APROVADO de novo. Revisao registrada."
+        else
+            registrar aprovado "$ID"
+            FEITO[$ID]=1
+            echo "APROVADO! Exercicio $ID concluido."
+            [[ $ID == */projeto ]] &&
+                echo "Fim do modulo! Faca a revisao: ./curso abrir ${ID%%/*}/revisao"
+            local prox
+            if prox=$(proximo_pendente); then
+                echo "Proximo: $(titulo "$prox")"
+            else
+                echo "Voce concluiu todo o conteudo disponivel!"
+            fi
+        fi
+        return 0
+    fi
+    echo
+    echo "Ainda nao passou. Corrija e teste de novo."
+    ((${TENT[$ID]:-0} >= 2)) && echo "Se precisar: ./curso dica $ID"
+    return 1
+}
+
+cmd_dica() {
+    ler_id "${1:-}"
+    exigir_exercicio
+    [[ -f ${PASTA[$ID]}/dica.txt ]] || erro "nao ha dica para $ID."
+    registrar dica "$ID"
+    cat "${PASTA[$ID]}/dica.txt"
+}
+
+cmd_solucao() {
+    local origem arq resposta
+    ler_id "${1:-}"
+    exigir_exercicio
+    origem="$SOLUCOES/$(relativo "${PASTA[$ID]}")"
+    origem=${origem/solucoes\/modulos/solucoes}
+    [[ -d $origem ]] || erro "nao ha solucao para $ID."
+    if [[ -z ${FEITO[$ID]:-} ]]; then
+        echo "Voce ainda nao concluiu este exercicio (tentativas: ${TENT[$ID]:-0})."
+        read -r -p "Quer mesmo ver a solucao? (s/n) " resposta || true
+        [[ ${resposta:-} == [sS]* ]] || return 0
+    fi
+    registrar solucao "$ID"
+    # Um programa com varias pastas nao cabe na tela: mostra onde esta.
+    if [[ -n $(find "$origem" -mindepth 1 -type d -print -quit) ]]; then
+        echo "A solucao tem varios arquivos, em $(relativo "$origem"):"
+        echo
+        (cd "$origem" && find . -type f | sed 's|^\./|  |' | LC_ALL=C sort)
+        echo
+        echo "Para ler: rscode $(relativo "$origem")"
+        return 0
+    fi
+    for arq in "$origem"/*; do
+        echo "--- $(basename "$arq")"
+        cat "$arq"
+        echo
+    done
+}
+
+cmd_refazer() {
+    local copia
+    ler_id "${1:-}"
+    exigir_exercicio
+    [[ -d $ORIGINAIS/$ID ]] || erro "nao encontrei a copia original de $ID."
+    copia="$PROGRESSO/versoes/${ID//\//-}_$(date +%Y%m%d-%H%M%S)"
+    [[ -e $copia ]] && erro "aguarde um segundo e tente de novo."
+    mkdir -p "$copia"
+    # Troca o conteudo e mantem a pasta: o aluno pode estar dentro dela.
+    cp -a "${PASTA[$ID]}/." "$copia/" || erro "nao consegui guardar sua versao."
+    find "${PASTA[$ID]}" -mindepth 1 -delete
+    cp -a "$ORIGINAIS/$ID/." "${PASTA[$ID]}/"
+    echo "Sua versao foi guardada em $(relativo "$copia")"
+    echo "O exercicio $ID voltou ao inicio."
+    echo
+    passos "$ID"
+}
+
+cmd_ritmo() {
+    local mod pos=0 dados="" total=0 meta
+    meta=$(config meta 4)
+    for mod in "${!DIAS_MOD[@]}"; do
+        total=$((total + DIAS_MOD[$mod]))
+        dados+="${DIAS_MOD[$mod]} ${FEITOS_MOD[$mod]:-0} ${TOTAL_MOD[$mod]:-1}"$'\n'
+    done
+    printf '%s' "$dados" | LC_ALL=C awk -v total="$total" -v dias="${#DIAS[@]}" -v meta="$meta" '
+        { pos += $1 * $2 / $3 }
+        END {
+            esperado = dias * meta / 3.5
+            printf "RITMO DE ESTUDO\n\n"
+            printf "Meta diaria:              %d h\n", meta
+            printf "Dias estudados:           %d\n", dias
+            printf "Posicao no plano:         dia %.1f de %d\n", pos, total
+            if (dias == 0) {
+                printf "\nComece com: ./curso hoje\n"
+                exit
+            }
+            printf "Posicao esperada:         dia %.1f\n\n", esperado
+            if (pos > esperado + 1) print "Voce esta ADIANTADO em relacao ao plano."
+            else if (pos >= esperado - 1) print "Voce esta EM DIA com o plano."
+            else print "Voce esta um pouco ATRAS do plano. Continue de onde parou."
+            v = meta / 3.5
+            if (dias >= 3 && pos > 0) v = pos / dias
+            else print "(Previsao feita pela meta; ela melhora apos 3 dias de estudo.)"
+            r = (total - pos) / v
+            falta = (r == int(r)) ? r : int(r) + 1
+            s = falta / 5
+            sem = (s == int(s)) ? s : int(s) + 1
+            printf "Previsao de termino:      %d dias de estudo", falta
+            printf " (%d semanas, com 5 dias por semana)\n", sem
+        }'
+}
+
+cmd_meta() {
+    if [[ -z ${1:-} ]]; then
+        echo "Meta atual: $(config meta 4) h por dia"
+        return
+    fi
+    [[ $1 =~ ^[1-8]$ ]] || erro "informe um numero inteiro de horas, de 1 a 8."
+    salvar_config meta "$1"
+    echo "Meta definida: $1 h por dia"
+}
+
+cmd_editor() {
+    if [[ -z ${1:-} ]]; then
+        echo "Editor atual: $(escolher_editor || echo nenhum)"
+        return
+    fi
+    instalado "$1" || erro "'$1' nao esta instalado."
+    salvar_config editor "$1"
+    echo "Editor definido: $1"
+}
+
+cmd_nota() {
+    if [[ -z ${1:-} ]]; then
+        if [[ -f $PROGRESSO/anotacoes.txt ]]; then
+            ler_texto "$PROGRESSO/anotacoes.txt"
+        else
+            echo "Nenhuma anotacao ainda."
+        fi
+        return
+    fi
+    printf '%s  %s\n' "$(date '+%Y-%m-%d %H:%M')" "$*" >>"$PROGRESSO/anotacoes.txt"
+    echo "Anotacao guardada em progresso/anotacoes.txt"
+}
+
+# ----------------------------------------------------------------- inicio
+
+CMD=${1:-ajuda}
+[[ $# -gt 0 ]] && shift
+
+case $CMD in
+ajuda | -h | --help)
+    cmd_ajuda
+    exit
+    ;;
+hoje | proximo | abrir | feito | testar | dica | solucao | refazer | status | ritmo | meta | editor | nota) ;;
+*) erro "comando '$CMD' desconhecido. Veja: ./curso ajuda" ;;
+esac
+
+mkdir -p "$PROGRESSO" || erro "nao consigo gravar em $PROGRESSO"
+touch "$REGISTRO" || erro "nao consigo gravar em $REGISTRO"
+listar_itens
+guardar_originais
+ler_plano
+ler_registro
+"cmd_$CMD" "$@"

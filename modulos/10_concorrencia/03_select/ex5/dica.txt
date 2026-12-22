@@ -1,0 +1,3 @@
+Uma variável var prazo <-chan time.Time começa nil (caso desligado). Ao
+chegar o primeiro item, prazo = time.After(espera). Ao entregar, lote =
+nil e prazo = nil: o próximo lote usa memória nova.

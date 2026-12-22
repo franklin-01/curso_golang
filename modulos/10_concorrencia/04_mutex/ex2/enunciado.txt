@@ -1,0 +1,19 @@
+EXERCÍCIO 10/04/2 - MEDIDOR
+========================================================================
+
+Crie main.go na pasta ex2 com o tipo Medidor, que várias goroutines usam
+ao mesmo tempo, SEM mutex: use só sync/atomic e sync.Once.
+
+  NovoMedidor(aoComecar func()) *Medidor
+  (m *Medidor) Registrar(valor int64)      na primeira vez, chama antes
+                                           aoComecar, uma única vez
+  (m *Medidor) Quantos() int64
+  (m *Medidor) Soma() int64
+  (m *Medidor) Maior() int64               0 se não há nenhum. Os
+                                           valores nunca são negativos
+
+A main registra os números de 1 a 100, cada um em uma goroutine. O
+aoComecar mostra "comecou":
+
+  comecou
+  100 5050 100

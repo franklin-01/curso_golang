@@ -1,0 +1,16 @@
+EXERCÍCIO 13/04/3 - CONSERTE O SITE
+========================================================================
+
+REVISA: 12/02 (injeção), 13/02 (cookies), 13/03 (autorização), segurança
+
+O site da pasta ex3, em site.go, funciona: tem login, recados
+particulares, uma busca e arquivos para baixar. E tem 9 falhas de
+segurança. Encontre-as antes de executar o teste, com a aula ao lado, e
+anote cada uma: o que um atacante conseguiria?
+
+Depois, conserte site.go. O que funciona deve continuar funcionando, com
+os mesmos endereços e campos. Uma única rota pode mudar: a que não
+deveria ser um GET. Ela passa a ser POST, e os formulários da página já
+usam method="post" onde for preciso.
+
+Novo continua com os mesmos parâmetros.

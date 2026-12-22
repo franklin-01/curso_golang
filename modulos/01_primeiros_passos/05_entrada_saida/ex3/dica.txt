@@ -1,0 +1,3 @@
+A quantidade é int e o preço é float64: converta a quantidade antes de
+multiplicar. Para mostrar o resultado de uma comparação no Printf, use
+%t.

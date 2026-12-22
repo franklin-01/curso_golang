@@ -1,0 +1,3 @@
+Escreva primeiro os passos em um papel e teste: outra pessoa
+conseguiria fazer a tarefa só com eles? Depois, use um fmt.Println para
+cada linha. O número vem seguido de ponto e espaço.

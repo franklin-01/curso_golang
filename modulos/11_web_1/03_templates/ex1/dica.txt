@@ -1,0 +1,3 @@
+{{if .Pratos}}<ul>{{range .Pratos}}...{{end}}</ul>{{else}}...{{end}}.
+Dentro do range, o ponto é o prato: {{.Nome}}, {{.Preco}} e {{if
+.Vegetariano}}.

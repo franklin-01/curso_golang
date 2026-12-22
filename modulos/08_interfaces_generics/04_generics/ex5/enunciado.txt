@@ -1,0 +1,39 @@
+EXERCÍCIO 08/04/5 - DESAFIO: CACHE COM LIMITE
+========================================================================
+
+REVISA: 05/02 (ponteiros e listas ligadas), 06/03 (pacotes), generics
+
+Um CACHE guarda resultados que demoraram a ser obtidos. Como a memória
+tem limite, quando ele enche é preciso jogar algo fora. A regra mais
+comum é descartar o item usado há mais tempo (LRU, em inglês).
+
+O go.mod (module memoria) já existe na pasta ex5. Crie o pacote cache,
+em cache/cache.go, com:
+
+  Novo[K comparable, V any](limite int) *Cache[K, V]
+      um limite menor que 1 vale 1
+  (c *Cache[K, V]) Guardar(chave K, valor V)
+      se a chave existe, troca o valor; se está cheio, descarta o item
+      usado há mais tempo
+  (c *Cache[K, V]) Pegar(chave K) (V, bool)
+  (c *Cache[K, V]) Tamanho() int
+  (c *Cache[K, V]) AoDescartar(f func(K, V))
+      registra uma função chamada a cada descarte
+
+Tanto Guardar quanto Pegar contam como uso.
+
+E uma main.go que calcula quadrados, com um cache de limite 2. Para cada
+número da entrada, mostra se usou o cache:
+
+  3                 3: 9 (calculado)
+  4                 4: 16 (calculado)
+  3                 3: 9 (cache)
+  5                 descartado: 4
+                    5: 25 (calculado)
+  4                 descartado: 3
+                    4: 16 (calculado)
+
+Primeiro faça funcionar do jeito mais simples. Um slice com as chaves
+em ordem de uso é aceito. Se quiser ir além: com o pacote
+container/list, todas as operações ficam rápidas, qualquer que seja o
+tamanho.

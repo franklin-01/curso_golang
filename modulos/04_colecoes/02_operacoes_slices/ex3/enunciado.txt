@@ -1,0 +1,20 @@
+EXERCÍCIO 04/02/3 - LISTA DE CONVIDADOS
+========================================================================
+
+REVISA: 04/01 (append, range), 03/02 (ok)
+
+Crie main.go na pasta ex3 com:
+
+  adicionar(lista []string, nome string) ([]string, bool)
+      não aceita nomes repetidos: nesse caso, devolve a mesma lista e
+      false
+  remover(lista []string, nome string) ([]string, bool)
+      devolve uma lista NOVA, sem o nome, e true; se ele não estiver na
+      lista, devolve a mesma lista e false
+
+A main começa com uma lista vazia, adiciona Ana, Rui, Ana e Bia, nesta
+ordem, e remove Rui e Leo. Mostra:
+
+  Ana ja esta na lista
+  Leo nao esta na lista
+  Convidados: [Ana Bia]

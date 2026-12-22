@@ -1,0 +1,24 @@
+EXERCÍCIO 15/03/4 - A CÓPIA DE ONTEM
+========================================================================
+
+REVISA: 06/02 (erros), 07/05 (pastas e datas), 12/02 (SQL em Go)
+
+O go.mod (module copia) já existe na pasta ex4, com o SQLite. Crie o
+pacote copia:
+
+  Fazer(ctx context.Context, db *sql.DB, pasta string, agora time.Time)
+      (arquivo string, err error)
+        cria a pasta, se for preciso, e nela a cópia
+        AAAA-MM-DD_HHMMSS.db, com a hora em UTC, e a permissão 600. Só
+        aparece com esse nome quando está completa e conferida; uma
+        falha não deixa restos. Se o nome já existe, é um erro, e a
+        cópia antiga não muda
+
+  Conferir(ctx context.Context, arquivo string) error
+        abre só para leitura, e faz o PRAGMA integrity_check. Um arquivo
+        que não existe é um erro, e não é criado
+
+  Limpar(pasta string, manter int) (apagadas []string, err error)
+        deixa as manter cópias mais novas, pelo nome, e apaga as outras,
+        da mais antiga para a mais nova. Só mexe em arquivos com nomes
+        de cópia: nada mais da pasta é tocado. manter < 1 é um erro

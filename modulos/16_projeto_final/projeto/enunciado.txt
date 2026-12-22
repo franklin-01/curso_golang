@@ -1,0 +1,152 @@
+PROJETO 16 - CONTROLE FINANCEIRO
+========================================================================
+
+REVISA: o curso inteiro
+
+Para onde foi o dinheiro? O programa financas guarda o que cada pessoa
+ganha e gasta, mostra o resumo do mês, e avisa quando um limite foi
+passado. O go.mod (module exemplo.com/financas) já existe, com o SQLite
+e o bcrypt, e também os testes da etapa 1. O resto é com você.
+
+ETAPA 1: AS REGRAS
+------------------------------------------------------------------------
+
+O pacote livro não conhece nem o banco nem a web. Os testes já existem,
+em livro/livro_test.go, e são eles que dizem os detalhes:
+
+  LerValor(s string) (int64, error)     "1.234,56" vira 123456 centavos
+  Reais(centavos int64) string          "R$ 1.234,56" ou "-R$ 0,05"
+
+  type Lancamento struct      ID int64; Data time.Time; Descricao,
+                              Categoria string; Centavos int64
+                              (negativo é uma despesa)
+  (l Lancamento) Validar() (Lancamento, error)
+        devolve o lançamento arrumado, ou todos os erros juntos
+
+  type Mes string             "2026-03"
+  LerMes(s string) (Mes, error)
+  (m Mes) Inicio() time.Time       o dia 1, em UTC
+  (m Mes) Somar(meses int) Mes
+
+  type Gasto struct           Categoria string; Centavos, Limite int64
+  (g Gasto) Passou() bool     há um limite, e foi passado
+  type Resumo struct          Receitas, Despesas int64; Gastos []Gasto
+  (r Resumo) Saldo() int64
+  Resumir(lista []Lancamento, limites map[string]int64) Resumo
+
+  $ go test ./livro
+
+ETAPA 2: O BANCO E O TERMINAL
+------------------------------------------------------------------------
+
+O arquivo do banco vem de FINANCAS_BANCO. Os comandos:
+
+  ./financas conta NOME
+        cria uma conta. A senha é a primeira linha da entrada padrão. As
+        regras de nome e senha são as do projeto 13
+  ./financas importar NOME ARQUIVO.csv
+        mostra: novos: 3, repetidos: 1
+  ./financas exportar NOME AAAA-MM
+        o mesmo formato, do mais antigo para o mais novo
+  ./financas limite NOME CATEGORIA VALOR
+        quanto se quer gastar por mês; com 0, tira o limite
+  ./financas relatorio NOME AAAA-MM
+
+  ana, 2026-03
+  receitas: R$ 3.000,00
+  despesas: R$ 1.234,56
+  saldo: R$ 1.765,44
+  casa: R$ 1.000,00
+  mercado: R$ 234,56 de R$ 200,00 (passou)
+
+O formato dos arquivos, com ; entre os campos, como nas planilhas em
+português:
+
+  data;descricao;categoria;valor
+  2026-03-05;aluguel;casa;-1000,00
+  2026-03-06;"feira; frutas";mercado;-34,56
+
+  - a importação é tudo ou nada: uma linha errada, e nada é gravado. O
+    erro diz a linha;
+  - importar o mesmo arquivo de novo não repete nada. Mas duas linhas
+    iguais no MESMO arquivo são dois lançamentos: dois cafés no mesmo
+    dia existem. A regra: depois de importar, há no banco pelo menos
+    tantos iguais quantos há no arquivo;
+  - o arquivo pode começar com os bytes EF BB BF, que alguns programas
+    do Windows escrevem, e ter muitas linhas: 20 mil em menos de 10
+    segundos;
+  - os erros vão para o stderr, com Erro: na frente, e o código 1.
+
+ETAPA 3: AS PÁGINAS
+------------------------------------------------------------------------
+
+Sem comando, o programa é um servidor, em FINANCAS_ENDERECO, com padrão
+localhost:8080.
+
+  GET, POST /cadastro e /entrar, POST /sair      como no projeto 13
+  GET /              o mês atual, ou ?mes=AAAA-MM: os lançamentos, do
+                     mais novo para o mais antigo, os totais, os gastos
+                     por categoria (com um <progress> nas que têm
+                     limite), os links para o mês anterior e o seguinte,
+                     e os formulários. Mês inválido: 404. Sem login: 303
+                     para /entrar
+  POST /lancamentos  data, descricao, categoria, valor (sem sinal) e
+                     tipo (despesa ou receita). Certo: 303 para o mês da
+                     data. Errado: 422, com os erros, e os campos
+                     preenchidos
+  POST /lancamentos/{id}/apagar       303. De outra pessoa: 404, como se
+                     não existisse
+  POST /limites      categoria e valor. 303 ou 422
+  GET /exportar?mes=AAAA-MM      o CSV, como um arquivo para baixar
+  GET, POST /conta   trocar a senha: os campos atual e nova
+
+Todas as proteções do projeto 13 continuam valendo. Uma pessoa nunca vê
+nem muda nada de outra.
+
+ETAPA 4: A API
+------------------------------------------------------------------------
+
+Para outros programas. Em vez do cookie, cada pedido leva um token:
+
+  Authorization: Bearer fin_ABC...
+
+  POST /tokens           (página, com login) cria um token e o mostra,
+                         uma única vez: fin_ e o resultado de
+                         rand.Text(). No banco, só o hash
+  POST /tokens/apagar    (página) apaga todos os da pessoa. 303
+
+  GET /api/lancamentos?mes=2026-03     {"itens": [...]}
+  POST /api/lancamentos                201 e o lançamento, com o id
+  DELETE /api/lancamentos/{id}         204, ou 404
+  GET /api/resumo?mes=2026-03
+
+  {"id":1,"data":"2026-03-05","descricao":"aluguel","categoria":"casa",
+   "centavos":-100000}
+
+  {"receitas":300000,"despesas":123456,"saldo":176544,"gastos":[
+   {"categoria":"mercado","centavos":23456,"limite":20000}]}
+
+  - os erros são {"erro": "..."}: 401 sem um token bom, 400 para JSON
+    errado ou com campos desconhecidos, 422 para dados errados, 413 para
+    mais de 10 KB, 500 sem detalhes;
+  - o cookie não vale na API, e o token não vale nas páginas.
+
+ETAPA 5: A ENTREGA
+------------------------------------------------------------------------
+
+Tudo o que o projeto 15 tem, com o prefixo FINANCAS_: a configuração, os
+registros em JSON com o código do pedido, /vivo, /pronto, a espera e o
+encerramento, as cópias sozinhas, os comandos versao e copiar PASTA,
+construir.sh (dist/financas-VERSAO-linux-amd64 e arm64), a pasta
+implantacao e o leia.txt.
+
+  - pelo menos 45 testes, com 65% de cobertura nos pacotes livro, banco
+    e web;
+  - formatado, e aprovado pelo go vet.
+
+DEPOIS
+------------------------------------------------------------------------
+
+Ideias para a versão 2.0: contas a pagar com aviso, compras parceladas,
+metas de poupança, gráficos em SVG, uma família que divide as despesas,
+um segundo fator no login.

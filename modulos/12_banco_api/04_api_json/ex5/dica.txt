@@ -1,0 +1,5 @@
+Cada trabalho tem o seu ctx e cancel, criados a partir de um contexto do
+servidor. A fila é um canal com espaço; o select com default descobre se
+está cheia. Uma função concluir(t, resultado, err), com o mutex, decide
+o estado final, e não mexe em quem já foi cancelado. Encerrar: marque
+fechado e feche o canal, com o mesmo mutex que o POST usa.

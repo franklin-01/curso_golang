@@ -1,0 +1,54 @@
+PROJETO 09 - TESTES DO GERENCIADOR DE TAREFAS
+========================================================================
+
+REVISA: 07/projeto e todo o módulo 09
+
+Alguém continuou o seu gerenciador de tarefas e entregou o pacote lista
+sem nenhum teste. Os usuários reclamam de coisas estranhas. O seu
+trabalho é o de muita gente no dia a dia: entender um código que já
+existe, protegê-lo com testes e consertá-lo.
+
+O código está na pasta projeto (module exemplo.com/tarefas), no pacote
+lista. O programa main não faz parte deste projeto.
+
+O QUE O PACOTE DEVE FAZER
+------------------------------------------------------------------------
+
+  Carregar(arquivo) (*Lista, error)
+      arquivo inexistente: lista vazia, em que o primeiro ID é 1;
+      arquivo corrompido: erro
+  (l *Lista) Salvar(arquivo) error
+      grava primeiro em outro arquivo e depois troca; não deixa sobras
+  (l *Lista) Adicionar(texto, prioridade, vence) (int, error)
+      devolve o ID. Um ID NUNCA é reaproveitado, nem depois de remover a
+      última tarefa, salvar e carregar. Erros, que não mudam a lista:
+        texto vazio, ou só com espaços: ErrTexto
+        prioridade diferente de alta, media e baixa: ErrPrioridade
+        data inválida: ErrData. Vazia significa "sem data"
+  (l *Lista) Concluir(id) error
+      ErrNaoEncontrada; ou ErrJaConcluida, na segunda vez
+  (l *Lista) Remover(id) error
+      ErrNaoEncontrada
+  (l *Lista) Tarefas(todas bool) []Tarefa
+      uma CÓPIA: mudar o resultado não muda a lista. Pendentes antes das
+      concluídas; depois, por prioridade (alta, media, baixa); depois,
+      por ID. Com todas = false, só as pendentes. Nunca é nil
+  (t Tarefa) Atrasada(hoje time.Time) bool
+      true se está pendente e a data já passou. No próprio dia do
+      vencimento, ainda não está atrasada
+
+O QUE FAZER
+------------------------------------------------------------------------
+
+  1. Leia o código com calma, antes de mudar qualquer coisa.
+  2. Escreva os testes a partir da lista acima, e NÃO do que o código
+     faz. São pelo menos 20 casos com nome, em lista/lista_test.go e
+     lista/arquivo_test.go, no pacote lista_test.
+  3. Os testes vão revelar 5 defeitos. Corrija cada um com a menor
+     mudança possível, sem reescrever o pacote.
+  4. Anote em defeitos.txt cada defeito encontrado: o que acontecia, a
+     causa e o teste que o mostrou.
+  5. A cobertura do pacote lista deve chegar a 85%.
+
+O corretor põe os defeitos de volta, e mais alguns, para testar os seus
+testes.

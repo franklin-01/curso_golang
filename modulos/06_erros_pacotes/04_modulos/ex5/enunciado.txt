@@ -1,0 +1,41 @@
+EXERCÍCIO 06/04/5 - DESAFIO: FINANÇAS DA CASA
+========================================================================
+
+REVISA: módulos 04 e 05, todo o módulo 06
+
+Crie, na pasta ex5, o módulo exemplo.com/financas, com dois programas
+que usam o mesmo núcleo:
+
+  internal/lancamento/     tipo Lancamento e a leitura das linhas
+  internal/resumo/         as contas sobre uma lista de lançamentos
+  cmd/saldo/               mostra receitas, despesas e saldo
+  cmd/categorias/          mostra o gasto por categoria
+
+Os dois leem da entrada linhas no formato TIPO;CATEGORIA;CENTAVOS, em
+que TIPO é receita ou despesa. O arquivo dados.txt serve de exemplo:
+
+  $ go run ./cmd/saldo < dados.txt
+  Receitas: 500000
+  Despesas: 187050
+  Saldo: 312950
+  linha 4: tipo invalido: "doacao"
+  linha 6: valor invalido: "abc"
+
+  $ go run ./cmd/categorias < dados.txt
+  aluguel          120000  64%
+  mercado           67050  36%
+  linha 4: tipo invalido: "doacao"
+  linha 6: valor invalido: "abc"
+
+Regras:
+
+  - categorias: só despesas, da maior para a menor (empate em ordem
+    alfabética); nome com 14 posições, valor com 9, dois espaços e a
+    porcentagem sem casas decimais (%.0f);
+  - erros possíveis: formato invalido; tipo invalido: "x"; valor
+    invalido: "x" (não é inteiro ou não é maior que zero);
+  - um erro não interrompe a leitura: eles aparecem no fim, com o número
+    da linha;
+  - linhas em branco são ignoradas, mas contam;
+  - a leitura e as mensagens de erro existem em um lugar só. As duas
+    main não repetem essa lógica.

@@ -1,0 +1,3 @@
+sigla := strings.ToUpper(r.PathValue("sigla")). Leia o corpo em uma
+struct com um campo só, com a função ler da aula. Não se esqueça do
+mutex e dos return depois de falhar.

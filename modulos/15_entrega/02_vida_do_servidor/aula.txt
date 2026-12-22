@@ -1,0 +1,129 @@
+AULA 15/02 - A VIDA DE UM SERVIDOR
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Fazer um servidor que começa certo, diz como está, e para sem prejudicar
+ninguém.
+
+PARAR É NORMAL
+------------------------------------------------------------------------
+
+Um servidor é reiniciado a cada versão nova. Se cada troca corta os
+pedidos no meio, alguém paga duas vezes, ou não recebe a confirmação. No
+projeto do módulo 11, você usou o srv.Shutdown. Agora, a história toda:
+
+  1. chega o SIGTERM;
+  2. /pronto passa a responder 503, e quem distribui os pedidos para de
+     mandar novos. Espere alguns segundos, se houver mais de um
+     servidor;
+  3. srv.Shutdown(prazo): fecha a porta, e espera os pedidos em
+     andamento;
+  4. as tarefas de fundo terminam o que começaram;
+  5. o banco é fechado;
+  6. o programa sai com o código 0.
+
+O systemd manda o SIGTERM e espera 90 segundos. O Docker, 10. Depois vem
+o SIGKILL, e tudo é cortado. A soma dos seus prazos tem de caber nisso.
+
+SHUTDOWN EM DETALHE
+------------------------------------------------------------------------
+
+  prazo, cancel := context.WithTimeout(context.Background(),
+  20*time.Second) defer cancel()
+  if err := srv.Shutdown(prazo); err != nil {
+      srv.Close()       // passou do prazo: corta quem sobrou
+  }
+
+  - o contexto do prazo é novo. O que recebeu o sinal já está cancelado,
+    e o Shutdown desistiria na hora;
+  - o ListenAndServe devolve http.ErrServerClosed logo que o Shutdown
+    COMEÇA. Não saia do main por causa dele: espere o Shutdown terminar;
+  - ele não espera goroutines que você criou, só os pedidos.
+
+Para separar a abertura da porta do resto, use net.Listen:
+
+  l, err := net.Listen("tcp", "localhost:8080")   // a porta em uso
+                                                  falha
+  err = srv.Serve(l)                              // aqui
+
+Com "localhost:0", o Linux escolhe uma porta livre, e l.Addr() diz qual.
+É ótimo para testes.
+
+COMO VOCÊ ESTÁ?
+------------------------------------------------------------------------
+
+Dois endereços, para programas, e não para pessoas:
+
+  /vivo     o processo responde? Sempre 200, sem conferir nada. Se
+            falhar, reinicie
+  /pronto   pode receber visitantes? Confere o que é indispensável, como
+            o banco (db.PingContext), com um prazo curto. Se falhar, só
+            não mande pedidos
+
+Se o /vivo conferisse o banco, uma queda do banco reiniciaria todos os
+servidores, sem parar, e sem resolver nada.
+
+Não mostre detalhes dos erros: qualquer um pode abrir esses endereços.
+
+NÚMEROS
+------------------------------------------------------------------------
+
+Os registros contam o que houve com um pedido. As MÉTRICAS contam o que
+há com todos: quantos, quantos com erro, quanto demoram, quantos agora.
+O formato de texto do Prometheus é o mais aceito:
+
+  pedidos_total{rota="GET /livros/{id}",status="200"} 1234
+  pedidos_em_andamento 3
+
+O contador só sobe; quem lê calcula a diferença entre duas leituras. Use
+a rota, e nunca o caminho: cada /livros/7 viraria uma linha para sempre.
+
+Deixe as métricas fora do alcance dos visitantes.
+
+TAREFAS DE FUNDO
+------------------------------------------------------------------------
+
+Apagar sessões vencidas de hora em hora, mandar um e-mail depois da
+resposta: são goroutines que o Shutdown não conhece. Guarde-as em um
+WaitGroup, dê a elas um contexto que é cancelado no fim, e espere. Um
+panic em qualquer goroutine derruba o programa inteiro: nas suas, use
+recover também.
+
+O contexto do pedido (r.Context()) é cancelado assim que o handler
+termina. Para o que continua depois, use context.WithoutCancel(ctx), que
+mantém os valores.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/relogio. Em um terminal, execute-o. Em outro:
+
+  curl localhost:8080/lento & sleep 1; pkill relogio
+
+O curl recebe a resposta inteira, mesmo com o servidor já parando.
+
+  go build . && ./relogio
+
+(Com go run, o sinal vai para o go, e não para o seu programa.)
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  listen tcp 127.0.0.1:8080: bind: address already in use
+      Outro programa usa a porta; talvez a versão anterior do seu.
+
+  O programa sai antes de terminar os pedidos
+      O main terminou quando o ListenAndServe devolveu ErrServerClosed.
+
+  O Shutdown sempre leva o prazo todo
+      Algum pedido não termina: falta olhar o r.Context(), ou é uma
+      conexão que fica aberta (transmissão de eventos). Avise-as com
+      srv.RegisterOnShutdown.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 15/02
+  ./curso abrir 15/02/1

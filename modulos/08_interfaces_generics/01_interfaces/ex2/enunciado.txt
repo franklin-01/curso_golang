@@ -1,0 +1,19 @@
+EXERCÍCIO 08/01/2 - AVISAR TODO MUNDO
+========================================================================
+
+Crie main.go na pasta ex2 com:
+
+  type Avisador interface         Avisar(mensagem string) string
+  type Email struct               Endereco (string)
+  type SMS struct                 Numero (string)
+  avisarTodos(lista []Avisador, mensagem string) []string
+
+Avisar devolve o texto do que foi enviado:
+
+  Email para ana@x.com: Reuniao as 10h
+  SMS para 9999: Reuniao as
+
+O SMS só leva os 10 primeiros CARACTERES da mensagem (atenção aos
+acentos). avisarTodos devolve os textos, na ordem da lista.
+
+A main avisa os dois acima com "Reuniao as 10h" e mostra os resultados.

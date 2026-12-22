@@ -1,0 +1,3 @@
+Abra com: rscode apresentacao.txt
+Depois de digitar, salve com Ctrl+S.
+Confira com: cat apresentacao.txt

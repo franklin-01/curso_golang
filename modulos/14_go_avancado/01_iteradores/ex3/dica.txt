@@ -1,0 +1,4 @@
+Uma função recursiva que devolve bool: percorrer(n *no, yield) bool. Ela
+visita a esquerda, entrega o próprio nó, visita a direita, e devolve
+false assim que alguma dessas partes devolver false:
+return percorrer(n.esq) && yield(n.chave, n.valor) && percorrer(n.dir).

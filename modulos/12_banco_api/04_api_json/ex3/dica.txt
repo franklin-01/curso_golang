@@ -1,0 +1,4 @@
+Um tipo de entrada só, com três ponteiros: *string, *string e *[]string.
+No POST, aplique-o a um Contato vazio; no PATCH, a uma cópia do que
+existe. Depois valide a cópia, e só então grave. Os fones são um slice:
+clone-os ao guardar.

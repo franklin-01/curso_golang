@@ -1,0 +1,3 @@
+O código do erro de chave estrangeira é 787: ao criar um produto, quer
+dizer que a categoria não existe; ao apagar uma categoria, que há
+produtos. Traduza-o em cada método. A contagem é um LEFT JOIN.

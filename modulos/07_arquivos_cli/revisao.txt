@@ -1,0 +1,64 @@
+REVISÃO DO MÓDULO 07
+========================================================================
+
+Responda sem consultar as aulas. Depois confira.
+
+PERGUNTAS
+------------------------------------------------------------------------
+
+  1. Quando usar os.ReadFile e quando usar um Scanner sobre o arquivo?
+  2. O que acontece com o conteúdo antigo ao usar os.WriteFile?
+  3. Como saber se o erro foi "o arquivo não existe"?
+  4. Por que usar defer f.Close() só depois de conferir o erro?
+  5. Por que um campo com letra minúscula não aparece no JSON?
+  6. Por que o json.Unmarshal recebe um ponteiro?
+  7. O que há em os.Args[0]?
+  8. Para que servem as duas saídas, stdout e stderr?
+  9. O que o código de saída 0 significa?
+ 10. O que o os.Exit faz com os defer pendentes?
+ 11. Em "prog texto -n 3", o pacote flag reconhece o -n? Por quê?
+ 12. Por que usar filepath.Join em vez de juntar textos com "/"?
+ 13. O que "2006-01-02" significa em um formato de data?
+
+DESCUBRA O RESULTADO (sem executar)
+------------------------------------------------------------------------
+
+  type Item struct {
+      Nome  string `json:"nome"`
+      Preco int    `json:"preco,omitempty"`
+      nota  int
+  }
+
+  dados, _ := json.Marshal([]Item{{"cha", 0, 5}, {"cafe", 9, 7}})
+  fmt.Println(string(dados))
+
+EU CONSIGO...
+------------------------------------------------------------------------
+
+  [ ] gravar uma lista de structs e ler de volta
+  [ ] tratar um arquivo que ainda não existe
+  [ ] escrever um comando com opções e mensagem de uso
+  [ ] combinar o meu programa com outros, usando | e >
+  [ ] calcular quantos dias faltam para uma data
+
+RESPOSTAS
+------------------------------------------------------------------------
+
+  1. ReadFile para arquivos pequenos; Scanner para ler linha a linha,
+     sem carregar tudo na memória.
+  2. É apagado e substituído.
+  3. errors.Is(err, os.ErrNotExist).
+  4. Se a abertura falhou, não há arquivo para fechar.
+  5. O pacote json só enxerga campos exportados.
+  6. Para poder preencher a sua variável.
+  7. O nome do próprio programa.
+  8. stdout leva o resultado; stderr, os avisos. Assim, > e | recebem
+     só o resultado.
+  9. Que deu tudo certo.
+ 10. Nada: eles não são executados.
+ 11. Não. O flag para no primeiro argumento que não é uma opção.
+ 12. Ele cuida das barras repetidas e do separador de cada sistema.
+ 13. Ano, mês e dia, escritos com a data de referência do Go.
+
+  Resultado do programa:
+    [{"nome":"cha"},{"nome":"cafe","preco":9}]

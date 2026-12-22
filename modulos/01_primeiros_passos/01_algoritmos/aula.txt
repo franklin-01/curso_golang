@@ -1,0 +1,131 @@
+AULA 01/01 - ALGORITMOS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Pensar em um problema como uma sequência de passos e transformar os
+passos em um programa.
+
+O QUE É UM ALGORITMO
+------------------------------------------------------------------------
+
+ALGORITMO é uma lista de passos, em ordem, que resolve um problema. Uma
+receita de bolo é um algoritmo. O caminho até a padaria também.
+
+Um bom algoritmo:
+
+  - tem passos claros, que só podem ser entendidos de um jeito;
+  - está na ordem certa;
+  - termina.
+
+O computador é rápido, mas não adivinha nada. Ele faz exatamente o que
+foi escrito, na ordem em que foi escrito.
+
+DO PROBLEMA AO PROGRAMA
+------------------------------------------------------------------------
+
+Antes de escrever código, escreva os passos em português. Exemplo:
+mostrar o recibo de uma compra.
+
+  1. mostrar o título
+  2. mostrar cada produto
+  3. mostrar o total
+  4. agradecer
+
+Depois, transforme cada passo em instruções.
+
+COMENTÁRIOS
+------------------------------------------------------------------------
+
+Tudo o que vem depois de // é um COMENTÁRIO: o Go ignora. Serve para
+explicar o código a quem lê. É ótimo para anotar os passos:
+
+  func main() {
+      // 1. mostrar o titulo
+      fmt.Println("RECIBO")
+
+      // 2. mostrar cada produto
+      fmt.Println("Cafe")
+  }
+
+Um bom comentário diz o motivo ou o passo, e não repete o óbvio.
+
+PRINT E PRINTLN
+------------------------------------------------------------------------
+
+  fmt.Println    escreve e pula para a próxima linha
+  fmt.Print      escreve e continua na mesma linha
+
+  fmt.Print("bom ")
+  fmt.Print("dia")
+  fmt.Println("!")
+
+Mostra:
+
+  bom dia!
+
+O Println aceita várias coisas, separadas por vírgula, e põe um espaço
+entre elas:
+
+  fmt.Println("Total:", 25)
+
+Mostra:
+
+  Total: 25
+
+Um fmt.Println() vazio mostra uma linha em branco.
+
+CARACTERES ESPECIAIS
+------------------------------------------------------------------------
+
+Dentro do texto, a barra invertida (\) tem um papel especial:
+
+  \n    pula de linha
+  \t    avança até a próxima coluna (tabulação)
+  \"    uma aspa dentro do texto
+  \\    uma barra invertida
+
+  fmt.Println("Produto\tPreco")
+  fmt.Println("Cafe\t15")
+  fmt.Println("Ela disse \"oi\"")
+
+Mostra:
+
+  Produto Preco
+  Cafe    15
+  Ela disse "oi"
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo completo está em exemplos/recibo/main.go. Digite-o em uma
+pasta sua, execute e compare. Depois, troque dois passos de lugar e
+veja o que acontece.
+
+Para executar o exemplo pronto, na pasta do tópico:
+
+  $ cd modulos/01_primeiros_passos/01_algoritmos
+  $ go run ./exemplos/recibo
+
+O go run também aceita uma pasta, como aqui, em vez do nome do arquivo.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  As linhas aparecem grudadas
+      Você usou Print onde queria Println, ou faltou um \n.
+
+  unknown escape
+      Há uma \ seguida de uma letra que o Go não conhece. Para mostrar
+      uma barra, escreva \\.
+
+  O resultado está certo, mas na ordem errada
+      Isso o Go não avisa! É um ERRO DE LÓGICA. Leia o programa linha
+      por linha, como se você fosse o computador.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 01/01
+  ./curso abrir 01/01/1

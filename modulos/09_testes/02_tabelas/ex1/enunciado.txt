@@ -1,0 +1,13 @@
+EXERCÍCIO 09/02/1 - DA REPETIÇÃO À TABELA
+========================================================================
+
+A função Faixa, em imc.go, está certa. O arquivo imc_test.go tem três
+testes repetitivos. Troque-os por UM teste, TestFaixa, com uma tabela e
+t.Run. Mantenha os três casos e acrescente os limites que faltam:
+
+  abaixo de 18.5            "abaixo do peso"
+  de 18.5 a menos de 25     "normal"
+  de 25 a menos de 30       "sobrepeso"
+  30 ou mais                "obesidade"
+
+São pelo menos 7 casos.

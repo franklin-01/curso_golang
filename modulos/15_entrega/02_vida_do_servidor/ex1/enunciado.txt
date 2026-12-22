@@ -1,0 +1,20 @@
+EXERCÍCIO 15/02/1 - VIVO OU PRONTO?
+========================================================================
+
+Complete saude.go:
+
+  Nova(prazo time.Duration) *Saude
+  (s *Saude) Acrescentar(nome string, f func(context.Context) error)
+  (s *Saude) Encerrar()         daqui em diante, Pronto responde 503
+  (s *Saude) Vivo(w, r)         200 e "ok", sempre
+  (s *Saude) Pronto(w, r)       em JSON:
+
+  200  {"itens":{"banco":"ok","disco":"ok"},"pronto":true}
+  503  {"itens":{"banco":"falhou","disco":"ok"},"pronto":false}
+  503  {"itens":{},"pronto":false}       depois de Encerrar: não confere
+
+  - todas as conferências são feitas ao mesmo tempo, com um contexto que
+    vence no prazo. A resposta sai no prazo mesmo que uma delas ignore o
+    contexto e fique parada: essa falhou;
+  - a resposta não mostra o erro; ele vai para o slog;
+  - o cabeçalho Cache-Control é no-store.

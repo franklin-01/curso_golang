@@ -1,0 +1,14 @@
+EXERCÍCIO 08/03/2 - SOMA MISTURADA
+========================================================================
+
+Crie main.go na pasta ex2 com a função:
+
+  somar(valores []any) (float64, []any)
+
+Ela soma os int, os float64 e os textos que são números, como "2.5". O
+que não der para somar vai, na ordem, para o segundo retorno.
+
+A main usa os valores 10, 2.5, "7.5", "abc", true, nil e mostra:
+
+  Soma: 20
+  Ignorados: [abc true <nil>]

@@ -1,0 +1,3 @@
+O Deposito pode ter um map[string]int privado. O json não enxerga campos
+privados, mas você pode gravar o map diretamente:
+json.MarshalIndent(d.itens, "", "  "). As chaves saem em ordem.

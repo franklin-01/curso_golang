@@ -1,0 +1,3 @@
+Mova uma função de cada vez e execute go run . depois de cada mudança.
+Os nomes ganham maiúscula ao serem exportados. relatorio importa
+"turma/aluno"; aluno não importa ninguém do módulo.

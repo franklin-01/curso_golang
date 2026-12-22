@@ -1,0 +1,2 @@
+Criar e mudar têm a mesma forma: precos["pao"] = 9. A quantidade é
+len(precos).

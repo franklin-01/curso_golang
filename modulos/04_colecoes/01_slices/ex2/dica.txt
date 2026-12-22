@@ -1,0 +1,3 @@
+Em pares, comece com var lista []int e use append. Em dobrar, use o
+índice: numeros[i] = numeros[i] * 2. O Println já mostra o slice com
+colchetes.

@@ -1,0 +1,14 @@
+EXERCÍCIO 07/03/2 - SOMAR
+========================================================================
+
+Crie main.go na pasta ex2: um comando que soma todos os argumentos, que
+podem ter casas decimais.
+
+  $ ./somar 10 2.5 -1
+  11.5
+
+  Sem argumentos       Uso: somar NUMERO...           código 2
+  Número inválido      Erro: numero invalido: "abc"   código 1
+
+Em caso de erro, nada aparece na saída normal. Use o formato da aula:
+uma função com o trabalho, que devolve error, e a main curta.

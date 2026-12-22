@@ -1,0 +1,2 @@
+Teste: 5 itens de 2 em 2; 4 itens de 2 em 2 (sem página vazia no fim);
+lista vazia; tamanho 0. Para comparar, fmt.Sprint(resultado) basta.

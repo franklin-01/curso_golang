@@ -1,0 +1,3 @@
+fs := flag.NewFlagSet("somar", flag.ContinueOnError);
+fs.SetOutput(erros); if err := fs.Parse(args); err != nil { return 2 }.
+Nenhum fmt.Print, os.Stdin ou os.Exit pode sobrar em executar.

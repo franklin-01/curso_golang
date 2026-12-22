@@ -1,0 +1,182 @@
+AULA 12/02 - BANCO DE DADOS EM GO
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Usar o SQLite em um programa, com segurança.
+
+O DRIVER
+------------------------------------------------------------------------
+
+O pacote database/sql, da biblioteca padrão, serve para qualquer banco.
+Quem conhece cada banco é o DRIVER, um pacote à parte:
+
+  $ go mod init exemplo.com/contatos
+  $ go get modernc.org/sqlite
+
+  import (
+      "database/sql"
+      _ "modernc.org/sqlite"
+  )
+
+O _ importa o pacote só pelo efeito: ele se registra com o nome
+"sqlite". Este driver é escrito todo em Go, e não precisa do gcc.
+
+ABRIR
+------------------------------------------------------------------------
+
+  func Abrir(arquivo string) (*sql.DB, error) {
+      db, err := sql.Open("sqlite", "file:"+arquivo+
+          "?_pragma=foreign_keys(1)&_pragma=busy_timeout(5000)")
+      if err != nil {
+          return nil, err
+      }
+      if err := db.Ping(); err != nil {
+          db.Close()
+          return nil, err
+      }
+      return db, nil
+  }
+
+  foreign_keys(1)      liga as chaves estrangeiras em cada conexão
+  busy_timeout(5000)   se outro estiver gravando, espera até 5 segundos
+
+O sql.Open não abre nada ainda; o Ping, sim. O *sql.DB é um conjunto de
+conexões, que várias goroutines podem usar. Abra UM, no começo do
+programa, e passe-o adiante. Não abra um por pedido.
+
+GRAVAR: EXEC
+------------------------------------------------------------------------
+
+  r, err := db.Exec(
+      "INSERT INTO contatos (nome, email) VALUES (?, ?)", nome, email)
+  id, err := r.LastInsertId()
+
+  r, err := db.Exec("DELETE FROM contatos WHERE id = ?", id)
+  n, err := r.RowsAffected()        // 0: nao existia
+
+O PONTO DE INTERROGAÇÃO
+------------------------------------------------------------------------
+
+NUNCA monte o comando juntando textos:
+
+  "SELECT * FROM contatos WHERE nome = '" + nome + "'"       // NAO!
+
+Se o nome for x' OR '1'='1, a consulta devolve todos os contatos. É a
+INJEÇÃO DE SQL, um dos ataques mais antigos e mais comuns. Com o ?, o
+valor vai separado do comando, e nunca é entendido como SQL.
+
+O ? só serve para valores. Nomes de tabelas, de colunas e a direção da
+ordem precisam sair de uma lista sua:
+
+  ordens := map[string]string{"nome": "nome", "novo": "id DESC"}
+
+UMA LINHA: QUERYROW
+------------------------------------------------------------------------
+
+  var c Contato
+  err := db.QueryRow(
+      "SELECT id, nome, email FROM contatos WHERE id = ?", id,
+  ).Scan(&c.ID, &c.Nome, &c.Email)
+  if errors.Is(err, sql.ErrNoRows) {
+      return Contato{}, ErrNaoExiste
+  }
+
+O Scan copia as colunas, na ordem do SELECT. Por isso, escreva os nomes
+das colunas, em vez de *. Traduza sql.ErrNoRows para um erro seu: quem
+usa o pacote não precisa saber que há um banco.
+
+VÁRIAS LINHAS: QUERY
+------------------------------------------------------------------------
+
+  linhas, err := db.Query("SELECT id, nome FROM contatos ORDER BY nome")
+  if err != nil {
+      return nil, err
+  }
+  defer linhas.Close()               // devolve a conexao
+  var lista []Contato
+  for linhas.Next() {
+      var c Contato
+      if err := linhas.Scan(&c.ID, &c.Nome); err != nil {
+          return nil, err
+      }
+      lista = append(lista, c)
+  }
+  return lista, linhas.Err()         // o laco parou por um erro?
+
+Os quatro cuidados: o erro do Query, o Close, o erro do Scan e o Err.
+
+NULL
+------------------------------------------------------------------------
+
+Um NULL não cabe em um string. As opções:
+
+  - COALESCE(obs, '') no SELECT, se tanto faz;
+  - um ponteiro: var obs *string, e Scan(&obs) deixa nil;
+  - sql.Null[string]: tem V e Valid.
+
+Para gravar NULL, passe nil.
+
+DATAS
+------------------------------------------------------------------------
+
+Guarde como texto, sempre no mesmo fuso, e converta nas duas pontas:
+
+  t.UTC().Format(time.RFC3339)        // 2026-03-10T18:04:05Z
+  t, err := time.Parse(time.RFC3339, texto)
+
+O ERRO DO BANCO
+------------------------------------------------------------------------
+
+  import "modernc.org/sqlite"
+
+  var e *sqlite.Error
+  if errors.As(err, &e) && e.Code() == 2067 {
+      return ErrRepetido
+  }
+
+  2067   UNIQUE       1555   PRIMARY KEY     275   CHECK
+  787    chave estrangeira                   1299  NOT NULL
+
+Tente gravar e trate o erro. Consultar antes, para ver se já existe, não
+adianta: outro pedido pode gravar no meio.
+
+NOS TESTES
+------------------------------------------------------------------------
+
+  db, err := Abrir(filepath.Join(t.TempDir(), "teste.db"))
+  t.Cleanup(func() { db.Close() })
+
+Um banco novo para cada teste, em um arquivo temporário. É rápido, e
+testa o SQL de verdade.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/contatos. Depois de executar, abra o banco
+com sqlite3 contatos.db.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  sql: unknown driver "sqlite" (forgotten import?)
+      Falta o import com _.
+
+  no required module provides package modernc.org/sqlite
+      Falta o go get.
+
+  sql: expected 3 destination arguments in Scan, not 2
+      O número de colunas do SELECT é outro.
+
+  converting NULL to string is unsupported
+      Veja a seção NULL.
+
+  O programa para e não continua
+      Um Query sem Close prendeu a conexão.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 12/02
+  ./curso abrir 12/02/1

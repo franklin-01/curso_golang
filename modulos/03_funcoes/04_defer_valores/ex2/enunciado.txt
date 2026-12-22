@@ -1,0 +1,14 @@
+EXERCÍCIO 03/04/2 - APLICAR DUAS VEZES
+========================================================================
+
+Crie main.go na pasta ex2 com:
+
+  dobro(n int) int
+  duasVezes(n int, f func(int) int) int
+      aplica f a n e, depois, aplica f de novo ao resultado
+
+A main usa duasVezes com o número 5, primeiro com dobro e depois com
+uma função anônima que soma 3:
+
+  Dobro duas vezes: 20
+  Mais 3 duas vezes: 11

@@ -1,0 +1,3 @@
+Com fmt.Print("Titulo:\t") seguido de fmt.Println(titulo), não aparece
+espaço sobrando depois da tabulação. "Estrelas" é a nota convertida
+para int. O 176 do código pode ser escrito como texto: "-176".

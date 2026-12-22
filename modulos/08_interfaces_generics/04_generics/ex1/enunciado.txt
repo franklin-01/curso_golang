@@ -1,0 +1,14 @@
+EXERCÍCIO 08/04/1 - O MENOR DE TODOS
+========================================================================
+
+O programa tem duas funções iguais, menorInt e menorTexto. Troque as
+duas por uma só, genérica:
+
+  Menor[T cmp.Ordered](lista []T) (T, bool)
+
+O bool é false para uma lista vazia. A saída continua a mesma, com uma
+linha nova para []float64{2.5, 0.5}:
+
+  2 true
+  ana true
+  0.5 true

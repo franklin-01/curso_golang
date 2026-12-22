@@ -1,0 +1,13 @@
+EXERCÍCIO 10/03/1 - NÃO ESPERO MAIS
+========================================================================
+
+Complete a função comPrazo: ela executa f em uma goroutine e devolve o
+resultado. Se f demorar mais que o prazo, devolve "" e ErrPrazo.
+
+A main já está pronta. O resultado:
+
+  rapida <nil>
+   prazo esgotado
+
+Cuidado: depois de um prazo esgotado, a goroutine precisa conseguir
+terminar quando f acabar. O corretor confere se alguma ficou presa.

@@ -1,0 +1,15 @@
+EXERCÍCIO 15/01/2 - REGISTROS QUE GUARDAM SEGREDO
+========================================================================
+
+O go.mod (module registro) já existe na pasta ex2. Crie, do zero,
+registro.go, no pacote registro:
+
+  Novo(w io.Writer, formato, nivel string) (*slog.Logger, error)
+
+  - o formato é "texto" ou "json"; o nível, "debug", "info", "warn" ou
+    "error". Outra coisa é um erro;
+  - as horas aparecem sempre em UTC;
+  - o valor de campos com estes nomes vira [oculto], em qualquer grupo,
+    e com maiúsculas ou minúsculas: senha, token, chave, cookie e
+    authorization;
+  - erros continuam aparecendo com o seu texto.

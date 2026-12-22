@@ -1,0 +1,3 @@
+A poltrona fica assim: fmt.Println("Poltrona:", 12)
+Repare que não há espaço no fim do texto: o Println já põe um. Para
+compilar: go build -o bilhete main.go

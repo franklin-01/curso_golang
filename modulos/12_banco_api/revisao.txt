@@ -1,0 +1,61 @@
+REVISÃO DO MÓDULO 12
+========================================================================
+
+Responda sem consultar as aulas. Depois confira.
+
+PERGUNTAS
+------------------------------------------------------------------------
+
+  1. Para que servem PRIMARY KEY, UNIQUE, CHECK e REFERENCES?
+  2. Qual é a diferença entre WHERE e HAVING? E entre JOIN e LEFT JOIN?
+  3. Por que "= NULL" nunca funciona?
+  4. O que é uma injeção de SQL, e como evitá-la?
+  5. Quais são os cuidados depois de um db.Query?
+  6. O que Scan devolve quando não há linhas?
+  7. O que uma transação garante?
+  8. Por que o defer tx.Rollback() não atrapalha um Commit?
+  9. O que é uma migração? Por que não mudar uma que já foi usada?
+ 10. Que cabeçalho e que status acompanham um JSON recém-criado?
+ 11. Em um PATCH, por que os campos são ponteiros?
+ 12. O que todo cliente HTTP precisa ter?
+
+DESCUBRA O PROBLEMA
+------------------------------------------------------------------------
+
+  func Existe(db *sql.DB, email string) bool {
+      linhas, _ := db.Query(
+          "SELECT id FROM contatos WHERE email = '" + email + "'")
+      return linhas.Next()
+  }
+
+EU CONSIGO...
+------------------------------------------------------------------------
+
+  [ ] desenhar as tabelas de um problema simples
+  [ ] responder perguntas com JOIN e GROUP BY
+  [ ] gravar em duas tabelas de uma vez, ou em nenhuma
+  [ ] criar e testar uma API com banco
+
+RESPOSTAS
+------------------------------------------------------------------------
+
+  1. Identificar a linha; proibir repetição; exigir uma condição; exigir
+     que a linha da outra tabela exista.
+  2. WHERE filtra linhas antes de agrupar; HAVING filtra grupos. O LEFT
+     JOIN mantém as linhas da esquerda que não têm par.
+  3. NULL é desconhecido: comparar com ele dá NULL. Use IS NULL.
+  4. Um texto do visitante que vira parte do comando. Mande os valores
+     separados, com o ?.
+  5. Conferir o erro, defer Close, e conferir rows.Err() no fim.
+  6. sql.ErrNoRows.
+  7. Que tudo é gravado, ou nada, e que ninguém vê o meio do caminho.
+  8. Depois do Commit, ele não faz nada: devolve sql.ErrTxDone.
+  9. Uma mudança numerada nas tabelas. Os bancos que já passaram por ela
+     não passariam pela mudança.
+ 10. Content-Type: application/json; status 201, com Location.
+ 11. Para separar "não mandou" (nil) de "mandou vazio".
+ 12. Um prazo, a conferência do status e o Close do corpo.
+
+  Descubra o problema: são três. O email entra no comando (injeção); o
+  erro é ignorado, e linhas pode ser nil; e falta o Close, que prende a
+  conexão. Use QueryRow com ? e Scan.

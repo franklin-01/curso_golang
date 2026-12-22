@@ -1,0 +1,8 @@
+EXERCÍCIO 05/03/1 - RETÂNGULO
+========================================================================
+
+Transforme a função area em um método chamado Area e crie o método
+Perimetro. Ajuste a main para usar os dois:
+
+  Area: 12
+  Perimetro: 14

@@ -1,0 +1,13 @@
+EXERCÍCIO 07/04/1 - REPETIR
+========================================================================
+
+Complete o programa com a opção -n (int, padrão 1), que diz quantas
+vezes mostrar o texto, e a opção -maiusculas (bool):
+
+  $ ./repetir oi
+  oi
+  $ ./repetir -n 2 -maiusculas bom dia
+  BOM DIA
+  BOM DIA
+
+O texto são todos os argumentos que sobram, juntos por um espaço.

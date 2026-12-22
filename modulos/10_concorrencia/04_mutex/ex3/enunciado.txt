@@ -1,0 +1,25 @@
+EXERCÍCIO 10/04/3 - O BANCO
+========================================================================
+
+REVISA: 05/03 (métodos), 06/02 (sentinelas), operação inteira, travas
+
+Crie main.go na pasta ex3 com o tipo Banco, usado por muitas goroutines:
+
+  NovoBanco() *Banco
+  (b *Banco) Depositar(conta string, valor int) error
+  (b *Banco) Transferir(de, para string, valor int) error
+  (b *Banco) Saldo(conta string) int       0 se a conta não existe
+  (b *Banco) Total() int                   a soma de todas as contas
+
+  - valor menor que 1: ErrValor;
+  - Transferir sem saldo suficiente: ErrSaldo, sem mudar nada;
+  - transferir para a própria conta é permitido e não muda nada;
+  - em nenhum momento alguém pode ver um Total errado, com o dinheiro
+    fora de uma conta e ainda não na outra;
+  - ninguém fica com saldo negativo.
+
+A main deposita 1000 para ana e faz 100 transferências de 10, ao mesmo
+tempo, para rui. Depois, tenta mais uma:
+
+  ana: 0, rui: 1000, total: 1000
+  Erro: saldo insuficiente

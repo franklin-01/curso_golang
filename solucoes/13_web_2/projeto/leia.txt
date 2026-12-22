@@ -1,0 +1,19 @@
+Mural de recados, com contas
+
+Para compilar e executar:
+  go build -o mural .
+  ./mural -porta 8080 -banco mural.db
+
+Para dar poderes de administrador a uma conta que ja existe:
+  ./mural -banco mural.db -admin ana
+
+Para testar:
+  go test ./...
+
+Protecoes:
+  - senhas guardadas com bcrypt, e sessoes guardadas so pelo hash;
+  - espera depois de 5 senhas erradas do mesmo nome e IP;
+  - formularios de outros sites sao recusados (CSRF);
+  - cabecalhos de seguranca, e limite de 10 KB por pedido;
+  - so o autor e os administradores apagam um recado.
+Atras de um proxy com HTTPS, use tambem a opcao -https.

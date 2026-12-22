@@ -1,0 +1,3 @@
+Em ehPrimo, devolva false assim que achar um divisor: o return já
+encerra o laço e a função. Se o laço terminar, devolva true. Cuidado
+com 0, 1 e negativos, que não são primos.

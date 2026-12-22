@@ -1,0 +1,143 @@
+AULA 00/01 - O TERMINAL
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Andar pelas pastas, ler arquivos e guardar resultados usando só o
+teclado.
+
+O QUE É O TERMINAL
+------------------------------------------------------------------------
+
+O terminal é uma janela onde você digita ordens e o computador
+responde com texto. Cada ordem se chama COMANDO. Você digita o comando
+e aperta Enter.
+
+Antes do lugar onde você digita, aparece algo como:
+
+  ana@computador:~$
+
+É o PROMPT: o aviso de que o terminal está esperando. Nas aulas, o
+sinal $ no começo da linha representa o prompt. Não digite o $.
+
+PASTAS E CAMINHOS
+------------------------------------------------------------------------
+
+Os arquivos ficam em pastas (também chamadas de diretórios). Uma pasta
+pode ter outras dentro. O endereço de um arquivo é o CAMINHO:
+
+  /home/ana/curso_golang/LEIAME.txt
+
+Alguns endereços têm nomes curtos:
+
+  /     a raiz, onde tudo começa
+  ~     a sua pasta pessoal (por exemplo, /home/ana)
+  .     a pasta em que você está
+  ..    a pasta de cima
+
+Um caminho que começa com / é ABSOLUTO: funciona de qualquer lugar.
+Os outros são RELATIVOS: partem da pasta em que você está.
+
+O Linux diferencia maiúsculas de minúsculas. Aula.txt e aula.txt são
+arquivos diferentes.
+
+ONDE ESTOU, O QUE HÁ AQUI, IR PARA LÁ
+------------------------------------------------------------------------
+
+  $ pwd                mostra a pasta atual
+  $ ls                 lista o que há na pasta
+  $ ls -a              lista tudo, inclusive os ocultos
+  $ ls modulos         lista outra pasta, sem sair da atual
+  $ cd modulos         entra na pasta modulos
+  $ cd ..              volta uma pasta
+  $ cd ~               vai para a sua pasta pessoal
+
+Um arquivo é OCULTO quando o nome começa com ponto, como .segredo.txt.
+O ls comum não mostra esses arquivos; o ls -a mostra.
+
+O -a é uma OPÇÃO: um ajuste no jeito de o comando trabalhar.
+
+LER ARQUIVOS
+------------------------------------------------------------------------
+
+  $ cat LEIAME.txt     mostra o arquivo inteiro
+  $ less LEIAME.txt    mostra aos poucos (setas andam, q sai)
+
+GUARDAR O RESULTADO EM UM ARQUIVO
+------------------------------------------------------------------------
+
+O comando echo repete um texto:
+
+  $ echo bom dia
+  bom dia
+
+O sinal > manda o resultado para um arquivo, em vez da tela:
+
+  $ echo bom dia > recado.txt
+  $ cat recado.txt
+  bom dia
+
+Atenção: > APAGA o que havia no arquivo. Para acrescentar no fim, use
+dois sinais:
+
+  $ echo ate logo >> recado.txt
+  $ cat recado.txt
+  bom dia
+  ate logo
+
+Isso funciona com qualquer comando:
+
+  $ ls > lista.txt
+
+ATALHOS QUE POUPAM TEMPO
+------------------------------------------------------------------------
+
+  Tab            completa o nome que você começou a digitar
+  seta p/ cima   traz de volta o comando anterior
+  Ctrl+C         interrompe o comando que está rodando
+  Ctrl+L         limpa a tela
+
+Use o Tab sempre: ele evita erros de digitação.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+Comece na pasta principal do curso:
+
+  $ pwd
+  $ ls
+  $ cd modulos
+  $ ls
+  $ cd 00_preparacao/01_terminal
+  $ pwd
+  $ ls
+  $ cd ../../..
+  $ pwd
+
+O último pwd deve mostrar a pasta principal de novo.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  "comando não encontrado"
+      O nome do comando foi digitado errado. Confira letra por letra.
+
+  "Arquivo ou diretório inexistente"
+      O caminho está errado, ou você não está na pasta que imagina.
+      Use pwd e ls para se localizar.
+
+  Nada aparece depois de um comando
+      Em geral é bom sinal. Muitos comandos só falam quando algo dá
+      errado.
+
+As mensagens podem aparecer em inglês: "command not found" e
+"No such file or directory".
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+Na pasta principal do curso:
+
+  ./curso feito 00/01
+  ./curso abrir 00/01/1

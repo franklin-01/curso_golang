@@ -1,0 +1,2 @@
+Uma função para cada página e uma linha mux.HandleFunc para cada uma. O
+caminho exato da página inicial é "/{$}".

@@ -1,0 +1,41 @@
+REVISÃO DO MÓDULO 00
+========================================================================
+
+Responda sem consultar as aulas. Depois confira.
+
+PERGUNTAS
+------------------------------------------------------------------------
+
+  1. Qual comando mostra a pasta em que você está?
+  2. Qual é a diferença entre > e >> ?
+  3. Como listar também os arquivos ocultos?
+  4. O que significam os caminhos . e .. ?
+  5. O que o mv faz, além de mover?
+  6. Por que é preciso cuidado com o rm?
+  7. Como abrir a pasta atual no RSCode?
+  8. Qual é a diferença entre go run e go build?
+  9. Em "main.go:6:14: ...", o que são o 6 e o 14?
+ 10. Para que serve o gofmt?
+
+EU CONSIGO...
+------------------------------------------------------------------------
+
+  [ ] andar pelas pastas sem me perder
+  [ ] criar uma pasta e um arquivo de texto pelo terminal
+  [ ] escrever o programa "Ola, mundo!" sem olhar a aula
+  [ ] consertar um programa lendo a mensagem de erro
+
+RESPOSTAS
+------------------------------------------------------------------------
+
+  1. pwd
+  2. > apaga o conteúdo anterior; >> acrescenta no fim.
+  3. ls -a
+  4. . é a pasta atual; .. é a pasta de cima.
+  5. Renomeia arquivos e pastas.
+  6. Porque não há lixeira: o que foi apagado não volta.
+  7. rscode .
+  8. go run compila e executa de uma vez; go build cria um arquivo
+     executável, que pode ser usado depois.
+  9. A linha e a coluna do erro.
+ 10. Para deixar o código no formato padrão do Go.

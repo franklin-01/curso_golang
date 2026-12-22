@@ -1,0 +1,3 @@
+Em separar, uma goroutine extra espera os trabalhadores com wg.Wait() e
+então fecha a saída. O map é usado por uma goroutine só, a que chama
+contar. Pontuação: strings.Trim(p, ".,;:!?").

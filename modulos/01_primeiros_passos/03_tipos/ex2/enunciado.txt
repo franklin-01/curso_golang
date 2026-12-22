@@ -1,0 +1,17 @@
+EXERCÍCIO 01/03/2 - DETETIVE DE TIPOS
+========================================================================
+
+Crie na pasta ex2 um programa com quatro variáveis, todas criadas com
+:= e com os valores que você quiser:
+
+  - cidade (texto)
+  - habitantes (número inteiro)
+  - temperatura (número com casas decimais)
+  - chovendo (verdadeiro ou falso)
+
+O programa deve mostrar só o TIPO de cada uma, usando %T:
+
+  string
+  int
+  float64
+  bool

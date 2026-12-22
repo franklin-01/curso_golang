@@ -1,0 +1,19 @@
+EXERCÍCIO 06/01/3 - ERRO COM ENDEREÇO
+========================================================================
+
+REVISA: 04/05 (Split, linhas), 05/01 (structs), acrescentar contexto
+
+Crie main.go na pasta ex3 com:
+
+  type Produto struct                    Nome (string), Preco (float64)
+  lerProduto(linha string) (Produto, error)
+      a linha tem o formato nome;preco. Erros:
+        formato invalido
+        nome vazio
+        preco invalido: "x"              não é número, ou é negativo
+  lerLista(linhas []string) ([]Produto, error)
+      para no PRIMEIRO erro e devolve nil e o erro com o número da
+      linha, a partir de 1:   linha 2: preco invalido: "x"
+
+A main lê todas as linhas da entrada. Se deu certo, mostra
+"Produtos: N"; senão, "Erro: " e a mensagem.

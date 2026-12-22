@@ -1,0 +1,22 @@
+MÓDULO 02 - DECISÃO E REPETIÇÃO
+========================================================================
+
+Duração: 4 dias de estudo.
+
+Ao terminar, você será capaz de:
+
+  - fazer o programa escolher entre caminhos diferentes;
+  - repetir instruções sem copiar código;
+  - combinar decisões e repetições;
+  - encontrar e corrigir erros, inclusive os que o Go não aponta.
+
+Tópicos:
+
+  01  Decisão com if
+  02  Decisão com switch
+  03  Repetição com for
+  04  Controle de laços
+  05  Caça aos erros
+  Projeto: jogo de adivinhação
+
+Você vai usar as comparações e os operadores do módulo 01 o tempo todo.

@@ -1,0 +1,2 @@
+WHERE categoria = 'alimento' ORDER BY preco. No 2, LIKE 'can%'. No 3,
+ORDER BY ... DESC e LIMIT 3. No 5, COUNT(*), MIN(preco), MAX(preco).

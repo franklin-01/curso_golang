@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head><meta charset="utf-8"><title>Inscritos</title></head>
+<body>
+  <h1>Inscritos</h1>
+  <ul>
+    {{range .}}
+    <li>{{.Nome}} ({{.Idade}} anos): {{.Temas}}</li>
+    {{else}}
+    <li>Ninguem ainda.</li>
+    {{end}}
+  </ul>
+</body>
+</html>

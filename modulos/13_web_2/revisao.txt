@@ -1,0 +1,67 @@
+REVISÃO DO MÓDULO 13
+========================================================================
+
+Responda sem consultar as aulas. Depois confira.
+
+PERGUNTAS
+------------------------------------------------------------------------
+
+  1. Qual é o tipo de um middleware?
+  2. Em A(B(h)), quem vê o pedido primeiro? E a resposta?
+  3. Como um middleware descobre o status que o handler mandou?
+  4. Para que servem HttpOnly, Secure e SameSite?
+  5. O que vai no cookie de uma sessão, e o que fica no servidor?
+  6. Por que guardar uma senha com bcrypt, e não com SHA-256?
+  7. Por que responder o mesmo erro para "usuário não existe" e "senha
+     errada"?
+  8. Por que criar uma sessão nova no momento do login?
+  9. Qual é a diferença entre autenticação e autorização?
+ 10. O que é CSRF, e o que protege contra ele?
+ 11. O que é um redirecionamento aberto?
+ 12. Por que o nome de um arquivo enviado não pode virar um caminho?
+
+DESCUBRA O PROBLEMA
+------------------------------------------------------------------------
+
+  func (s *site) verNota(w http.ResponseWriter, r *http.Request) {
+      if s.usuario(r) == "" {
+          http.Redirect(w, r, "/entrar", http.StatusSeeOther)
+      }
+      nota, err := s.notas.Ver(r.PathValue("id"))
+      ...
+      fmt.Fprintf(w, "<h1>%s</h1>", nota.Titulo)
+  }
+
+EU CONSIGO...
+------------------------------------------------------------------------
+
+  [ ] registrar todos os pedidos sem mexer nos handlers
+  [ ] criar uma sessão, usá-la e encerrá-la
+  [ ] fazer o cadastro, a entrada e a saída de usuários
+  [ ] impedir que um usuário veja os dados de outro
+  [ ] listar as proteções que toda aplicação minha precisa ter
+
+RESPOSTAS
+------------------------------------------------------------------------
+
+  1. func(http.Handler) http.Handler.
+  2. A vê o pedido primeiro; a resposta passa por B antes de A.
+  3. Passando adiante um ResponseWriter próprio, que anota o que recebe.
+  4. HttpOnly: o JavaScript não lê. Secure: só vai por HTTPS. SameSite:
+     não vai em pedidos que partem de outros sites.
+  5. No cookie, só um código sorteado. Os dados ficam no servidor.
+  6. O bcrypt é lento de propósito e tem um sal em cada senha: testar
+     bilhões de senhas fica inviável.
+  7. Para não contar a um curioso quais contas existem.
+  8. Para que um código que alguém já conhecia não passe a valer.
+  9. Saber quem é; decidir o que essa pessoa pode fazer.
+ 10. Outro site faz o navegador da vítima mandar um pedido com os
+     cookies dela. SameSite e http.CrossOriginProtection.
+ 11. Um endereço do seu site que leva a qualquer outro, escolhido por
+     quem montou o link. Serve para enganar pessoas.
+ 12. Um nome como ../../x sairia da pasta. E dois arquivos podem ter o
+     mesmo nome.
+
+  Descubra o problema: são três. Falta um return depois do Redirect, e a
+  nota é mostrada mesmo assim; qualquer usuário vê as notas dos outros;
+  e o título entra no HTML sem proteção (XSS).

@@ -1,0 +1,15 @@
+EXERCÍCIO 00/04/3 - PLACA FORMATADA
+========================================================================
+
+REVISA: ordem das instruções, gofmt
+
+O programa da pasta ex3 funciona, mas está mal formatado e com as
+linhas fora de ordem. Corrija a ordem para que ele mostre:
+
+  +------------+
+  |  SILENCIO  |
+  |  Gopher    |
+  |  estudando |
+  +------------+
+
+Depois, deixe o código no formato padrão com o gofmt.

@@ -1,0 +1,2 @@
+Guarde a média em uma variável m e use uma função anônima que a
+enxerga: filtrar(lista, func(t float64) bool { return t > m }).

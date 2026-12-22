@@ -1,0 +1,12 @@
+EXERCÍCIO 11/01/2 - CADA RESPOSTA NO SEU LUGAR
+========================================================================
+
+Crie main.go na pasta ex2, com a função rotas() http.Handler e a main
+que atende em localhost:8080:
+
+  /dados       status 200, Content-Type application/json e o corpo
+               {"curso": "Go"}
+  /pedido      status 201 e o corpo: pedido criado
+  /antigo      redireciona para /dados, com o status 301
+  /cofre       status 403 e o corpo: acesso proibido
+  o resto      status 404 e o corpo: pagina nao encontrada

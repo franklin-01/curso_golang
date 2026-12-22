@@ -1,0 +1,21 @@
+EXERCÍCIO 03/04/4 - SOMAR SÓ O QUE INTERESSA
+========================================================================
+
+REVISA: 01/04 (resto), 02/02 (switch), 02/03 (acumulador), 03/01
+
+Crie main.go na pasta ex4 com:
+
+  somarSe(limite int, condicao func(int) bool) int
+      soma os números de 1 até limite que atendem à condição
+  ehPar(n int) bool
+  multiploDe(m int) func(int) bool
+      devolve uma função que diz se um número é múltiplo de m
+
+A main lê um limite e um filtro (par, impar, tres ou todos), escolhe a
+função com um switch e chama somarSe em um lugar só:
+
+  Limite: 10
+  Filtro: tres
+  Soma: 18
+
+Para outro filtro, mostre: Filtro invalido

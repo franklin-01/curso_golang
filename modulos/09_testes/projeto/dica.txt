@@ -1,0 +1,5 @@
+Funções auxiliares deixam os testes curtos: nova(t), que carrega de uma
+pasta vazia, e ids(tarefas), que devolve []int. Teste a ordenação
+adicionando as tarefas na ordem errada. Desconfie de: o que acontece
+depois de remover o ÚLTIMO ID e recarregar; a data de hoje; mudar o
+slice devolvido; as concluídas no fim.

@@ -1,0 +1,4 @@
+email TEXT NOT NULL UNIQUE COLLATE NOCASE ignora as maiúsculas.
+RowsAffected igual a 0 quer dizer que o id não existe. Uma função
+traduzir(err) error, que troca o código 2067 por ErrRepetido, serve para
+os dois métodos.

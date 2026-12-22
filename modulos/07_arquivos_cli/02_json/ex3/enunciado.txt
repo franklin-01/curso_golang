@@ -1,0 +1,21 @@
+EXERCÍCIO 07/02/3 - SALVAR E CARREGAR
+========================================================================
+
+REVISA: 07/01 (ErrNotExist), 06/02 (%w), MarshalIndent, Unmarshal
+
+Crie main.go na pasta ex3 com:
+
+  type Meta struct                    Texto (string), Feita (bool), com
+                                      as chaves "texto" e "feita"
+  salvar(arquivo string, metas []Meta) error
+      com recuo de 2 espaços; uma lista vazia ou nil grava []
+  carregar(arquivo string) ([]Meta, error)
+      arquivo inexistente: lista vazia, sem erro; JSON errado: um erro
+      que começa com "ler ARQUIVO: " e embrulha o original
+
+A main carrega metas.json, acrescenta cada linha da entrada como uma
+meta não feita, salva e mostra todas:
+
+  Metas: 2
+  [ ] correr
+  [ ] ler

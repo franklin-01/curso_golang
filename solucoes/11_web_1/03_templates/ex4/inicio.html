@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head><meta charset="utf-8"><title>Boletim</title></head>
+<body>
+  <h1>Boletim</h1>
+  <table>
+    {{range .}}
+    <tr class="{{.Situacao}}">
+      <td><a href="/alunos/{{.Nome}}">{{.Nome}}</a></td>
+      <td>{{printf "%.1f" .Media}}</td>
+    </tr>
+    {{end}}
+  </table>
+</body>
+</html>

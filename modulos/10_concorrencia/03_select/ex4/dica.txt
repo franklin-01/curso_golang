@@ -1,0 +1,3 @@
+Enquanto a != nil || b != nil: receba de a, de b ou de parar. Se ok for
+false, faça a = nil. O ENVIO para a saída também precisa de um select
+com o parar, ou a goroutine pode ficar presa nele.

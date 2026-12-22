@@ -1,0 +1,2 @@
+Em lerLista: return nil, fmt.Errorf("linha %d: %v", i+1, err). Assim,
+lerProduto não precisa saber em que linha está.

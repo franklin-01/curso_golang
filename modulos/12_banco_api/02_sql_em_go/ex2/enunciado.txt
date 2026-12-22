@@ -1,0 +1,22 @@
+EXERCÍCIO 12/02/2 - O CADERNO DE CONTATOS
+========================================================================
+
+O go.mod (module contatos) já existe na pasta ex2. Crie contatos.go, no
+pacote contatos, do zero. Use um tipo que esconde o banco:
+
+  type Contato struct    ID int64; Nome, Email string
+  ErrNaoExiste           "contato nao existe"
+  ErrRepetido            "email ja cadastrado"
+
+  Abrir(arquivo string) (*Caderno, error)      cria a tabela
+  (c *Caderno) Fechar() error
+  (c *Caderno) Incluir(nome, email string) (Contato, error)
+  (c *Caderno) Buscar(id int64) (Contato, error)
+  (c *Caderno) Mudar(ct Contato) error          pelo ID
+  (c *Caderno) Apagar(id int64) error
+
+  - um email só pode aparecer uma vez, sem diferenciar maiúsculas. O
+    banco garante isso, e não uma consulta antes;
+  - Buscar, Mudar e Apagar devolvem ErrNaoExiste quando for o caso;
+  - Incluir e Mudar podem devolver ErrRepetido;
+  - os dados continuam lá depois de fechar e abrir de novo.

@@ -1,0 +1,81 @@
+PROJETO 13 - LOGIN NA APLICAÇÃO
+========================================================================
+
+REVISA: 11/projeto (mural), 12/projeto (banco), módulo 13
+
+O mural de recados do módulo 11 ganha usuários. Comece por uma cópia
+daquele projeto, troque o JSON pelo SQLite, e use o que você escreveu
+nos exercícios deste módulo. O go.mod (module exemplo.com/mural) já
+existe.
+
+A ORGANIZAÇÃO
+------------------------------------------------------------------------
+
+  main.go      opções, servidor e encerramento
+  mural/       os recados: tipos e regras
+  contas/      as contas: regras, senhas
+  banco/       o SQLite, com migrações: contas, recados e sessões
+  web/         as páginas, as sessões e as proteções
+  leia.txt, e os seus testes em cada pacote
+
+O corretor usa o programa pronto: dentro dos pacotes, você decide.
+
+AS PÁGINAS
+------------------------------------------------------------------------
+
+  GET /                 os recados, como no projeto 11, com a busca e as
+                        páginas de 5. Quem não entrou vê os links Entrar
+                        e Cadastrar; quem entrou, o formulário, o
+                        próprio nome e o botão Sair. O botão Apagar só
+                        aparece em recados que a pessoa pode apagar
+  GET, POST /cadastro   os campos nome e senha. Certo: já entra, e 303
+                        para /. Errado: 422, com a mensagem, e o nome
+                        preenchido
+  GET, POST /entrar     o mesmo. Errado: 422 e "nome ou senha errados"
+  POST /sair            303 para /
+  POST /recados         o campo texto; o autor é quem entrou. 303, ou
+                        422 com o erro. Sem login: 303 para /entrar
+  POST /recados/{id}/apagar
+                        para o autor e para administradores: 303.
+                        Outros: 403. Não existe: 404. Sem login:
+                        303 para /entrar
+  POST /senha           os campos atual e nova: 303 para /, e as OUTRAS
+                        sessões da pessoa são encerradas. Errado: 422
+
+  - o nome tem de 3 a 20 letras de a a z, algarismos ou _; a senha, pelo
+    menos 10 caracteres e até 72 bytes. Nome em uso: 422;
+  - o texto tem de 1 a 300 caracteres, como no projeto 11.
+
+A SEGURANÇA
+------------------------------------------------------------------------
+
+  - senhas com bcrypt; códigos de sessão sorteados, com só o hash no
+    banco. As sessões continuam valendo depois de reiniciar o programa,
+    e vencem com 7 dias sem uso;
+  - o cookie com HttpOnly, SameSite Lax e, com a opção -https, Secure;
+  - depois de 5 senhas erradas seguidas para o mesmo nome, do mesmo IP:
+    429, com Retry-After, por pelo menos 1 minuto, mesmo com a senha
+    certa;
+  - os cabeçalhos do exercício 13/04/1, e 403 para formulários de outros
+    sites;
+  - corpo com mais de 10 KB: 413. Um panic ou um erro do banco: 500 e
+    "erro interno", sem detalhes.
+
+O PROGRAMA
+------------------------------------------------------------------------
+
+  $ ./mural -porta 8080 -banco mural.db
+  $ ./mural -banco mural.db -admin ana
+  ana agora administra o mural
+
+O segundo comando só muda o banco, e termina. Conta desconhecida: Erro:,
+no stderr, e código 1. O primeiro encerra com cuidado, com Ctrl+C ou
+SIGTERM, com o código 0.
+
+ENTREGA
+------------------------------------------------------------------------
+
+  - pelo menos 20 testes, com cobertura de 65% nos pacotes mural,
+    contas, banco e web;
+  - formatado e aprovado pelo go vet; leia.txt explica como executar,
+    como testar e quais são as proteções.

@@ -1,0 +1,15 @@
+EXERCÍCIO 12/05/1 - A CAMADA DO BANCO
+========================================================================
+
+A API de receitas da pasta ex1 está pronta em api.go: as rotas, a
+validação e os status. Falta quem grava. Complete os métodos em
+banco.go:
+
+  Criar    grava e devolve a receita com o ID. ErrRepetida, se já há uma
+           com o mesmo nome
+  Ver      ErrNaoExiste
+  Listar   as que levam até maximo minutos, das mais rápidas para as
+           mais demoradas e, no empate, por nome. Com maximo 0, todas
+  Apagar   ErrNaoExiste
+
+Todos recebem o contexto e o passam para o banco. Não altere api.go.

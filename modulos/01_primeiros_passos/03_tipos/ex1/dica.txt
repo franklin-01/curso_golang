@@ -1,0 +1,2 @@
+Olhe o valor depois do = . Tem aspas? É texto. Tem ponto? É float64. É
+true ou false? É bool. Senão, é int.

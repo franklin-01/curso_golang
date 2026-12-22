@@ -1,0 +1,45 @@
+EXERCÍCIO 15/03/5 - DESAFIO: PUBLICAR, E PODER VOLTAR
+========================================================================
+
+REVISA: 06/02 (erros), 07/05 (pastas), módulo 09, 10/05 (contexto),
+        15/02/1 (/pronto)
+
+O go.mod (module publicar) já existe na pasta ex5. Crie publicar.go, no
+pacote publicar:
+
+  type Publicador struct
+      Pasta     string        com versoes/ e o link atual, como na aula
+      Reiniciar func(ctx context.Context) error
+      Pronto    func(ctx context.Context) error     nil se está no ar
+      Tentativas int          quantas vezes chamar Pronto, antes de
+                              desistir
+      Espera    time.Duration entre duas tentativas
+
+  (p Publicador) Publicar(ctx context.Context, versao, executavel
+  string)
+      error
+  (p Publicador) Atual() (string, error)       a versão do link; "" se
+                                               ainda não há nenhuma
+  (p Publicador) Voltar(ctx context.Context) error
+        volta para a versão que estava no ar antes da atual
+
+Publicar:
+
+  1. confere o nome da versão: letras sem acento, algarismos, . e -, sem
+     começar com ponto. Uma versão que já existe na pasta é um erro;
+  2. copia o executável para versoes/VERSAO/ com o mesmo nome de arquivo
+     e a permissão 755. Uma cópia incompleta nunca fica em
+     versoes/VERSAO;
+  3. troca o link atual, sem um instante em que ele não exista. O link é
+     relativo: versoes/VERSAO;
+  4. chama Reiniciar, e depois Pronto, até dar certo;
+  5. se 4 falhar, volta o link para a versão anterior, chama Reiniciar
+     de novo, apaga a pasta da nova, e devolve um erro que contém o
+     original. Isso acontece mesmo que o ctx tenha sido cancelado. Na
+     primeira publicação, não há para onde voltar: o link é apagado.
+
+Voltar troca o link e chama Reiniciar e Pronto, mas não desfaz nada se
+falhar. Sem uma versão anterior, é um erro. Guarde qual era a anterior
+em um arquivo, Pasta/anterior: Voltar duas vezes deixa tudo como estava.
+
+Crie publicar_test.go com pelo menos 8 testes.

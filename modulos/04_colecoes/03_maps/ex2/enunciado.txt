@@ -1,0 +1,18 @@
+EXERCÍCIO 04/03/2 - ESTOQUE
+========================================================================
+
+Crie main.go na pasta ex2 com três funções que trabalham com um estoque
+(produto e quantidade):
+
+  entrada(estoque map[string]int, produto string, quantidade int)
+      soma a quantidade ao produto
+  consultar(estoque map[string]int, produto string) (int, bool)
+      devolve a quantidade e se o produto existe
+  retirar(estoque map[string]int, produto string)
+      apaga o produto do map
+
+A main cria um estoque vazio, dá entrada em 10 canetas, em 5 cadernos e
+em mais 3 canetas, retira os cadernos e mostra:
+
+  Canetas: 13
+  Cadernos no estoque: false

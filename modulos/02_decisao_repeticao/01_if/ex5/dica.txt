@@ -1,0 +1,3 @@
+Para o ângulo reto, teste as três possibilidades unidas por || . Se
+você testar "cada lado menor que a soma dos outros dois", os lados
+zerados ou negativos já ficam de fora.

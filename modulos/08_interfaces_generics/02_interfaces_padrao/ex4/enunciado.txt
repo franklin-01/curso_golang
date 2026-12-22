@@ -1,0 +1,24 @@
+EXERCÍCIO 08/02/4 - CENSURA NO CAMINHO
+========================================================================
+
+REVISA: 04/03 (map), 04/04 (textos), 05/03 (métodos), Write
+
+Crie main.go na pasta ex4 com um Writer que esconde palavras:
+
+  NovaCensura(destino io.Writer, proibidas []string) *Censura
+  (c *Censura) Write(p []byte) (int, error)
+  (c *Censura) Escondidas() map[string]int      quantas vezes cada
+                                                palavra foi escondida
+
+Cada ocorrência de uma palavra proibida vira asteriscos, um por
+caractere. Vale também dentro de outra palavra, mas maiúsculas e
+minúsculas são diferentes. O Write pode supor que uma palavra nunca
+chega dividida em duas chamadas.
+
+A main cria uma censura sobre a tela, com as proibidas "segredo" e
+"café", e escreve nela, com fmt.Fprintln, cada linha da entrada. No fim,
+mostra (sem censura) as palavras escondidas, em ordem alfabética:
+
+  o ******* do **** e um *******
+  café: 1
+  segredo: 2

@@ -1,0 +1,73 @@
+REVISÃO DO MÓDULO 15
+========================================================================
+
+Responda sem consultar as aulas. Depois confira.
+
+PERGUNTAS
+------------------------------------------------------------------------
+
+  1. Por que a configuração fica no ambiente, e não no código?
+  2. Por que uma senha não deve ser uma opção da linha de comando?
+  3. Que vantagem o slog tem sobre o log.Printf?
+  4. Para que serve um código por pedido nos registros?
+  5. Qual é a diferença entre /vivo e /pronto?
+  6. Em que ordem um servidor deve encerrar?
+  7. O que o srv.Shutdown faz, e o que ele não faz?
+  8. O que faz CGO_ENABLED=0? E GOOS=linux GOARCH=arm64?
+  9. Como a versão entra no programa sem mudar o código?
+ 10. O que o systemd faz quando o programa cai?
+ 11. Por que não basta copiar o arquivo do SQLite?
+ 12. Por que trocar um executável com mv, e não com cp?
+
+DESCUBRA O PROBLEMA
+------------------------------------------------------------------------
+
+  func main() {
+      b, err := banco.Abrir("loja.db")
+      if err != nil {
+          log.Fatal(err)
+      }
+      defer b.Fechar()
+      log.Fatal(http.ListenAndServe(":8080", web.Novo(b)))
+  }
+
+São pelo menos quatro problemas para um programa em produção.
+
+EU CONSIGO...
+------------------------------------------------------------------------
+
+  [ ] mudar a porta do meu programa sem compilar outra vez
+  [ ] achar, nos registros, tudo o que aconteceu em um pedido
+  [ ] publicar uma versão nova sem recusar nenhum pedido
+  [ ] voltar à versão anterior em menos de um minuto
+  [ ] recuperar os dados de ontem
+
+RESPOSTAS
+------------------------------------------------------------------------
+
+  1. O mesmo executável serve para testar e para produção, e os segredos
+     não vão parar no repositório.
+  2. Qualquer usuário da máquina a vê com ps, e ela fica no histórico do
+     terminal.
+  3. Os dados vêm em campos, que um programa pode filtrar, e há níveis.
+  4. Para juntar todas as linhas de um mesmo pedido, e achá-las pelo
+     código que o visitante informa.
+  5. /vivo: o processo responde; se não, reinicie. /pronto: ele pode
+     receber visitantes agora; se não, só não mande pedidos.
+  6. /pronto passa a falhar, param os pedidos novos, terminam os que
+     estão em andamento, terminam as tarefas de fundo, e fecha o banco.
+  7. Para de aceitar e espera os pedidos em andamento, até o prazo. Não
+     espera as suas goroutines, nem interrompe quem passou do prazo.
+  8. Um executável que não depende das bibliotecas do sistema. Compila
+     para outro sistema e outro processador.
+  9. Com -ldflags "-X main.versao=1.2.0", ou lendo debug.ReadBuildInfo.
+ 10. Começa outra vez, com Restart=on-failure.
+ 11. No meio de uma gravação, a cópia sai estragada, e o que está no
+     arquivo -wal fica de fora. Use VACUUM INTO.
+ 12. O mv troca o nome de uma vez só. O cp escreve por cima do arquivo
+     que está sendo executado: "Text file busy".
+
+  Descubra o problema: a porta e o arquivo estão fixos no código; o
+  servidor não tem prazos; não há encerramento com cuidado, e o SIGTERM
+  corta os pedidos no meio; o log.Fatal pula o defer, e o banco não é
+  fechado; :8080 aceita conexões de qualquer lugar, sem HTTPS.

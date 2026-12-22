@@ -1,0 +1,3 @@
+Dentro da transação, para cada linha: leia o valor atual com QueryRow
+(ErrNoRows quer dizer novo), compare, e faça o upsert. Prepare os dois
+comandos antes do laço. Os códigos já vistos ficam em um map.

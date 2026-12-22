@@ -1,0 +1,9 @@
+EXERCÍCIO 04/02/1 - FATIAS
+========================================================================
+
+O programa tem um slice com os 7 dias da semana, a partir de domingo.
+Troque os três nil por fatias de dias, para mostrar:
+
+  Dias uteis: [seg ter qua qui sex]
+  Inicio: [dom seg]
+  Fim: [sex sab]

@@ -1,0 +1,16 @@
+Tarefas: uma API e um comando
+
+Para compilar:
+  go build -o servidor ./cmd/servidor
+  go build -o tarefas ./cmd/tarefas
+
+Para executar, em dois terminais:
+  ./servidor -porta 8080 -banco tarefas.db
+  ./tarefas nova -etiqueta casa comprar pao
+  ./tarefas listar
+
+Para testar:
+  go test ./...
+
+Os pacotes: tarefa (regras), banco (SQLite), api (servidor HTTP) e
+cliente (quem usa a API).

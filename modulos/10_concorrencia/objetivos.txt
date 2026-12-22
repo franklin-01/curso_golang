@@ -1,0 +1,34 @@
+MÓDULO 10 - CONCORRÊNCIA
+========================================================================
+
+Duração: 5 dias de estudo.
+
+Ao terminar, você será capaz de:
+
+  - fazer várias coisas ao mesmo tempo, com goroutines;
+  - passar dados entre elas com canais;
+  - esperar por vários acontecimentos e desistir quando demorar;
+  - proteger dados compartilhados, sem corridas;
+  - cancelar um trabalho e encerrar um programa com cuidado.
+
+Tópicos:
+
+  01  Goroutines
+  02  Canais
+  03  Select e prazos
+  04  Mutex e dados compartilhados
+  05  Contexto e sinais
+  Projeto: verificador de sites
+
+Este é o assunto mais famoso do Go, e o que mais engana. Um programa
+concorrente errado pode funcionar mil vezes e falhar na seguinte. Vá com
+calma e use sempre o detector de corridas:
+
+  $ go run -race .
+  $ go test -race ./...
+
+Ele precisa de um compilador C, o gcc. Para instalar:
+
+  $ sudo apt install build-essential
+
+O corretor deste módulo usa o -race se encontrar o gcc.

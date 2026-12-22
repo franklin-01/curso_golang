@@ -1,0 +1,34 @@
+MÓDULO 16 - PROJETO FINAL
+========================================================================
+
+Duração: 5 dias de estudo.
+
+Não há aulas novas. Você vai construir, sozinho, um programa completo:
+um controle financeiro com banco de dados, comandos de terminal, páginas
+com login, uma API e tudo o que é preciso para publicá-lo.
+
+Tudo o que ele pede apareceu em algum módulo. Copiar dos seus próprios
+exercícios não é trapaça: é assim que se trabalha.
+
+  Etapa 1   as regras                       módulos 01 a 06, e 09
+  Etapa 2   o banco e o terminal            módulos 07, 12 e 14
+  Etapa 3   as páginas                      módulos 11 e 13
+  Etapa 4   a API                           módulos 08, 12 e 13
+  Etapa 5   a entrega                       módulos 10 e 15
+
+Uma etapa por dia é um bom ritmo. O corretor confere na mesma ordem, e
+para na primeira que ainda não funciona: use-o à vontade.
+
+  ./curso abrir 16/projeto
+  ./curso testar 16/projeto
+
+COMO TRABALHAR
+------------------------------------------------------------------------
+
+  - leia o enunciado inteiro antes de escrever a primeira linha;
+  - desenhe os pacotes no papel: quem importa quem? As regras não podem
+    conhecer nem o banco nem a web;
+  - escreva os testes junto com o código, e não no fim;
+  - faça a coisa mais simples que funciona, e melhore depois;
+  - travou por mais de meia hora? Volte ao exercício parecido, ou
+    explique o problema em voz alta, linha por linha.

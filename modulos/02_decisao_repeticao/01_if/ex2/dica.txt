@@ -1,0 +1,2 @@
+São três caminhos: if, else if e else. O zero pode ficar no else, pois
+é o que sobra quando o número não é maior nem menor que zero.

@@ -1,0 +1,13 @@
+EXERCÍCIO 00/03/4 - POR DENTRO DO GO
+========================================================================
+
+REVISA: 00/01 (caminhos, ls, >>) e 00/02 (mkdir, cp)
+
+1. Descubra a pasta onde o Go está instalado.
+2. Nessa pasta há um arquivo chamado VERSION. Copie-o para uma pasta
+   nova chamada copia, dentro de ex4.
+3. Ainda na instalação do Go, a pasta src/fmt guarda o código do pacote
+   fmt. Grave a lista dos arquivos dela em lista.txt, na pasta ex4.
+4. Acrescente no fim de lista.txt a linha: Fim da lista
+
+Só leia e copie. Não mude nada na pasta do Go.

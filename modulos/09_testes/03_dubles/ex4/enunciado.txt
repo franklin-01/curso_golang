@@ -1,0 +1,27 @@
+EXERCÍCIO 09/03/4 - UM PROGRAMA TESTÁVEL
+========================================================================
+
+REVISA: 07/03 e 07/04 (argumentos, flag), 08/02 (Reader e Writer)
+
+O programa da pasta ex4 soma os números da entrada. Ele funciona, mas
+não dá para testar. Mova tudo para esta função, no mesmo pacote main:
+
+  executar(args []string, entrada io.Reader, saida, erros io.Writer) int
+
+Ela devolve o código de saída. A main fica com uma linha. Nada do
+comportamento muda:
+
+  $ printf '1\n2.5\n' | ./somar
+  3.5
+  $ printf '1\n2.5\n' | ./somar -media
+  1.75
+  $ printf '1\nx\n' | ./somar          no stderr, código 1
+  Erro: linha 2: numero invalido: "x"
+  $ ./somar -media < /dev/null         no stderr, código 1
+  Erro: nenhum numero
+
+Uma opção desconhecida: código 2, com o aviso do flag em erros. Linhas
+em branco são ignoradas.
+
+Depois, crie main_test.go com pelo menos 6 casos, que confiram a saída,
+os erros e o código.

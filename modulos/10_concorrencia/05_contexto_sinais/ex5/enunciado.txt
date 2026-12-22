@@ -1,0 +1,30 @@
+EXERCÍCIO 10/05/5 - DESAFIO: ENCERRAR SEM PERDER NADA
+========================================================================
+
+REVISA: módulos 08 e 09, 10/01 a 10/05
+
+Um servidor de impressão recebe trabalhos e os faz com alguns
+trabalhadores. Ao encerrar, ninguém pode perder um trabalho já aceito. O
+go.mod (module fila) já existe na pasta ex5. Crie fila.go:
+
+  Nova(trabalhadores, tamanho int, f func(context.Context, string))
+      *Fila
+      começa os trabalhadores. Cabem até tamanho trabalhos em espera
+  (q *Fila) Enviar(ctx context.Context, trabalho string) error
+      se a fila está cheia, espera por um lugar; se o ctx for cancelado
+      antes, devolve ctx.Err(). Depois do Encerrar, devolve ErrFechada
+  (q *Fila) Encerrar(ctx context.Context) error
+      não aceita mais nada, faz tudo o que já foi aceito e devolve nil.
+      Se o ctx for cancelado antes, cancela o contexto que os trabalhos
+      em andamento receberam, descarta os que ainda não começaram,
+      espera os trabalhadores pararem e devolve ctx.Err(). Chamar de
+      novo também funciona, sem pânico
+
+Tudo pode ser chamado por várias goroutines ao mesmo tempo, inclusive
+Enviar e Encerrar juntos: um Enviar que devolveu nil foi aceito, e será
+feito; nunca há um panic por enviar a um canal fechado.
+
+Crie fila_test.go com pelo menos 5 testes.
+
+É assim que funciona o encerramento do servidor web do Go, que veremos
+no módulo 11.

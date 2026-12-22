@@ -1,0 +1,3 @@
+Uma função achatar(caminho string, v any) recursiva. Nos objetos, o novo
+caminho é chave, se o caminho atual for vazio, ou caminho + "." + chave;
+nas listas, fmt.Sprintf("%s[%d]", caminho, i).

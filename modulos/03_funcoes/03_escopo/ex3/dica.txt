@@ -1,0 +1,3 @@
+Na main, guarde a resposta: saldo = creditar(saldo, 50). Como saldo já
+existe e ok não, na primeira vez use saldo, ok := debitar(saldo, 120).
+No mesmo bloco, o := só cria as que ainda não existem.

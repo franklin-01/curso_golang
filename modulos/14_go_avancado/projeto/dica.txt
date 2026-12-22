@@ -1,0 +1,8 @@
+Leia o original inteiro primeiro, e anote o que lhe parece lento. Depois
+tire o perfil, e compare com a sua lista. Para perfis, transforme o
+original em uma função e use go test -bench, ou use o pacote
+runtime/pprof no main. Cuidado com as regras escondidas: quais linhas
+são erradas? O que acontece com espaços, com zeros à esquerda, com a
+última linha? Um teste que compara os dois programas com entradas
+esquisitas ajuda muito. As datas se repetem: conferir cada uma, uma vez
+só, basta.

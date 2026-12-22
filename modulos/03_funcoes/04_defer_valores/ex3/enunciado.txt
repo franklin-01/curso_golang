@@ -1,0 +1,19 @@
+EXERCÍCIO 03/04/3 - SENHAS DE ATENDIMENTO
+========================================================================
+
+REVISA: 03/02 (Sprintf), 03/03 (sem variáveis de pacote), closures
+
+Uma clínica tem duas filas, cada uma com a sua numeração. Crie main.go
+na pasta ex3 com:
+
+  novaFila(letra string) func() string
+      devolve uma função que, a cada chamada, gera a próxima senha da
+      fila: A001, A002, A003...
+
+A main cria as filas "A" e "P" e gera, nesta ordem, duas senhas de A,
+uma de P e mais uma de A:
+
+  A001
+  A002
+  P001
+  A003

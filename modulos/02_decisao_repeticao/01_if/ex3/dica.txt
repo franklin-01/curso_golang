@@ -1,0 +1,2 @@
+Comece pela nota inválida: depois dela, as outras condições não
+precisam se preocupar com os limites 0 e 10.

@@ -1,0 +1,3 @@
+time.Parse("15:04", texto) entende a hora. Na main: var r
+saudacao.Relogio = real{}; se houver -hora, r = fixo{hora}. Os dois
+tipos têm só o método Agora.

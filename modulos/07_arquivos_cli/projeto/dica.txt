@@ -1,0 +1,4 @@
+Comece por lista.go, sem arquivo nem opções, e teste com uma main
+simples. Grave uma struct {Proximo int; Tarefas []Tarefa}. Para ordenar
+prioridades, uma função peso(p string) int, com switch, devolve 0, 1
+ou 2. O arquivo temporário pode ser arquivo + ".tmp".

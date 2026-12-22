@@ -1,0 +1,8 @@
+Verificador de sites
+
+Para compilar:       go build -o verificar .
+Para usar:           ./verificar -prazo 3s https://go.dev
+                     ./verificar < lista.txt
+Para testar:         go test -race ./...
+
+O servidor de testes, em outro terminal:  go run ./servidor

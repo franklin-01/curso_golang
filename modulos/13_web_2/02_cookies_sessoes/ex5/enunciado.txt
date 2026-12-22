@@ -1,0 +1,31 @@
+EXERCÍCIO 13/02/5 - DESAFIO: SESSÕES QUE SOBREVIVEM
+========================================================================
+
+REVISA: módulo 09, 12/02 e 12/03 (SQLite), 13/02 (hash)
+
+O go.mod (module sessoes) já existe na pasta ex5. Crie sessoes.go, no
+pacote sessoes, que guarda no banco as sessões de usuários:
+
+  Abrir(arquivo string, agora func() time.Time) (*Sessoes, error)
+  (s *Sessoes) Fechar() error
+
+  (s *Sessoes) Criar(ctx, usuario string) (codigo string, err error)
+  (s *Sessoes) Usuario(ctx, codigo string) (string, error)
+        o dono da sessão, ou ErrSessao
+  (s *Sessoes) Encerrar(ctx, codigo string) error
+        não é um erro se ela não existe
+  (s *Sessoes) EncerrarOutras(ctx, codigo string) (int, error)
+        encerra as outras sessões do mesmo usuário ("sair dos outros
+        aparelhos") e diz quantas ainda valiam. ErrSessao, se o código
+        não vale
+  (s *Sessoes) Limpar(ctx) (int, error)
+        apaga as vencidas e diz quantas eram
+
+  - uma sessão vence com 30 minutos sem uso, ou 24 horas depois de
+    criada, mesmo em uso. Usuario renova os 30 minutos;
+  - o código nunca é gravado: só o hash dele, em hexadecimal;
+  - para não gravar no banco a cada pedido, Usuario só renova quando já
+    passou pelo menos 1 minuto desde a última gravação.
+
+Crie sessoes_test.go com pelo menos 8 testes. O corretor confere também
+o que está gravado no arquivo.

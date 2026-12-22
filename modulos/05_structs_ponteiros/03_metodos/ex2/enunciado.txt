@@ -1,0 +1,20 @@
+EXERCÍCIO 05/03/2 - CONTADOR DE PESSOAS
+========================================================================
+
+Uma loja controla quantas pessoas estão dentro. Crie main.go na pasta
+ex2 com o tipo Contador, que tem os campos total e limite (int), e os
+métodos:
+
+  Entrar() bool     soma 1; false se já chegou ao limite
+  Sair() bool       tira 1; false se não há ninguém
+  Total() int
+
+E a função NovoContador(limite int) *Contador.
+
+A main cria um contador com limite 2, tenta 3 entradas e 1 saída:
+
+  Entrou: true
+  Entrou: true
+  Entrou: false
+  Saiu: true
+  Dentro: 1

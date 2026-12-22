@@ -1,0 +1,2 @@
+Coloque defer fmt.Println("Ate logo!") logo depois do "Bem-vindo!", e
+apague o outro.

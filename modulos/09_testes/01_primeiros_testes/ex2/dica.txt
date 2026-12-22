@@ -1,0 +1,2 @@
+Um teste para cada regra: um ano comum, um divisível por 4, um por 100 e
+um por 400. O arquivo começa com package ano e import "testing".

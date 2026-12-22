@@ -1,0 +1,21 @@
+EXERCÍCIO 05/01/4 - NOTAS DE VIAGEM
+========================================================================
+
+REVISA: 03/02 (ok), 04/03 (map), 04/04 (TrimSpace), 04/05 (linhas)
+
+Crie main.go na pasta ex4. Cada linha da entrada tem um gasto de viagem
+no formato cidade;categoria;valor. Use:
+
+  type Gasto struct             Cidade, Categoria (string), Valor
+                                (float64)
+  type Resumo struct            Quantidade (int), Total (float64)
+  lerGasto(linha string) (Gasto, bool)
+  resumir(gastos []Gasto) map[string]Resumo      a chave é a cidade
+
+Linhas com formato errado, número inválido ou valor que não seja maior
+que zero são ignoradas. Mostre as cidades em ordem alfabética, com a
+quantidade de gastos, o total e a média:
+
+  Natal: 2 gastos, total 150.00, media 75.00
+  Recife: 1 gastos, total 80.00, media 80.00
+  Ignoradas: 1

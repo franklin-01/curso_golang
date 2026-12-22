@@ -1,0 +1,34 @@
+EXERCÍCIO 05/04/4 - PLAYLIST
+========================================================================
+
+REVISA: 03/02 (Sprintf), 03/04 (funções como valores), 04/02 (Clone,
+        SortFunc), 04/03 (map)
+
+Crie main.go na pasta ex4 com:
+
+  type Duracao int                     em segundos; String() devolve
+                                       "3:05" (minutos e segundos)
+  type Musica struct                   Titulo, Artista (string),
+                                       Duracao (Duracao)
+  type Playlist struct                 Nome (string), Musicas ([]Musica)
+  (p Playlist) Total() Duracao
+  (p Playlist) Filtrar(nome string, f func(Musica) bool) Playlist
+      uma playlist NOVA, com as músicas aceitas por f
+  (p Playlist) PorArtista() map[string]int
+      quantas músicas há de cada artista
+
+A main tem a playlist "Estudo", com:
+
+  Chuva, de Bia, 185 s; Mar, de Leo, 240 s; Sol, de Bia, 61 s
+
+E mostra a playlist, só as longas (mais de 3 minutos) e quantas são da
+Bia:
+
+  Estudo (8:06)
+  - Chuva 3:05
+  - Mar 4:00
+  - Sol 1:01
+  Longas (7:05)
+  - Chuva 3:05
+  - Mar 4:00
+  Musicas da Bia: 2

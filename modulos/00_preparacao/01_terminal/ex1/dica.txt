@@ -1,0 +1,2 @@
+O comando tem três letras e aparece na aula em "Onde estou, o que há
+aqui, ir para lá". Ele vem das palavras "print working directory".

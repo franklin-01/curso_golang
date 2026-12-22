@@ -1,0 +1,6 @@
+Duas structs: a memória (mutex, linhas) e a Caixa, com um ponteiro para
+ela, o proximo, o prefixo do grupo e os campos já acumulados. WithAttrs
+copia a Caixa; cuidado com o append em um slice compartilhado: dois With
+do mesmo pai escreveriam no mesmo lugar. slices.Clone ou maps.Clone. Uma
+função recursiva juntar(campos, prefixo, attr) trata os grupos:
+a.Value.Resolve().Kind() == slog.KindGroup.

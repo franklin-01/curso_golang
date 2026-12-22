@@ -1,0 +1,21 @@
+EXERCÍCIO 00/04/5 - DESAFIO: CARTÃO DE VISITA
+========================================================================
+
+REVISA: 00/01, 00/02 e tudo o que foi visto nesta aula
+
+Crie um programa que mostra o seu cartão de visita. Você decide o
+desenho e o texto, seguindo estas regras:
+
+  - o programa fica em cartao/main.go, dentro da pasta ex5;
+  - o cartão tem pelo menos 5 linhas;
+  - a primeira e a última linha são iguais e formam a borda;
+  - o código está formatado com gofmt;
+  - o resultado do programa está gravado em cartao.txt, na pasta ex5.
+
+Um exemplo:
+
+  ==============================
+    Ana Souza
+    Estudante de programacao
+    Recife
+  ==============================

@@ -1,0 +1,2 @@
+Os erros: o = no lugar errado no início do for, um nome de variável
+digitado diferente e uma chave que falta.

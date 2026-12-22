@@ -1,0 +1,39 @@
+EXERCÍCIO 13/01/3 - A CORRENTE E O PORTEIRO
+========================================================================
+
+REVISA: 12/04 (JSON e status), middleware, contexto, ordem
+
+Programas que usam uma API se identificam com uma chave, no cabeçalho:
+
+  Authorization: Bearer k-123
+
+O go.mod (module porteiro) já existe na pasta ex3. Crie o pacote
+porteiro:
+
+  type Middleware func(http.Handler) http.Handler
+
+  Encadear(ms ...Middleware) Middleware
+        Encadear(A, B, C)(h) é o mesmo que A(B(C(h))). Sem nenhum, não
+        muda nada
+
+  ExigirChave(chaves map[string]string) Middleware
+        chaves liga cada chave ao nome do programa. Sem chave ou com uma
+        desconhecida: 401, {"erro": "chave invalida"} e o cabeçalho
+        WWW-Authenticate: Bearer. "bearer" pode vir com maiúsculas ou
+        minúsculas
+
+  Quem(ctx context.Context) string
+        o nome do programa que fez o pedido, ou ""
+
+  Permitir(nomes ...string) Middleware
+        só deixa passar esses; os outros recebem 403 e {"erro": "sem
+        permissao"}
+
+  SemCache(h http.Handler) http.Handler
+        põe Cache-Control: no-store na resposta
+
+  API(chaves map[string]string) http.Handler
+        GET /saude       {"ok": true}. Aberta a todos
+        GET /eu          {"nome": "painel"}. Exige chave
+        GET /relatorio   {"total": 42}. Exige chave, e só para "chefe"
+        /eu e /relatorio nunca ficam em cache, nem os seus erros

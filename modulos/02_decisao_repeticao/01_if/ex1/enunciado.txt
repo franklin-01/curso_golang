@@ -1,0 +1,9 @@
+EXERCÍCIO 02/01/1 - MAIOR DE IDADE
+========================================================================
+
+Complete o programa: ele lê uma idade e deve mostrar uma destas linhas:
+
+  Maior de idade       para 18 anos ou mais
+  Menor de idade       nos outros casos
+
+Só faltam a condição do if e o bloco do else.

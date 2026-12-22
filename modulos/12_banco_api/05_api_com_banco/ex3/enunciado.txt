@@ -1,0 +1,27 @@
+EXERCÍCIO 12/05/3 - NOTAS COM CURSOR E VERSÃO
+========================================================================
+
+REVISA: 12/03 (transações), 12/04 (JSON), cursor, versão, camadas
+
+O go.mod (module notas) já existe na pasta ex3. Crie o pacote notas:
+
+  Novo(arquivo string) (*API, error)        um http.Handler, com Fechar
+
+  Uma nota: {"id": 1, "texto": "oi", "versao": 1}
+
+  POST /notas         {"texto": "oi"}: 201
+  GET /notas          {"itens": [...], "proximo": 20}, em ordem de id.
+                      Aceita ?depois=20 e ?limite=10. O limite padrão é
+                      20, e vai de 1 a 100; fora disso, 400. proximo é o
+                      valor para o próximo depois, e só aparece quando
+                      há mais notas
+  GET /notas/{id}
+  PUT /notas/{id}     {"texto": "novo", "versao": 1}: grava só se a
+                      versão ainda é essa, e responde a nota com a
+                      versão
+                      2. Se mudou, 409, com a nota atual:
+                      {"erro": "a nota mudou", "atual": {...}}
+  DELETE /notas/{id}?versao=2     a mesma regra. Sem a versão: 400
+
+Texto vazio: 422. Id desconhecido: 404. Com 20 gravações ao mesmo tempo
+da mesma versão, exatamente uma dá certo.

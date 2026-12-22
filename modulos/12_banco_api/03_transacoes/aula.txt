@@ -1,0 +1,170 @@
+AULA 12/03 - TRANSAÇÕES E MIGRAÇÕES
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Fazer várias mudanças valerem como uma só, e mudar as tabelas de um
+banco que já está em uso.
+
+O PROBLEMA
+------------------------------------------------------------------------
+
+Transferir dinheiro são dois comandos: tirar de uma conta e pôr na
+outra. Se o programa cair no meio, o dinheiro some. Uma TRANSAÇÃO junta
+os comandos: ou todos valem, ou nenhum.
+
+  BEGIN;
+  UPDATE contas SET saldo = saldo - 100 WHERE id = 1;
+  UPDATE contas SET saldo = saldo + 100 WHERE id = 2;
+  COMMIT;                        ou ROLLBACK; para desistir de tudo
+
+Até o COMMIT, ninguém mais vê as mudanças.
+
+EM GO
+------------------------------------------------------------------------
+
+  tx, err := db.Begin()
+  if err != nil {
+      return err
+  }
+  defer tx.Rollback()            // desiste, se nao houver Commit
+
+  if _, err := tx.Exec("UPDATE ...", ...); err != nil {
+      return err                 // o defer desfaz tudo
+  }
+  if _, err := tx.Exec("UPDATE ...", ...); err != nil {
+      return err
+  }
+  return tx.Commit()
+
+Depois do Commit, o Rollback não faz nada. Assim, todo return no meio do
+caminho, e até um panic, desfaz as mudanças.
+
+CUIDADO: dentro da transação, use tx, e nunca db. O db usaria outra
+conexão, fora da transação, e o SQLite esperaria por si mesmo até
+desistir: database is locked.
+
+UMA FUNÇÃO PARA ISSO
+------------------------------------------------------------------------
+
+  func comTx(db *sql.DB, f func(tx *sql.Tx) error) error {
+      tx, err := db.Begin()
+      if err != nil {
+          return err
+      }
+      defer tx.Rollback()
+      if err := f(tx); err != nil {
+          return err
+      }
+      return tx.Commit()
+  }
+
+DUAS AO MESMO TEMPO
+------------------------------------------------------------------------
+
+O SQLite deixa muitos lerem e UM gravar por vez. Uma transação que
+começa lendo e depois grava pode falhar, se outra gravou no meio. Para
+pedir a vez de gravar já no começo, abra o banco com:
+
+  "file:"+arquivo+"?_txlock=immediate&_pragma=busy_timeout(5000)"+
+      "&_pragma=foreign_keys(1)&_pragma=journal_mode(wal)"
+
+  _txlock=immediate   cada Begin espera a sua vez de gravar
+  journal_mode(wal)   quem lê não espera por quem grava. Cria dois
+                      arquivos ao lado do banco: -wal e -shm
+
+Transações devem ser curtas. Nunca espere a rede ou o usuário dentro de
+uma.
+
+DEIXE O BANCO CONFERIR
+------------------------------------------------------------------------
+
+  UPDATE contas SET saldo = saldo - ? WHERE id = ? AND saldo >= ?
+
+Se RowsAffected for 0, não havia saldo. Um CHECK (saldo >= 0) é a
+segunda proteção: vale até para os programas com defeito.
+
+GRAVAR OU ATUALIZAR
+------------------------------------------------------------------------
+
+  INSERT INTO precos (codigo, valor) VALUES (?, ?)
+  ON CONFLICT (codigo) DO UPDATE SET valor = excluded.valor
+
+O excluded é a linha que não pôde ser incluída. Chama-se UPSERT.
+
+O MESMO COMANDO, MUITAS VEZES
+------------------------------------------------------------------------
+
+  st, err := tx.Prepare("INSERT INTO contatos (email) VALUES (?)")
+  defer st.Close()
+  for _, email := range emails {
+      if _, err := st.Exec(email); err != nil { ... }
+  }
+
+O banco entende o comando uma vez só. E mil inclusões em uma transação
+são centenas de vezes mais rápidas que mil transações: cada Commit
+espera o disco.
+
+MIGRAÇÕES
+------------------------------------------------------------------------
+
+O programa já está em uso, e a nova versão precisa de mais uma coluna. O
+CREATE TABLE IF NOT EXISTS não muda uma tabela que existe. A solução é
+uma lista de passos, em que cada banco lembra até onde foi:
+
+  var passos = []string{
+      `CREATE TABLE contatos (id INTEGER PRIMARY KEY, nome TEXT)`,
+      `ALTER TABLE contatos ADD COLUMN fone TEXT`,
+      `CREATE INDEX contatos_nome ON contatos (nome)`,
+  }
+
+O SQLite guarda um número para você:
+
+  PRAGMA user_version;           lê
+  PRAGMA user_version = 2;       grava (não aceita ?)
+
+Ao abrir: leia o número, execute os passos que faltam, cada um em uma
+transação, que grava também o novo número.
+
+Um passo que já foi para o mundo nunca muda. Errou? Crie outro passo.
+
+TROCAR O ARMAZÉM
+------------------------------------------------------------------------
+
+No módulo 08, uma interface separava as regras de onde os dados ficam. O
+banco é só mais um armazém:
+
+  type Armazem interface {
+      Incluir(t Tarefa) (Tarefa, error)
+      ...
+  }
+
+Escreva um teste só para a interface, e passe todos por ele:
+
+  func testarArmazem(t *testing.T, novo func(t *testing.T) Armazem)
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/banco. Mude o programa para dar erro entre os
+dois UPDATE, e veja que nada se perde.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  database is locked (5) (SQLITE_BUSY)
+      Um db dentro da transação, uma transação longa, ou falta o
+      busy_timeout.
+
+  sql: transaction has already been committed or rolled back
+      Um comando depois do Commit.
+
+  As mudanças somem
+      Falta o Commit.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 12/03
+  ./curso abrir 12/03/1

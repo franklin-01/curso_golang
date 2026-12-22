@@ -1,0 +1,46 @@
+EXERCÍCIO 05/04/5 - DESAFIO: BIBLIOTECA
+========================================================================
+
+REVISA: módulos 02 a 05
+
+Crie main.go na pasta ex5 com um sistema de empréstimos. Use pelo menos
+os tipos Livro, Leitor e Biblioteca, sendo que a Biblioteca é composta
+pelos outros dois. Comandos, um por linha, com campos separados por ;
+
+  livro;TITULO;AUTOR
+  leitor;NOME
+  emprestar;TITULO;NOME
+  devolver;TITULO
+  relatorio
+
+Exemplo:
+
+  livro;Dom Casmurro;Machado de Assis
+  livro;Vidas Secas;Graciliano Ramos
+  leitor;Ana
+  emprestar;Dom Casmurro;Ana
+  emprestar;Dom Casmurro;Ana
+  emprestar;Iracema;Ana
+  emprestar;Vidas Secas;Rui
+  relatorio
+
+Resultado:
+
+  Dom Casmurro emprestado para Ana
+  Erro: Dom Casmurro ja esta com Ana
+  Erro: livro nao encontrado
+  Erro: leitor nao encontrado
+  Dom Casmurro (Machado de Assis) - com Ana
+  Vidas Secas (Graciliano Ramos) - disponivel
+  Ana: 1 livro(s)
+
+Regras:
+
+  - cada leitor pode ter no máximo 2 livros: "Erro: Ana ja tem 2
+    livros";
+  - devolver mostra "TITULO devolvido", ou "Erro: livro nao
+    encontrado", ou "Erro: TITULO nao esta emprestado";
+  - o relatório mostra os livros e os leitores na ordem de cadastro;
+  - cadastrar não mostra nada, mas um livro ou leitor repetido mostra
+    "Erro: ja cadastrado";
+  - o Livro aponta para o Leitor que está com ele, com um ponteiro.

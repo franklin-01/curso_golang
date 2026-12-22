@@ -1,0 +1,2 @@
+A parte p vai de len(numeros)*p/partes até len(numeros)*(p+1)/partes.
+Cada goroutine soma em uma variável local e grava em somas[p] só no fim.

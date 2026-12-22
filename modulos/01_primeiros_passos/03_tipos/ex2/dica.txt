@@ -1,0 +1,3 @@
+A receita é: fmt.Printf("%T\n", cidade)
+Se a temperatura aparecer como int, faltou a parte decimal: use 25.0 no
+lugar de 25.

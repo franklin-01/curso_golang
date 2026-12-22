@@ -1,0 +1,23 @@
+EXERCÍCIO 13/04/2 - O BALDE DE FICHAS
+========================================================================
+
+O go.mod (module limite) já existe na pasta ex2. Crie, do zero, o pacote
+limite:
+
+  Novo(porMinuto, rajada int, agora func() time.Time) *Limite
+
+  (l *Limite) Permitir(chave string) (bool, time.Duration)
+        cada chave tem um balde, que começa com rajada fichas e nunca
+        tem mais do que isso. Cada permissão gasta uma. Elas voltam aos
+        poucos: porMinuto fichas por minuto, também em frações. Sem uma
+        ficha inteira: false, e quanto falta para ela
+
+  (l *Limite) Proteger(h http.Handler) http.Handler
+        um balde por endereço IP, sem a porta. Sem ficha: 429, com
+        Retry-After em segundos inteiros, arredondados para cima
+
+  (l *Limite) Limpar() int
+        esquece os baldes que já estariam cheios (dá na mesma), e diz
+        quantos eram. Sem isso, a memória só cresce
+
+Pode ser usado por muitos pedidos ao mesmo tempo.

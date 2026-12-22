@@ -1,0 +1,30 @@
+EXERCÍCIO 10/04/5 - DESAFIO: RESERVA DE ASSENTOS
+========================================================================
+
+REVISA: módulo 09, 08/01 (interfaces), 10/04
+
+Um site vende assentos de um show. Quem escolhe um assento o segura por
+um tempo, enquanto paga. O go.mod (module show) já existe na pasta ex5.
+Crie show.go:
+
+  Novo(assentos int, prazo time.Duration, agora func() time.Time) *Show
+      os assentos vão de 1 a assentos
+  (s *Show) Segurar(assento int, cliente string) error
+      ErrAssento: o número não existe
+      ErrOcupado: foi vendido, ou outro cliente o segura e o prazo dele
+      ainda não venceu. Segurar de novo o que já é seu renova o prazo
+  (s *Show) Pagar(assento int, cliente string) error
+      ErrAssento; ou ErrSemReserva, se o cliente não o segura, ou se o
+      prazo dele venceu, mesmo que ninguém mais o tenha pego. Completado
+      o prazo exato, já venceu
+  (s *Show) Livres() []int
+      em ordem; os de prazo vencido contam como livres. Sem nenhum
+      livre, um slice vazio
+  (s *Show) Vendidos() int
+
+Tudo pode ser chamado por muitas goroutines ao mesmo tempo, e um assento
+nunca é vendido duas vezes.
+
+Crie show_test.go com pelo menos 6 testes. Um deles põe muitos clientes
+disputando o MESMO assento ao mesmo tempo, e confere que só um
+conseguiu. Os testes controlam o relógio, sem time.Sleep.

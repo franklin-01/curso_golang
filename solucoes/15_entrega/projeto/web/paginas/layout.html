@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Mural</title>
+  <link rel="stylesheet" href="/estatico/site.css">
+</head>
+<body>
+  <header><a href="/">Mural de recados</a>
+  {{if .Conta.ID}}
+  <form method="post" action="/sair">{{.Conta.Nome}} <button>Sair</button></form>
+  {{else}}
+  <a href="/entrar">Entrar</a> <a href="/cadastro">Cadastrar</a>
+  {{end}}</header>
+  <main>{{block "conteudo" .}}{{end}}</main>
+</body>
+</html>

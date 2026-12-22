@@ -1,0 +1,2 @@
+Crie uma struct Prato com três campos e etiquetas. Leia com os.ReadFile
+e use json.Unmarshal(dados, &pratos), em que pratos é um []Prato.

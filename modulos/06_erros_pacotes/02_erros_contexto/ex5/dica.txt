@@ -1,0 +1,3 @@
+proteger precisa de retorno com nome (err error), e o defer com recover
+vem antes de return f(). Para o "email", use uma closure com um
+contador de chamadas. Um slice de structs {nome, f} mantém a ordem.

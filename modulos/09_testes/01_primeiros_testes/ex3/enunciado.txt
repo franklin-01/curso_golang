@@ -1,0 +1,17 @@
+EXERCÍCIO 09/01/3 - HORAS E ERROS
+========================================================================
+
+REVISA: 06/02 (errors.Is), 06/03 (pacotes), testes de fora do pacote
+
+O pacote hora tem a função Ler, que está certa:
+
+  Ler("08:30")      devolve 8, 30 e nil
+  Ler("abc")        ErrFormato: precisa ser HH:MM, com 5 caracteres
+  Ler("24:00")      ErrLimite: a hora vai de 0 a 23, e o minuto, a 59
+
+Nos erros, os dois números são 0. Crie hora_test.go, no pacote
+hora_test, com pelo menos 5 testes. Eles precisam perceber:
+
+  - números trocados ou errados;
+  - limites frouxos ou apertados demais;
+  - o erro errado, ou nenhum erro.

@@ -1,0 +1,40 @@
+EXERCÍCIO 14/02/5 - DESAFIO: O SEU ENCODING/CSV
+========================================================================
+
+REVISA: módulo 09, 11/03/4 (encoding/csv), 14/01, 14/02
+
+O encoding/json entende as suas structs; o encoding/csv, não. O go.mod
+(module tabela) já existe na pasta ex5. Crie tabela.go, no pacote
+tabela:
+
+  Escrever[T any](w io.Writer, itens []T) error
+        um CSV, com um cabeçalho e uma linha por item
+
+  Ler[T any](r io.Reader) iter.Seq2[T, error]
+        uma linha por vez. O cabeçalho pode ter as colunas em qualquer
+        ordem
+
+  type Venda struct {
+      Produto string        `csv:"produto"`
+      Quant   int           `csv:"quantidade"`
+      Preco   float64
+      Pago    bool          `csv:"pago"`
+      Quando  time.Time     `csv:"quando"`
+      Nota    *string       `csv:"nota"`
+      Interno string        `csv:"-"`
+  }
+
+  - T é uma struct; os campos são todos os exportados, menos os com "-".
+    A coluna é a da etiqueta, ou o nome do campo;
+  - tipos: string, int, int64, float64, bool, time.Time (RFC 3339) e
+    ponteiros para esses. Um ponteiro nil é um texto vazio, e um texto
+    vazio volta como nil. Se T não é uma struct, ou tem outro tipo: um
+    erro, nas duas funções, antes de escrever ou ler qualquer coisa;
+  - ao ler: uma coluna do T que falta no cabeçalho, uma que o T não tem
+    ou uma repetida é um erro. Um valor inválido é um erro que diz a
+    linha do arquivo e a coluna;
+  - Ler entrega o erro uma vez, e termina. Escrever confere todos os
+    erros de gravação;
+  - ida e volta devolve os mesmos valores.
+
+Crie tabela_test.go com pelo menos 8 testes.

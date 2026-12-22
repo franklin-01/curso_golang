@@ -1,0 +1,23 @@
+EXERCÍCIO 10/02/4 - PALAVRAS EM ETAPAS
+========================================================================
+
+REVISA: 04/03 e 04/04 (map e textos), 07/01 (Scanner), 08/02 (Reader)
+
+Crie main.go na pasta ex4: conta as palavras da entrada em etapas
+ligadas por canais.
+
+  lerLinhas(r io.Reader) <-chan string
+  separar(linhas <-chan string, n int) <-chan string
+      n trabalhadores transformam cada linha em palavras minúsculas, sem
+      a pontuação .,;:!? nas pontas. As vazias são descartadas. O canal
+      é fechado quando todos terminam
+  contar(palavras <-chan string) map[string]int
+
+A main usa 4 trabalhadores e mostra as palavras em ordem alfabética:
+
+  $ printf 'O sol, o mar.\nSol!\n' | ./palavras
+  mar: 1
+  o: 2
+  sol: 2
+
+Por que o map não tem corrida, se há 4 trabalhadores? Pense nisso.

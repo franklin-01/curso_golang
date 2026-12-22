@@ -1,0 +1,3 @@
+Um map vazio é diferente de um map nil: devolva make(map[string]string),
+porque a main vai escrever nele. Em salvar, monte um texto com
+strings.Builder e grave com os.WriteFile.

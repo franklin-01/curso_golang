@@ -1,0 +1,4 @@
+O modelo está na aula: uma goroutine com o Serve, um canal de tamanho 1
+para o erro, e um select. O contexto do prazo começa em
+context.Background(). errors.Join junta o erro do Shutdown com o do
+Close.

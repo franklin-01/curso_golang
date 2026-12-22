@@ -1,0 +1,9 @@
+Um comando que só grava se houver saldo:
+
+  INSERT INTO movimentos (codigo, quantidade, quando)
+  SELECT ?, ?, ? WHERE
+    (SELECT SUM(quantidade) FROM movimentos WHERE codigo = ?) >= ?
+
+RowsAffected igual a 0: ou falta saldo, ou o produto não existe. Veja
+qual, com Saldo, só para escolher o erro. Em Acabando, LEFT JOIN, GROUP
+BY e HAVING.

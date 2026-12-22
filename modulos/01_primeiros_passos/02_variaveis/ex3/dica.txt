@@ -1,0 +1,3 @@
+O Go troca dois valores em uma linha: a, b = b, a
+Outro jeito é usar um terceiro copo, isto é, uma variável extra que
+guarda um dos valores enquanto você troca.

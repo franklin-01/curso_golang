@@ -1,0 +1,29 @@
+EXERCÍCIO 06/01/4 - CALCULADORA COM TABELA
+========================================================================
+
+REVISA: 03/04 (funções como valores), 04/03 (map), 04/05 (linhas)
+
+Crie main.go na pasta ex4 com a função:
+
+  calcular(linha string) (float64, error)
+
+A linha tem o formato "10 / 4". As operações + - * / ficam em um map,
+cuja chave é o símbolo e cujo valor é uma função:
+
+  map[string]func(a, b float64) (float64, error)
+
+Assim, criar uma operação nova é só acrescentar um item. Os erros:
+
+  formato invalido: "10 /"
+  numero invalido: "x"
+  operador invalido: "?"
+  divisao por zero
+
+A main calcula cada linha da entrada e mostra o resultado, com 2 casas,
+ou o erro. No fim, mostra quantas deram errado:
+
+  2.50
+  Erro: divisao por zero
+  Falhas: 1
+
+Confira os erros na ordem da lista acima.

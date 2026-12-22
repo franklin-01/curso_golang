@@ -1,0 +1,2 @@
+Para a lista vazia: var zero T; return zero, false. As chamadas não
+precisam dizer o tipo: Menor([]int{5, 2, 9}).

@@ -1,0 +1,27 @@
+EXERCÍCIO 01/04/4 - PORTARIA DO SHOW
+========================================================================
+
+REVISA: 00/04 (gofmt, >), 01/01 (comentários), 01/02 (mudar valores),
+        01/03 (bool)
+
+Regras da portaria:
+
+  - entra quem tem 18 anos ou mais E tem ingresso;
+  - quem é convidado entra sempre.
+
+Crie na pasta ex4 um programa com as variáveis idade, temIngresso e
+convidado, e mostre três situações. Entre uma e outra, só MUDE os
+valores das variáveis:
+
+  Pessoa 1: 20 anos, com ingresso, não convidada
+  Pessoa 2: 16 anos, com ingresso, não convidada
+  Pessoa 3: 16 anos, sem ingresso, convidada
+
+O resultado deve ser:
+
+  Pessoa 1 entra: true
+  Pessoa 2 entra: false
+  Pessoa 3 entra: true
+
+A resposta deve vir sempre da mesma conta. Escreva um comentário antes
+de cada pessoa, formate com gofmt e grave o resultado em portaria.txt.

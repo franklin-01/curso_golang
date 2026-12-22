@@ -1,0 +1,3 @@
+São três tipos de erro: uma variável criada e não usada, uma constante
+que alguém tentou mudar, e um := no lugar de = . Se diasAbertos deve
+valer 6, qual valor ela precisa ter desde o começo?

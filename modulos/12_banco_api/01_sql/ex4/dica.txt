@@ -1,0 +1,5 @@
+Leia tudo primeiro, valide, e só então mostre. regexp:
+^[A-Za-z_][A-Za-z0-9_]*$. Números infinitos: o ParseFloat aceita "NaN" e
+"Inf", que não são números em SQL; confira também com math.IsNaN e
+math.IsInf. Um inteiro com zeros à esquerda, como 007, é um código:
+trate como texto, para não perder os zeros.

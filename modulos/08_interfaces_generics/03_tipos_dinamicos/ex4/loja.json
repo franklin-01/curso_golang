@@ -1,0 +1,6 @@
+{
+  "dono": { "nome": "Ana", "telefone": null },
+  "itens": [ { "nome": "cafe", "preco": 15.5 }, {} ],
+  "aberta": true,
+  "notas": []
+}

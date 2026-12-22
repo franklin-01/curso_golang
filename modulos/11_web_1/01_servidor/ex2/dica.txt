@@ -1,0 +1,2 @@
+Lembre-se da ordem: cabeçalhos, status, corpo. Para o resto, uma rota
+"/" com http.Error. http.Redirect recebe o status como último parâmetro.

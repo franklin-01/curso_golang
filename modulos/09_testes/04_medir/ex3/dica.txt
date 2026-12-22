@@ -1,0 +1,3 @@
+Em Juntar, some antes os tamanhos e chame b.Grow(total) no
+strings.Builder: assim, há uma alocação só. Em Contar, uma passada com
+um map basta. maps.Equal compara dois maps.

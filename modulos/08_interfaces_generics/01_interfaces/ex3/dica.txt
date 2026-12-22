@@ -1,0 +1,2 @@
+Pagar muda o saldo ou a fatura: os receptores são ponteiros, e a lista
+guarda &Vale{...} e &Cartao{...}.

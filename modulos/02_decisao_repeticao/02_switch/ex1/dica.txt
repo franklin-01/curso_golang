@@ -1,0 +1,2 @@
+Copie a forma do case 1 para os outros números. O "Dia invalido" fica
+no default.

@@ -1,0 +1,4 @@
+Todos é o Processar do 10/02/3, com contexto. Trate o erro assim: se o
+ctx DE FORA foi cancelado, é "cancelado"; senão, se o erro é
+DeadlineExceeded, é "prazo esgotado"; senão, "sem conexao". Na main,
+chame stop() quando o ctx acabar, para um segundo Ctrl+C funcionar.

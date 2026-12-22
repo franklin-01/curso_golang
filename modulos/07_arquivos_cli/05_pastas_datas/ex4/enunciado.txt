@@ -1,0 +1,26 @@
+EXERCÍCIO 07/05/4 - CONTAS A PAGAR
+========================================================================
+
+REVISA: 04/02 (SortFunc), 05/03 (métodos), 06/01 (erros), 07/02 (JSON),
+        07/04 (flag)
+
+O arquivo contas.json tem contas com vencimento. Crie main.go na pasta
+ex4: um comando que mostra a situação de cada uma.
+
+  -arquivo NOME      padrão contas.json
+  -hoje DATA         a data a considerar (padrão: o dia atual)
+  -dias N            só as que vencem em até N dias, e as vencidas;
+                     sem a opção, mostra todas (padrão -1)
+
+  $ ./contas -hoje 2026-03-10
+  2026-03-05  agua           85.50  vencida ha 5 dia(s)
+  2026-03-10  luz           142.30  vence hoje
+  2026-03-15  internet       99.90  vence em 5 dia(s)
+  A pagar: 327.70
+
+  - as contas pagas ("paga": true) não aparecem;
+  - a ordem é a do vencimento; no empate, a do nome;
+  - o nome ocupa 10 posições, e o valor, 10, com 2 casas;
+  - o total é o das contas mostradas;
+  - uma data inválida no arquivo: "Erro: conta luz: ..." com o erro do
+    time.Parse, código 1. Em -hoje: "Erro: " e o erro, código 2.

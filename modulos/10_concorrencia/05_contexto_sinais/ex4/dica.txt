@@ -1,0 +1,3 @@
+A main cria o ctx com signal.NotifyContext e passa para uma função
+contar(ctx, atual, ate, intervalo) int, que devolve onde parou. Só
+depois, na main, decida entre gravar e apagar.

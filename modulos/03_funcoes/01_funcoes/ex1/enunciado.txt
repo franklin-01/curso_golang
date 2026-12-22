@@ -1,0 +1,11 @@
+EXERCÍCIO 03/01/1 - DOBRO
+========================================================================
+
+Complete a função dobro, que recebe um número e deve devolver o dobro
+dele. O programa lê um número e usa a função:
+
+  Numero: 7
+  Dobro: 14
+
+Não altere a main nem o arquivo main_test.go, que faz parte da
+correção.

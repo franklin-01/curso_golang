@@ -1,0 +1,24 @@
+EXERCÍCIO 10/01/5 - DESAFIO: MAPEAR SEM CAIR
+========================================================================
+
+REVISA: 06/02 (panic, recover, errors.Join), 08/04 (generics),
+        09/01 (testes)
+
+No exercício 2, f não podia falhar. Agora, pode, e pode até entrar em
+pânico. O go.mod (module paralelo) já existe na pasta ex5. Crie
+paralelo.go:
+
+  Mapear[T, R any](lista []T, f func(T) (R, error)) ([]R, error)
+
+  - todos os itens são processados, mesmo que alguns falhem;
+  - os resultados saem na ordem. O de um item com erro é o valor zero,
+    ainda que f devolva outra coisa junto com o erro;
+  - o erro junta todos os erros, na ordem da lista, cada um com a sua
+    posição, e embrulha a causa:
+      item 1: sem rede
+      item 3: panico: indice errado
+  - um panic em f vira um erro, sem derrubar o programa;
+  - sem falhas, o erro é nil.
+
+Crie também paralelo_test.go, com pelo menos 4 testes: a ordem, os
+erros, o pânico e a velocidade. O corretor vai pôr defeitos no código.

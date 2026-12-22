@@ -1,0 +1,2 @@
+Abra a origem primeiro; só depois crie o destino. O modelo é
+"%3d  %s\n". Use defer para a origem e confira o Close do destino.

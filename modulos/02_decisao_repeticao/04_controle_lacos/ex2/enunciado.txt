@@ -1,0 +1,13 @@
+EXERCÍCIO 02/04/2 - RETÂNGULO DE ESTRELAS
+========================================================================
+
+Crie na pasta ex2 um programa que leia a altura e a largura e desenhe
+um retângulo com asteriscos. Antes do desenho, mostre uma linha com o
+texto "Desenho":
+
+  Altura: 3
+  Largura: 5
+  Desenho
+  *****
+  *****
+  *****

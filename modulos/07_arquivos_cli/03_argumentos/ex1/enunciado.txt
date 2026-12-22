@@ -1,0 +1,13 @@
+EXERCÍCIO 07/03/1 - OLÁ COM ARGUMENTO
+========================================================================
+
+O programa cumprimenta quem for informado, mas entra em pânico quando
+não há argumentos. Corrija-o para que:
+
+  $ ./ola Ana
+  Ola, Ana!
+  $ ./ola
+  Uso: ola NOME
+
+O uso sai na saída de ERROS, com o código de saída 2. O mesmo acontece
+se houver argumentos demais.

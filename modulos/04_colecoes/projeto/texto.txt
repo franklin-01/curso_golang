@@ -1,0 +1,4 @@
+O gopher escreveu o programa.
+Programa simples: um arquivo, uma Café!
+
+O gopher testou; a tela mostrou "ok"... o gopher sorriu

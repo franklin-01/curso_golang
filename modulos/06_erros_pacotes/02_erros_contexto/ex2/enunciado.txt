@@ -1,0 +1,19 @@
+EXERCÍCIO 06/02/2 - EMBRULHANDO
+========================================================================
+
+Crie main.go na pasta ex2 com:
+
+  ErrPermissao                          erro sentinela "sem permissao"
+  autorizar(usuario string) error       só "admin" pode; para os
+                                        outros, devolve ErrPermissao
+  apagar(usuario, item string) error    chama autorizar e, se falhar,
+                                        embrulha o erro:
+                                        apagar "fotos": sem permissao
+
+A main tenta apagar "fotos" como admin e como ana, mostrando:
+
+  admin: ok
+  ana: apagar "fotos": sem permissao
+  Chame o administrador
+
+A última linha só aparece porque errors.Is reconheceu a causa.

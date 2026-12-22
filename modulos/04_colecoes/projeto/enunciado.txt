@@ -1,0 +1,57 @@
+PROJETO 04 - CONTADOR DE PALAVRAS
+========================================================================
+
+REVISA: módulos 00 a 04
+
+Crie, na pasta projeto, um programa que lê um texto da entrada e mostra
+estatísticas sobre ele. O arquivo texto.txt serve para testar:
+
+  $ go run main.go < texto.txt
+  Linhas: 4
+  Palavras: 21
+  Palavras diferentes: 15
+  Caracteres: 123
+  Palavra mais longa: escreveu
+  Mais frequentes:
+    1. o           4  ****
+    2. gopher      3  ***
+    3. programa    2  **
+    4. a           1  *
+    5. arquivo     1  *
+
+REGRAS
+------------------------------------------------------------------------
+
+  - PALAVRA é uma sequência de letras e dígitos. Qualquer outro
+    caractere separa palavras. "Café" e "café" são a mesma palavra;
+  - as mais frequentes são no máximo 5, da mais para a menos frequente;
+    em caso de empate, em ordem alfabética simples (slices.Sort);
+  - a palavra mais longa é medida em caracteres, e não em bytes; em
+    caso de empate, vale a que apareceu primeiro;
+  - Caracteres conta todos os caracteres das linhas, com espaços, mas
+    sem os fins de linha;
+  - sem nenhuma palavra, mostre só: Texto vazio
+
+O modelo da lista é "%3d. %-10s%3d  %s\n".
+
+AS FUNÇÕES
+------------------------------------------------------------------------
+
+  palavras(linha string) []string
+      as palavras de uma linha, em minúsculas
+  contar(lista []string) map[string]int
+  maisFrequentes(contagem map[string]int, n int) []string
+
+ENTREGA
+------------------------------------------------------------------------
+
+  - código formatado e aprovado pelo go vet;
+  - programa compilado com o nome contador;
+  - resultado para texto.txt gravado em resultado.txt;
+  - leia.txt explicando como compilar e como usar com < .
+
+PARA IR ALÉM (opcional)
+------------------------------------------------------------------------
+
+Ignore palavras muito comuns, como "o", "a", "de" e "que", com um
+map[string]bool.

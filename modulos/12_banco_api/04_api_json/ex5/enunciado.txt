@@ -1,0 +1,44 @@
+EXERCÍCIO 12/04/5 - DESAFIO: A FILA DE TRABALHOS
+========================================================================
+
+REVISA: 08/01, módulo 09, 10/02 a 10/05 (trabalhadores), 12/04
+
+Alguns pedidos demoram demais para responder na hora: converter um
+vídeo, gerar um relatório. A API recebe o pedido, põe em uma fila e
+responde logo. O cliente pergunta depois se já acabou.
+
+O go.mod (module trabalhos) já existe na pasta ex5. Crie trabalhos.go,
+no pacote trabalhos:
+
+  type Executar func(ctx context.Context, texto string) (string, error)
+
+  Novo(n, fila int, executar Executar) *Servidor
+        n trabalhadores, e até fila trabalhos esperando
+  (s *Servidor) ServeHTTP(w, r)       o próprio Servidor é um Handler
+  (s *Servidor) Encerrar()            para de aceitar, cancela o
+                                      contexto dos que estão executando
+                                      e espera os trabalhadores
+                                      terminarem
+
+  POST /trabalhos         {"texto": "..."}. Responde 202 (Accepted), com
+                          Location e {"id": 1, "estado": "esperando"}
+  GET /trabalhos/{id}     {"id": 1, "estado": "pronto", "resultado":
+                          "..."} ou 404
+  GET /trabalhos          a lista de todos, em ordem de id
+  DELETE /trabalhos/{id}  cancela: 204. Se já acabou, 409
+
+  - os estados são: esperando, executando, pronto, falhou e cancelado.
+    Um que falhou tem "erro" em vez de "resultado". Os dois campos só
+    aparecem quando têm valor;
+  - fila cheia: 503, com o cabeçalho Retry-After: 1, e o trabalho não é
+    criado. Depois de Encerrar, também 503;
+  - texto vazio: 422. JSON errado: 400;
+  - um trabalho cancelado enquanto espera nunca é executado; cancelado
+    enquanto executa, tem o contexto cancelado, e fica cancelado mesmo
+    que a função devolva um resultado;
+  - um panic em executar deixa só aquele trabalho como falhou;
+  - ao Encerrar, os que não acabaram ficam como cancelado.
+
+Crie trabalhos_test.go com pelo menos 8 testes. O corretor vai pôr
+defeitos no código. Não durma nos testes: use canais para controlar
+quando um trabalho termina.

@@ -1,0 +1,63 @@
+REVISÃO DO MÓDULO 03
+========================================================================
+
+Responda sem consultar as aulas. Depois confira.
+
+PERGUNTAS
+------------------------------------------------------------------------
+
+  1. Qual é a diferença entre parâmetro e argumento?
+  2. O que o return faz, além de devolver um valor?
+  3. Se uma função muda um parâmetro int, a variável de quem chamou
+     também muda?
+  4. Como ignorar um dos valores devolvidos?
+  5. O que é sombreamento (shadowing)?
+  6. Por que evitar variáveis de pacote?
+  7. Quando uma chamada com defer é executada?
+  8. Em que ordem vários defer são executados?
+  9. O que é uma closure?
+ 10. Qual é a diferença entre fmt.Printf e fmt.Sprintf?
+
+DESCUBRA O RESULTADO (sem executar)
+------------------------------------------------------------------------
+
+  func f(n int) int {
+      n = n * 2
+      return n + 1
+  }
+
+  func main() {
+      n := 5
+      defer fmt.Println("fim", n)
+      n = f(n)
+      fmt.Println(n)
+  }
+
+EU CONSIGO...
+------------------------------------------------------------------------
+
+  [ ] escrever uma função com parâmetros e retorno sem olhar a aula
+  [ ] separar cálculo de entrada e saída
+  [ ] ler main_test.go e descobrir o que a função deve fazer
+  [ ] passar uma função para outra função
+
+RESPOSTAS
+------------------------------------------------------------------------
+
+  1. Parâmetro é o nome na definição; argumento é o valor enviado na
+     chamada.
+  2. Encerra a função na hora.
+  3. Não. A função recebe uma cópia.
+  4. Com _ no lugar do nome.
+  5. Criar, em um bloco interno, outra variável com o mesmo nome, que
+     esconde a de fora.
+  6. Qualquer função pode mudá-las, e fica difícil achar erros.
+  7. Quando a função em que ela está termina.
+  8. Do último para o primeiro.
+  9. Uma função que usa e guarda variáveis de fora dela.
+ 10. Printf mostra na tela; Sprintf devolve o texto.
+
+  Resultado do programa:
+    11
+    fim 5
+  (o defer guarda o valor de n na hora em que é declarado.)

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head><meta charset="utf-8"><title>Cardapio</title></head>
+<body>
+  <h1>{{.Titulo}}</h1>
+  {{if .Pratos}}
+  <ul>
+    {{range .Pratos}}
+    <li>{{.Nome}}: {{.Preco}}{{if .Vegetariano}} (vegetariano){{end}}</li>
+    {{end}}
+  </ul>
+  {{else}}
+  <p>Fechado hoje.</p>
+  {{end}}
+</body>
+</html>

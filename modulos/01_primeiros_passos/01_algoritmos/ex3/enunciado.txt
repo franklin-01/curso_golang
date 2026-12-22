@@ -1,0 +1,19 @@
+EXERCÍCIO 01/01/3 - CARDÁPIO
+========================================================================
+
+REVISA: Print, Println, \t, \n, \"
+
+Crie na pasta ex3 um programa que mostre exatamente:
+
+  CARDAPIO "DA CASA"
+
+  Suco    7
+  Cafe    5
+  Bolo    9
+
+  Bom apetite!
+
+Regras:
+
+  - entre o produto e o preço, use \t (tabulação), e não espaços;
+  - escreva "Bom apetite!" com pelo menos um fmt.Print.

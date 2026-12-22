@@ -1,0 +1,176 @@
+AULA 11/03 - PÁGINAS COM TEMPLATES
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Montar páginas HTML com os dados do programa, sem abrir brechas.
+
+O MÍNIMO DE HTML
+------------------------------------------------------------------------
+
+O HTML é um texto com marcações, que dizem o que é cada parte:
+
+  <!DOCTYPE html>
+  <html lang="pt-br">
+  <head>
+    <meta charset="utf-8">
+    <title>Minha lista</title>
+  </head>
+  <body>
+    <h1>Compras</h1>
+    <p>Um paragrafo com um <a href="/sobre">link</a>.</p>
+    <ul>
+      <li>pao</li>
+      <li>leite</li>
+    </ul>
+  </body>
+  </html>
+
+Quase toda marcação abre <p> e fecha </p>. h1 é um título, p um
+parágrafo, ul uma lista, li um item dela, a um link.
+
+O TEMPLATE
+------------------------------------------------------------------------
+
+Um TEMPLATE é uma página com lacunas, entre {{ e }}:
+
+  <h1>{{.Titulo}}</h1>
+  <ul>
+  {{range .Itens}}
+    <li>{{.Nome}}: {{.Preco}}</li>
+  {{else}}
+    <li>Nada por aqui.</li>
+  {{end}}
+  </ul>
+  {{if .Total}}<p>Total: {{.Total}}</p>{{end}}
+
+  t, err := template.ParseFiles("lista.html")
+  err = t.Execute(w, dados)
+
+O ponto é o dado da vez. No começo, é o que você passou ao Execute;
+dentro de um range, é o item. O $ é sempre o do começo: {{$.Titulo}}. Só
+campos e métodos EXPORTADOS aparecem.
+
+  {{if .Admin}}...{{else if .Nome}}...{{else}}...{{end}}
+  {{if eq .Status "novo"}}  eq ne lt le gt ge and or not
+  {{with .Dono}}{{.Nome}}{{end}}      muda o ponto, se não for vazio
+  {{len .Itens}}  {{printf "%.2f" .Preco}}  {{.Data.Format "02/01"}}
+  {{/* comentario */}}
+  {{- .Nome -}}               o traço tira os espaços daquele lado
+
+HTML/TEMPLATE É SEGURO
+------------------------------------------------------------------------
+
+Alguém escreve em um comentário: <script>roubar()</script>. Se você
+puser isso direto na página, o navegador de cada visitante EXECUTA o
+código. É o ataque XSS, um dos mais comuns da web.
+
+O pacote html/template protege cada valor conforme o lugar: no texto, em
+um atributo, em um link. O < vira &lt;, e aparece como texto. Nunca
+monte HTML com Sprintf nem com text/template, e desconfie de
+template.HTML, que desliga a proteção.
+
+CARREGAR UMA VEZ, DENTRO DO PROGRAMA
+------------------------------------------------------------------------
+
+  import "embed"
+
+  //go:embed paginas/*.html
+  var arquivos embed.FS
+
+  var paginas = template.Must(
+      template.ParseFS(arquivos, "paginas/*.html"))
+
+O go:embed põe os arquivos DENTRO do executável: basta copiar um arquivo
+só para o servidor. Não há espaço entre // e go:embed.
+
+template.Must entra em pânico se houver um erro. É aceitável aqui: um
+template errado é um defeito do programa, e é melhor descobrir no
+começo.
+
+  paginas.ExecuteTemplate(w, "lista.html", dados)
+
+FUNÇÕES PRÓPRIAS
+------------------------------------------------------------------------
+
+  funcoes := template.FuncMap{
+      "reais": func(c int) string {
+          return fmt.Sprintf("R$ %d,%02d", c/100, c%100)
+      },
+  }
+  template.New("").Funcs(funcoes).ParseFS(...)     antes do Parse
+
+  {{reais .Preco}}   ou   {{.Preco | reais}}
+
+Faça as contas no Go; o template só mostra.
+
+UM LAYOUT PARA TODAS
+------------------------------------------------------------------------
+
+  layout.html:
+    <html>... <main>{{block "conteudo" .}}{{end}}</main> ...</html>
+
+  sobre.html:
+    {{define "conteudo"}}<p>Sobre nos</p>{{end}}
+
+O block é um buraco que a outra página preenche com define. Como todas
+definem "conteudo", cada uma precisa do seu próprio conjunto:
+
+  template.ParseFS(arquivos, "layout.html", "sobre.html")
+  t.ExecuteTemplate(w, "layout.html", dados)
+
+Para um pedaço repetido, como um menu: {{template "menu" .}}.
+
+PRIMEIRO O BUFFER
+------------------------------------------------------------------------
+
+Se o Execute falhar no meio, metade da página já foi, com status 200:
+
+  var buf bytes.Buffer
+  if err := t.Execute(&buf, dados); err != nil {
+      log.Println(err)
+      http.Error(w, "erro interno", http.StatusInternalServerError)
+      return
+  }
+  buf.WriteTo(w)
+
+ARQUIVOS ESTÁTICOS
+------------------------------------------------------------------------
+
+Imagens, CSS e JavaScript não mudam. Sirva a pasta inteira:
+
+  //go:embed estatico
+  var estatico embed.FS
+
+  mux.Handle("GET /estatico/", http.FileServerFS(estatico))
+
+  <link rel="stylesheet" href="/estatico/site.css">
+
+O CSS define cores, tamanhos e posições.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/livraria.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  can't evaluate field nome in type main.Livro
+      O campo não existe ou não é exportado.
+
+  function "reais" not defined
+      O Funcs precisa vir antes do Parse.
+
+  pattern paginas/*.html: no matching files found
+      O go:embed é relativo à pasta do arquivo .go, e não aceita "..".
+
+  html/template: "x.html" is undefined
+      O nome é o do arquivo, sem a pasta.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 11/03
+  ./curso abrir 11/03/1

@@ -1,0 +1,12 @@
+EXERCÍCIO 01/05/2 - TROCO
+========================================================================
+
+Crie na pasta ex2 um programa que leia dois números com casas
+decimais, nesta ordem: o valor da compra e o valor pago. Ele deve
+mostrar o troco com 2 casas decimais. Exemplo de execução:
+
+  Valor da compra: 12.5
+  Valor pago: 20
+  Troco: R$ 7.50
+
+Use fmt.Printf para mostrar o troco.

@@ -1,0 +1,14 @@
+EXERCÍCIO 04/02/2 - CÓPIA OU JANELA?
+========================================================================
+
+Crie main.go na pasta ex2 com duas funções que devolvem um slice NOVO,
+sem mudar o recebido:
+
+  inverter(s []int) []int
+  ordenar(s []int) []int
+
+A main usa a lista 3, 1, 2 e mostra:
+
+  Invertida: [2 1 3]
+  Ordenada: [1 2 3]
+  Original: [3 1 2]

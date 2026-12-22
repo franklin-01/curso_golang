@@ -1,0 +1,25 @@
+EXERCÍCIO 15/03/3 - O SERVIÇO E O QUE FICA NA FRENTE
+========================================================================
+
+REVISA: 13/04 (HTTPS e intermediário), 15/01 (ambiente), 15/02 (sinais)
+
+A loja usa LOJA_ENDERECO, LOJA_BANCO e LOJA_CHAVE_ARQUIVO. Escreva os
+arquivos que a colocam no ar, na pasta ex3. Nada precisa ser instalado.
+
+  loja.service
+    - o executável é /opt/loja/atual/loja, e a configuração,
+      /etc/loja/loja.env;
+    - um usuário sem poderes, e um lugar para os dados: /var/lib/loja;
+    - volta sozinho, 5 segundos depois de cair. Começa com o computador,
+      depois da rede;
+    - tem 45 segundos para encerrar;
+    - não ganha privilégios, não escreve no sistema, não vê as pastas
+      dos usuários, e tem um /tmp só dele.
+
+  loja.env
+    - escuta só no próprio computador, na porta 8090;
+    - o banco é loja.db, no lugar dos dados;
+    - a chave não está aqui: só o caminho do arquivo dela, em /etc/loja.
+
+  Caddyfile
+    - livros.exemplo.com.br vai para a loja.

@@ -1,0 +1,3 @@
+Em extremos, comece com menor e maior iguais ao primeiro item, depois
+de conferir se há algum. Em posicao, devolva o índice assim que achar;
+depois do laço, devolva -1.

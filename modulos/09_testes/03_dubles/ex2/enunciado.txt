@@ -1,0 +1,16 @@
+EXERCÍCIO 09/03/2 - O ESPIÃO
+========================================================================
+
+O pacote lembrete avisa quem tem consulta amanhã, por meio da interface
+Avisador, e está certo:
+
+  Enviar(a Avisador, consultas []Consulta, amanha string) (int, error)
+
+  - avisa só as consultas da data informada, na ordem da lista;
+  - a mensagem é "Consulta amanha as HORA";
+  - se um aviso falhar, continua com os outros;
+  - devolve quantos avisos deram certo e todos os erros juntos, com
+    errors.Join. Cada um tem o nome do paciente: "Ana: sem sinal".
+
+Crie lembrete_test.go, no pacote lembrete_test, com um espião e pelo
+menos 4 testes.

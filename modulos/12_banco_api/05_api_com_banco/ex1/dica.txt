@@ -1,0 +1,3 @@
+Os modelos estão no exemplo da aula: ExecContext, QueryRowContext e
+QueryContext. WHERE ? = 0 OR minutos <= ? resolve o maximo. O código do
+UNIQUE é 2067.

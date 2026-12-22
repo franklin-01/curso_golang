@@ -1,0 +1,26 @@
+EXERCÍCIO 03/01/5 - DESAFIO: FOLHA DE PAGAMENTO
+========================================================================
+
+REVISA: módulos 01 e 02, funções
+
+Uma empresa paga por hora. Crie main.go na pasta ex5 com:
+
+  salarioBruto  recebe as horas (int) e o valor da hora (float64). Até
+                160 horas, paga o normal; as que passam de 160 valem
+                50% a mais
+  desconto      recebe o salário bruto e devolve o valor descontado:
+                nada até 2000; 10% até 4000; 20% acima disso (sobre o
+                salário todo)
+  liquido       recebe horas e valor da hora e devolve o salário já com
+                desconto, usando as outras duas
+
+A main lê vários funcionários (nome, horas e valor), até ser digitado o
+nome "fim", e mostra a folha em colunas (nome com 10 posições; valores
+com 10 posições e 2 casas), com o total dos salários líquidos:
+
+  Nome: Ana
+  Horas: 170
+  Valor: 20
+  Ana          3500.00    350.00   3150.00
+  Nome: fim
+  Total: R$ 3150.00

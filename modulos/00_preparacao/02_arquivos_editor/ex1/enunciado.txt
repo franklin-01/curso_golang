@@ -1,0 +1,15 @@
+EXERCÍCIO 00/02/1 - CRIANDO PASTAS
+========================================================================
+
+Na pasta deste exercício (ex1), crie esta estrutura:
+
+  projetos/
+    go/
+      ola/
+
+Complete o comando, trocando ??? pela opção que cria o caminho inteiro
+de uma vez:
+
+  mkdir ??? projetos/go/ola
+
+Depois, crie um arquivo vazio chamado leia.txt dentro da pasta ola.

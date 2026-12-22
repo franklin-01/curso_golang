@@ -1,0 +1,137 @@
+AULA 11/02 - ROTAS E PEDIDOS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Escolher a resposta pelo método e pelo caminho, e ler os dados que o
+cliente mandou.
+
+OS MÉTODOS
+------------------------------------------------------------------------
+
+O mesmo endereço pode fazer coisas diferentes conforme o MÉTODO:
+
+  GET      buscar. Não deve mudar nada no servidor
+  POST     criar, ou mandar algo para ser processado
+  PUT      gravar algo inteiro, criando ou trocando
+  PATCH    mudar uma parte
+  DELETE   apagar
+  HEAD     como GET, mas só os cabeçalhos
+
+No curl: curl -X DELETE http://localhost:8080/livros/3
+
+MÉTODO E CAMINHO NA ROTA
+------------------------------------------------------------------------
+
+  mux.HandleFunc("GET /livros", listar)
+  mux.HandleFunc("POST /livros", criar)
+  mux.HandleFunc("GET /livros/{id}", ver)
+  mux.HandleFunc("DELETE /livros/{id}", apagar)
+
+O {id} vale para um pedaço do caminho, e o handler o lê assim:
+
+  id, err := strconv.Atoi(r.PathValue("id"))
+  if err != nil {
+      http.Error(w, "id invalido", http.StatusBadRequest)
+      return
+  }
+
+As formas de um caminho:
+
+  /livros              exatamente este
+  /livros/{id}         um pedaço qualquer: /livros/3
+  /arquivos/{nome...}  tudo o que vier depois: /arquivos/a/b/c
+  /livros/             tudo o que começa assim
+  /{$}                 só a raiz
+
+Quando duas rotas servem, vale a mais específica: /livros/novo ganha de
+/livros/{id}. Se nenhuma for mais específica, o programa entra em pânico
+ao registrar, o que é bom: você descobre na hora.
+
+Se o caminho existe, mas não com aquele método, o mux responde 405
+sozinho. Uma rota GET atende também HEAD.
+
+A PARTE DEPOIS DO ?
+------------------------------------------------------------------------
+
+  /produtos?busca=cafe&pagina=2
+
+  q := r.URL.Query()
+  busca := q.Get("busca")          "" se não veio
+  tem := q.Has("pagina")
+  cores := q["cor"]                todas, em ?cor=azul&cor=verde
+
+Tudo chega como texto. Converta, valide e tenha um valor padrão. Serve
+para filtros, ordem e página: coisas opcionais. O que identifica o
+recurso vai no caminho.
+
+Letras especiais são codificadas: um espaço vira %20 ou +. O Go
+decodifica para você. Para montar um endereço, use url.QueryEscape, ou
+url.Values{"busca": {"café"}}.Encode().
+
+O CORPO
+------------------------------------------------------------------------
+
+r.Body é um io.Reader com o que o cliente mandou. NUNCA confie no
+tamanho dele:
+
+  r.Body = http.MaxBytesReader(w, r.Body, 1<<20)      // 1 MB
+  dados, err := io.ReadAll(r.Body)
+  var grande *http.MaxBytesError
+  if errors.As(err, &grande) {
+      http.Error(w, "grande demais",
+          http.StatusRequestEntityTooLarge)
+      return
+  }
+
+  $ curl -d 'um texto' http://localhost:8080/notas         um POST
+  $ curl --data-binary @arquivo.txt http://...             um arquivo
+
+1<<20 é uma forma curta de escrever 1048576, ou 1 MB.
+
+CABEÇALHOS
+------------------------------------------------------------------------
+
+  r.Header.Get("Accept")          maiúsculas não fazem diferença
+  w.Header().Set("Location", "/livros/3")
+
+O cabeçalho Location diz onde está o que acabou de ser criado, ou para
+onde ir.
+
+ESCOLHER O STATUS
+------------------------------------------------------------------------
+
+  400   o pedido está mal escrito: "abc" onde deveria haver um número
+  404   está bem escrito, mas não existe
+  409   entra em conflito com o que já existe: nome repetido
+  413   corpo grande demais
+  500   a culpa é nossa. Anote o erro no log e mostre ao cliente só uma
+        mensagem genérica: os detalhes ajudam quem ataca
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/notas. Experimente com o curl.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  panic: pattern "GET /{a}/x" ... conflicts with pattern "GET /y/{b}"
+      As duas servem para /y/x, e nenhuma é mais específica.
+
+  r.PathValue devolve ""
+      O nome é diferente do que está na rota.
+
+  405 em um endereço que existe
+      A rota tem outro método. O navegador sempre faz GET ao abrir um
+      endereço.
+
+  O curl só mandou a primeira parte do endereço
+      O & tem um significado no shell. Ponha o endereço entre aspas.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 11/02
+  ./curso abrir 11/02/1

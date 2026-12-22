@@ -1,0 +1,2 @@
+"18 ou mais" é idade >= 18. O else começa na mesma linha da chave que
+fecha o if: } else {

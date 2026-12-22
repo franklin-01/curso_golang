@@ -1,0 +1,4 @@
+Uma consulta só, usada por todas as ações: o documento E o papel de quem
+pediu, com LEFT JOIN na tabela pessoas e COALESCE ou CASE. Se não há
+papel, 404. Só depois veja se o papel basta. Uma função buscar(r, exige
+...string) evita repetir isso em cada handler.

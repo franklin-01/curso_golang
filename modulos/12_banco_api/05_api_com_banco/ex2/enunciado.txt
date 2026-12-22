@@ -1,0 +1,32 @@
+EXERCÍCIO 12/05/2 - CATEGORIAS E PRODUTOS
+========================================================================
+
+O go.mod (module catalogo) já existe na pasta ex2. Crie, do zero, o
+pacote catalogo, dividido em arquivos do jeito que achar melhor:
+
+  Novo(arquivo string) (*Catalogo, error)
+  (c *Catalogo) ServeHTTP(w, r)        o Catalogo é um http.Handler
+  (c *Catalogo) Fechar() error
+
+  POST /categorias            {"nome": "bebidas"}
+                              201: {"id": 1, "nome": "bebidas"}
+  GET /categorias             com a quantidade de produtos, por nome:
+                              [{"id": 1, "nome": "bebidas",
+                                "produtos": 2}]
+  DELETE /categorias/{id}     204, 404, ou 409 se ainda tem produtos
+
+  POST /produtos              {"nome": "cafe", "preco": 1590,
+                               "categoria_id": 1}
+                              201, com o id; 422 se a categoria não
+                              existe
+  GET /produtos?categoria=1   em ordem de nome; sem o filtro, todos.
+                              Cada um tem também o nome da categoria:
+                              [{"id": 1, "nome": "cafe", "preco": 1590,
+                                "categoria": "bebidas"}]
+
+  - nomes vazios e preços menores que zero: 422. Uma categoria repetida:
+    409. JSON errado ou campo desconhecido: 400. categoria que não é um
+    número: 400;
+  - as listas vazias são [];
+  - quem garante a ligação entre as tabelas é o banco, com a chave
+    estrangeira, e não uma consulta antes.

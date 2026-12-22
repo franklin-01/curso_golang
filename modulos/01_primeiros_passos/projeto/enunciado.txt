@@ -1,0 +1,54 @@
+PROJETO 01 - CONVERSOR DE MEDIDAS
+========================================================================
+
+REVISA: módulo 00 e todo o módulo 01
+
+Um viajante precisa converter medidas. Crie, na pasta projeto, um
+programa que leia três números (float64), nesta ordem: uma distância em
+quilômetros, uma temperatura em graus Celsius e um peso em quilos.
+
+Exemplo de execução:
+
+  Distancia (km): 10
+  Temperatura (C): 25
+  Peso (kg): 70
+
+  CONVERSOR DE MEDIDAS
+  Distancia: 10.00 km = 6.21 mi
+  Temperatura: 25.0 C = 77.0 F
+  Peso: 70.00 kg = 154.32 lb
+  Viagem longa: false
+  Clima agradavel: true
+
+AS CONTAS
+
+  milhas      = quilometros * 0.621371
+  fahrenheit  = celsius * 9 / 5 + 32
+  libras      = quilos * 2.20462
+
+AS PERGUNTAS
+
+  Viagem longa: a distância é maior que 300 km?
+  Clima agradável: a temperatura está entre 18 e 28, incluindo os dois?
+
+REGRAS
+
+  - os dois fatores de conversão são constantes, com bons nomes;
+  - distância e peso têm 2 casas decimais; temperatura tem 1;
+  - o código tem comentários para entrada, processamento e saida;
+  - o código está formatado com gofmt;
+  - o programa está compilado com o nome conversor;
+  - o arquivo leia.txt explica como compilar, como executar e quais
+    dados digitar.
+
+COMO SABER SE TERMINEI
+
+  [ ] testei com o exemplo acima
+  [ ] testei com temperatura negativa
+  [ ] testei com 18 e com 28 graus
+  [ ] outra pessoa conseguiria usar o programa
+
+PARA IR ALÉM (opcional, em outra pasta)
+
+Faça o caminho contrário: de milhas, Fahrenheit e libras para
+quilômetros, Celsius e quilos.

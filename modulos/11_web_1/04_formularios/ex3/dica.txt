@@ -1,0 +1,4 @@
+Dentro do range, cada item tem dois <form> pequenos, com
+action="/itens/{{.ID}}/feito" e /apagar. Um método indice(id), chamado
+com o mutex, serve aos dois. strings.EqualFold compara sem diferenciar
+maiúsculas.

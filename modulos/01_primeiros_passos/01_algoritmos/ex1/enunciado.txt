@@ -1,0 +1,10 @@
+EXERCÍCIO 01/01/1 - CAFÉ NA ORDEM
+========================================================================
+
+O programa da pasta ex1 mostra os passos para fazer café, mas a ordem
+está errada. Coloque as instruções na ordem certa:
+
+  1. Ferver a agua
+  2. Colocar o po no filtro
+  3. Despejar a agua no filtro
+  4. Servir o cafe

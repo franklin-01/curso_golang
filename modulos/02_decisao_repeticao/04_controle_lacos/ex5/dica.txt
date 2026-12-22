@@ -1,0 +1,4 @@
+Para cada número, suponha que é primo (primo := true) e tente dividi-lo
+por 2, 3, 4... Se alguma divisão for exata, mude para false e use
+break. Pule de linha quando a quantidade for múltipla de 5; no fim,
+falta um Println se a última linha ficou incompleta.

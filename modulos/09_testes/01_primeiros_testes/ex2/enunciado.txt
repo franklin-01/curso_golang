@@ -1,0 +1,12 @@
+EXERCÍCIO 09/01/2 - ANO BISSEXTO
+========================================================================
+
+A função Bissexto, em ano.go, está pronta e certa. Crie ano_test.go, do
+zero, com pelo menos 4 testes. A regra:
+
+  - anos divisíveis por 4 são bissextos: 2024;
+  - menos os divisíveis por 100: 1900 não é;
+  - mas os divisíveis por 400 são: 2000 é.
+
+Escolha os anos pensando nos enganos que alguém poderia cometer ao
+escrever essa função.

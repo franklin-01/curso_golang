@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head><meta charset="utf-8"><title>Blog</title></head>
+<body>
+  <h1><a href="/">Blog</a></h1>
+  {{if .Posts}}
+  <ul>
+    {{range .Posts}}
+    <li><a href="/posts/{{.Nome}}">{{.Titulo}}</a> ({{.Dia}})</li>
+    {{end}}
+  </ul>
+  {{else}}
+  <p>Nenhum texto.</p>
+  {{end}}
+  {{with .Novos}}<a href="{{.}}">mais novos</a>{{end}}
+  {{with .Antigos}}<a href="{{.}}">mais antigos</a>{{end}}
+</body>
+</html>

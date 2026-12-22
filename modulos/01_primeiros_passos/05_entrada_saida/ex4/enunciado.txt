@@ -1,0 +1,23 @@
+EXERCÍCIO 01/05/4 - CALCULADORA DE IMC
+========================================================================
+
+REVISA: 00/02 (editor), 00/04 (go build, gofmt), 01/01 (comentários),
+        01/04 (contas e comparações)
+
+O IMC é o peso dividido pela altura ao quadrado (altura vezes altura).
+
+1. Crie na pasta ex4 um programa que leia o peso em kg e a altura em
+   metros, nesta ordem, e mostre:
+
+     Peso: 70
+     Altura: 1.75
+     IMC: 22.86
+     Dentro da faixa: true
+
+   A faixa vai de 18.5 (incluído) até 25 (não incluído).
+
+2. Separe as três partes com comentários que contenham as palavras
+   entrada, processamento e saida.
+3. Formate com gofmt e compile com o nome imc.
+4. Escreva no editor o arquivo leia.txt, explicando como compilar e
+   como executar o programa.

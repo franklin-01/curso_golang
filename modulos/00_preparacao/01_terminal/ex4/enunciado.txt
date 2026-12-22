@@ -1,0 +1,14 @@
+EXERCÍCIO 00/01/4 - INVENTÁRIO
+========================================================================
+
+REVISA: ls -a, caminhos, > e >>
+
+Monte um inventário da pasta armario, que fica dentro de ex4.
+
+Crie o arquivo inventario.txt, na pasta ex4, com este conteúdo:
+
+  - na primeira linha, o texto: Inventario do armario
+  - depois, a lista de tudo o que há em armario, inclusive os ocultos
+  - na última linha, o texto: Fim da lista
+
+Use só comandos com > e >>. Não é preciso editor.

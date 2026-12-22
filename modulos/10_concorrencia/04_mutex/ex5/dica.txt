@@ -1,0 +1,3 @@
+Uma struct por assento: cliente, vence time.Time, vendido bool. Um
+método interno livre(i), sem Lock, responde se está livre, e os outros o
+usam. Na disputa, conte os sucessos com atomic.Int64.

@@ -1,0 +1,32 @@
+EXERCÍCIO 14/03/4 - O CACHE QUE ESQUECE O MAIS ANTIGO
+========================================================================
+
+REVISA: 05/02 (ponteiros), 08/04 (generics), 10/04 (mutex), 13/01/5
+
+No cache do módulo 13, tirar o mais antigo custava uma busca. Um cache
+LRU (least recently used) faz tudo em tempo constante: um map para
+achar, e uma LISTA LIGADA para saber a ordem de uso. Cada nó da lista
+aponta para o anterior e para o próximo:
+
+  mais novo <-> ... <-> mais antigo
+
+Usar um item é tirá-lo do lugar e pô-lo na frente: só alguns ponteiros
+mudam. O go.mod (module recentes) já existe na pasta ex4. Crie o pacote
+recentes:
+
+  Novo[K comparable, V any](maximo int) *Cache[K, V]
+  (c *Cache[K, V]) Buscar(chave K) (V, bool)     conta como uso
+  (c *Cache[K, V]) Por(chave K, valor V)         também. Com mais de
+                                                 maximo itens, esquece o
+                                                 que está há mais tempo
+                                                 sem uso
+  (c *Cache[K, V]) Remover(chave K) bool
+  (c *Cache[K, V]) Tamanho() int
+  (c *Cache[K, V]) Chaves() []K                  da mais nova para a
+                                                 mais antiga; não conta
+                                                 como uso
+
+  - o tempo de Buscar e Por não depende de quantos itens há, e Buscar
+    não aloca;
+  - pode ser usado por várias goroutines;
+  - escreva a sua lista: sem o container/list. maximo é pelo menos 1.

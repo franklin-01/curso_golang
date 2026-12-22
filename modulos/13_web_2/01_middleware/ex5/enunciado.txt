@@ -1,0 +1,28 @@
+EXERCÍCIO 13/01/5 - DESAFIO: O CACHE DE RESPOSTAS
+========================================================================
+
+REVISA: 10/04 (mutex), módulo 09, 11/02 (cabeçalhos), 13/01
+
+Uma página demorada, pedida mil vezes por minuto, pode ser feita uma vez
+só. O go.mod (module cache) já existe na pasta ex5. Crie cache.go, no
+pacote cache:
+
+  Novo(prazo time.Duration, maximo int, agora func() time.Time) *Cache
+  (c *Cache) Guardar(h http.Handler) http.Handler
+
+  - guarda as respostas dos pedidos GET com status 200, pelo endereço
+    completo (com o ?...): status, cabeçalhos e corpo;
+  - enquanto a cópia tem menos que prazo, ela responde no lugar do
+    handler. O cabeçalho X-Cache diz HIT quando veio da cópia, e MISS
+    nos outros GET;
+  - não guarda, nem usa cópias, quando o pedido tem Authorization ou
+    Cookie: a resposta pode ser só daquela pessoa. Nesses, não há
+    X-Cache;
+  - não guarda respostas com Set-Cookie ou com Cache-Control: no-store;
+  - depois de um pedido de outro método que não falhou (status menor que
+    400), esquece tudo: os dados podem ter mudado. HEAD e OPTIONS não
+    mudam nada, e passam direto;
+  - com maximo respostas guardadas, uma nova tira a mais antiga;
+  - pode ser usado por muitos pedidos ao mesmo tempo.
+
+Crie cache_test.go com pelo menos 8 testes.

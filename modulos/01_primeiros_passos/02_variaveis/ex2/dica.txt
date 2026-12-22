@@ -1,0 +1,2 @@
+var quantidade int cria a variável com o valor zero. Para mudar depois,
+use só o = , sem os dois-pontos.

@@ -1,0 +1,11 @@
+EXERCÍCIO 02/01/3 - SITUAÇÃO DO ALUNO
+========================================================================
+
+REVISA: else if, ordem das condições, && e ||
+
+Leia uma nota (float64) e mostre a situação:
+
+  menor que 0 ou maior que 10     Nota invalida
+  a partir de 7                   Aprovado
+  a partir de 5                   Recuperacao
+  abaixo de 5                     Reprovado

@@ -1,0 +1,5 @@
+Junte as fontes em um map de nome para {valor, origem}, da mais fraca
+para a mais forte: a última que escrever vence. Só depois converta.
+fs.Visit percorre só as opções que foram usadas. flag.NewFlagSet com
+flag.ContinueOnError e fs.SetOutput(io.Discard). Um tipo com MarshalText
+funciona no JSON; o %#v usa GoString.

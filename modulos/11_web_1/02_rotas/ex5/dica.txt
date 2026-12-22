@@ -1,0 +1,4 @@
+Guarde struct { texto string; versao int; existe bool }: ao apagar, só
+marque existe = false, e a versão sobrevive. Leia o corpo ANTES de pegar
+a chave do mutex; confira o If-Match e grave com a mesma chave.
+strconv.Quote(strconv.Itoa(versao)) monta a ETag.

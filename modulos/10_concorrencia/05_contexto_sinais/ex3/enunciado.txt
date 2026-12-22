@@ -1,0 +1,27 @@
+EXERCÍCIO 10/05/3 - TODOS OU NENHUM
+========================================================================
+
+REVISA: 10/01 (WaitGroup), 10/02 (trabalhadores), 10/04 (Once), contexto
+
+Crie main.go na pasta ex3 com a função:
+
+  todos(ctx context.Context, limite int,
+      tarefas ...func(context.Context) error) error
+
+  - executa as tarefas, com no máximo limite ao mesmo tempo;
+  - quando uma falha, cancela o contexto das outras, e as que ainda não
+    começaram nem começam;
+  - espera que todas as começadas terminem, e devolve o PRIMEIRO erro
+    que aconteceu (e não os cancelamentos que ele causou);
+  - se o ctx recebido for cancelado, devolve o ctx.Err();
+  - sem nenhum erro, devolve nil.
+
+Na main, com limite 2: uma tarefa espera até 5 segundos pelo contexto e
+avisa quando é cancelada; outra falha depois de 50 ms; a terceira não
+chega a começar:
+
+  A: cancelada
+  Erro: B falhou
+  Rapido: true
+
+(Rapido: levou menos de 1 segundo.)

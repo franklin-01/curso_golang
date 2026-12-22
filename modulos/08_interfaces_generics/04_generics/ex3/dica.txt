@@ -1,0 +1,3 @@
+Guarde um map[T]struct{}: struct{}{} é um valor que não ocupa memória.
+Conjunto exige comparable, por ser chave de map; Ordenados exige
+cmp.Ordered. itens ...T recebe vários argumentos como um slice.

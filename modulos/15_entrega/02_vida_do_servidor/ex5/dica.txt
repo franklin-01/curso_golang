@@ -1,0 +1,6 @@
+O canal da fila tem o tamanho AVISOS_FILA, e o envio para ele é um
+select com default: cheio, 503. Quem fecha o canal é quem encerra, e só
+DEPOIS do Shutdown, quando nenhum handler pode mais escrever nele. O
+trabalhador é um for range no canal: termina sozinho quando ele for
+fechado e estiver vazio. O número do aviso só é gasto se ele entrar na
+fila.

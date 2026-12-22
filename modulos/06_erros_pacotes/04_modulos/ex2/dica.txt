@@ -1,0 +1,2 @@
+As duas main.go são package main, cada uma na sua pasta. O import é
+"exemplo.com/conversor/temperatura".

@@ -1,0 +1,147 @@
+AULA 00/02 - ARQUIVOS E EDITORES
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Criar, copiar, mover e apagar arquivos, e editar textos no RSCode.
+
+CRIAR
+------------------------------------------------------------------------
+
+  $ mkdir fotos              cria a pasta fotos
+  $ mkdir -p fotos/2026/rio  cria o caminho inteiro de uma vez
+  $ touch lista.txt          cria um arquivo vazio
+
+Sem o -p, o mkdir só cria uma pasta se a pasta de cima já existir.
+
+COPIAR, MOVER E RENOMEAR
+------------------------------------------------------------------------
+
+  $ cp lista.txt copia.txt      copia com outro nome
+  $ cp lista.txt fotos/         copia para dentro de uma pasta
+  $ cp -r fotos fotos_copia     copia uma pasta com tudo dentro
+
+  $ mv lista.txt fotos/         move para dentro de uma pasta
+  $ mv lista.txt compras.txt    renomeia
+
+O mv serve para as duas coisas. Se o destino é uma pasta, ele move. Se
+não é, ele renomeia.
+
+APAGAR
+------------------------------------------------------------------------
+
+  $ rm compras.txt       apaga um arquivo
+  $ rm -r fotos_copia    apaga uma pasta com tudo dentro
+
+CUIDADO: no terminal não há lixeira. O que o rm apaga não volta.
+Confira com ls antes de apagar.
+
+VÁRIOS ARQUIVOS DE UMA VEZ
+------------------------------------------------------------------------
+
+O asterisco (*) significa "qualquer coisa":
+
+  $ ls *.txt             lista os arquivos que terminam em .txt
+  $ mv *.txt textos/     move todos eles
+
+O * não inclui os arquivos ocultos. Para eles, escreva o ponto:
+
+  $ ls .*.txt
+
+INSTALAR O EDITOR
+------------------------------------------------------------------------
+
+Neste curso, os textos e os programas são escritos no RSCode. Confira se
+ele já está instalado:
+
+  $ rscode --version
+
+Se aparecer "comando não encontrado":
+
+1. Abra https://rscode.app no navegador, vá até os downloads para Linux
+   e baixe o arquivo que termina em linux-x64.deb.
+
+2. No terminal, vá até a pasta do download e instale. Use o nome do
+   arquivo que você baixou, com o ./ na frente:
+
+     $ cd ~/Downloads
+     $ sudo apt install ./RSCode-1.151.0.5-linux-x64.deb
+
+3. Confira de novo com rscode --version.
+
+O apt é o programa que instala outros programas no Linux Mint. O sudo
+executa o comando como administrador e pede a sua senha. Nada aparece
+enquanto você digita a senha; é normal.
+
+O RSCode precisa do Linux Mint 22 ou mais novo.
+
+ABRIR ARQUIVOS E PASTAS
+------------------------------------------------------------------------
+
+  $ rscode recado.txt      abre o arquivo; se não existe, começa um novo
+  $ rscode .               abre a pasta atual, com tudo dentro
+  $ rscode fotos           abre a pasta fotos
+
+O RSCode abre em outra janela, e o terminal fica livre na mesma hora.
+Com uma pasta aberta, a lista de arquivos aparece à esquerda: clique em
+um arquivo para abri-lo.
+
+Na primeira vez, ele pode perguntar se você confia nos autores da pasta.
+Para as suas pastas e a do curso, responda que sim.
+
+ESCREVER E SALVAR
+------------------------------------------------------------------------
+
+Digite normalmente. Um arquivo novo só passa a existir quando você
+salva, e o terminal só vê o que foi salvo. Um círculo ao lado do nome do
+arquivo avisa que há mudanças sem salvar.
+
+  Ctrl+S             salva
+  Ctrl+Z             desfaz
+  Ctrl+F             procura um texto
+  Ctrl+X             corta a linha, se nada estiver selecionado
+  Ctrl+V             cola
+  Alt+seta           sobe ou desce a linha
+  Ctrl+P             abre um arquivo pelo nome
+  Ctrl+W             fecha o arquivo
+
+O RSCode também tem um terminal, no menu Terminal. Ele funciona como o
+outro: use o que preferir.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+Na pasta principal do curso:
+
+  $ mkdir -p treino/notas
+  $ cd treino
+  $ rscode primeira.txt       (escreva duas linhas e salve)
+  $ cat primeira.txt
+  $ cp primeira.txt notas/
+  $ mv primeira.txt segunda.txt
+  $ ls
+  $ ls notas
+  $ cd ..
+  $ rm -r treino
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  "é um diretório" (is a directory)
+      Você tentou apagar ou copiar uma pasta sem o -r.
+
+  "Permissão negada" (permission denied)
+      A pasta não é sua. Trabalhe dentro da sua pasta pessoal.
+
+  O cat não mostra o que você escreveu
+      Faltou salvar no RSCode. Aperte Ctrl+S e tente de novo.
+
+  "comando não encontrado: rscode" (command not found)
+      Veja INSTALAR O EDITOR, acima.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 00/02
+  ./curso abrir 00/02/1

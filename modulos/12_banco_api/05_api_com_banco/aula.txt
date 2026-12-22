@@ -1,0 +1,142 @@
+AULA 12/05 - API COM BANCO
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Juntar as duas metades: a API e o banco, cada uma no seu lugar.
+
+TRÊS CAMADAS
+------------------------------------------------------------------------
+
+  HTTP        lê o pedido, chama as regras, escolhe o status
+  regras      os tipos, a validação e os erros com nome
+  banco       SQL, e a tradução dos erros do SQLite
+
+Cada camada só conhece a de baixo, e por uma interface. O handler não
+tem SQL, e o banco não sabe o que é um status. Com isso, cada uma é
+testada sozinha.
+
+  type Armazem interface {
+      Criar(ctx context.Context, l Livro) (Livro, error)
+      Ver(ctx context.Context, id int64) (Livro, error)
+      ...
+  }
+
+  type API struct {
+      armazem Armazem
+  }
+
+O CONTEXTO DO PEDIDO
+------------------------------------------------------------------------
+
+  l, err := api.armazem.Ver(r.Context(), id)
+
+O r.Context() é cancelado quando o cliente desiste e fecha a conexão. Os
+métodos do banco com Context no nome o recebem, e a consulta para:
+
+  db.QueryContext(ctx, "SELECT ...", ...)
+  db.QueryRowContext(ctx, ...)
+  db.ExecContext(ctx, ...)
+  db.BeginTx(ctx, nil)
+
+O ctx é sempre o primeiro parâmetro.
+
+DO ERRO AO STATUS, EM UM LUGAR SÓ
+------------------------------------------------------------------------
+
+  func (a *API) falhar(w http.ResponseWriter, r *http.Request,
+      err error) {
+      var invalido *ErroValidacao
+      switch {
+      case errors.Is(err, ErrNaoExiste):
+          responderErro(w, http.StatusNotFound, err.Error())
+      case errors.Is(err, ErrRepetido):
+          responderErro(w, http.StatusConflict, err.Error())
+      case errors.As(err, &invalido):
+          responderErro(w, http.StatusUnprocessableEntity, ...)
+      default:
+          log.Printf("%s %s: %v", r.Method, r.URL.Path, err)
+          responderErro(w, http.StatusInternalServerError,
+              "erro interno")
+      }
+  }
+
+Um erro desconhecido nunca vai inteiro para o cliente: ele pode ter
+nomes de tabelas, de arquivos, ou dados de outras pessoas.
+
+PÁGINAS
+------------------------------------------------------------------------
+
+Uma tabela com um milhão de linhas não cabe em uma resposta. Sempre há
+um limite. Duas formas:
+
+  ?pagina=3        LIMIT 20 OFFSET 40
+                   simples, mas lenta no fim, e repete ou pula itens se
+                   alguém grava no meio
+  ?depois=57       WHERE id > 57 ORDER BY id LIMIT 20
+                   sempre rápida e sem buracos. É o CURSOR
+
+Na segunda, a resposta diz onde continuar:
+
+  {"itens": [...], "proximo": 77}
+
+Peça um item a mais que o limite: se ele vier, há outra página.
+
+DUAS PESSOAS EDITANDO
+------------------------------------------------------------------------
+
+Ana e Rui abrem a mesma nota. Ana grava; Rui grava por cima, e o
+trabalho da Ana some. A solução é uma coluna versao:
+
+  UPDATE notas SET texto = ?, versao = versao + 1
+  WHERE id = ? AND versao = ?
+
+Quem edita diz qual versão viu. Se RowsAffected for 0, ela mudou (ou a
+nota sumiu): responda 409 ou 412, e o programa busca a nota de novo.
+
+O SERVIDOR DE VERDADE
+------------------------------------------------------------------------
+
+  srv := &http.Server{
+      Addr:              "localhost:8080",
+      Handler:           api,
+      ReadHeaderTimeout: 5 * time.Second,
+      ReadTimeout:       10 * time.Second,
+      WriteTimeout:      30 * time.Second,
+      IdleTimeout:       time.Minute,
+  }
+
+Sem esses prazos, quem abre mil conexões e não manda nada prende o
+servidor para sempre.
+
+O QUE TESTAR ONDE
+------------------------------------------------------------------------
+
+  banco    com um SQLite temporário: o SQL, as restrições, os erros
+  HTTP     com um dublê do armazém: status, JSON, erro interno
+  tudo     alguns testes com o banco e a API juntos
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/visitas: uma API pequena, com as três
+camadas. Pare o programa, execute de novo, e veja que os dados ficam.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  context canceled
+      O cliente desistiu. Não é um defeito: não encha o log com isso.
+
+  database is locked
+      Reveja o Abrir da aula 12/03.
+
+  O JSON tem "ID" e "Titulo"
+      Faltam as etiquetas json.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 12/05
+  ./curso abrir 12/05/1

@@ -1,0 +1,2 @@
+O campo e o tipo podem ter o mesmo nome: Endereco Endereco. Para
+acessar: p.Endereco.Cidade

@@ -1,0 +1,3 @@
+Chame uma função auxiliar umaVez(ctx, prazo, f) para que o defer
+cancel() aconteça em cada tentativa. A pausa é um select entre
+time.After(pausa) e ctx.Done().

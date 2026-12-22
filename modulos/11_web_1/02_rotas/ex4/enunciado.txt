@@ -1,0 +1,26 @@
+EXERCÍCIO 11/02/4 - ENCURTADOR DE ENDEREÇOS
+========================================================================
+
+REVISA: 08/01 (depender de fora), 10/04 (operação inteira), 11/02
+
+Crie main.go na pasta ex4 com:
+
+  novoServidor(gerar func() string) *servidor
+  (s *servidor) rotas() http.Handler
+
+  POST /links          o corpo é um endereço. Cria um código, chamando
+                       gerar, e responde 201, com o Location /CODIGO e o
+                       código no corpo. O mesmo endereço, de novo,
+                       devolve o mesmo código, com 200
+  GET /{codigo}        redireciona (302, StatusFound) para o endereço e
+                       conta um uso. Código desconhecido: 404
+  GET /links/{codigo}  mostra: ENDERECO USOS       ou 404
+  DELETE /links/{codigo}   204, ou 404
+
+  - só são aceitos endereços que comecem com http:// ou https:// e
+    tenham uma máquina, conferidos com url.Parse. Os outros: 400 e
+    "endereco invalido";
+  - se gerar devolver um código já usado, chame de novo;
+  - a palavra links nunca pode ser um código.
+
+Na main, gerar devolve 6 letras ao acaso (pacote math/rand/v2).

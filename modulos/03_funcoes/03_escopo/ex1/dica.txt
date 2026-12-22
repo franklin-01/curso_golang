@@ -1,0 +1,2 @@
+Dentro do for, a instrução cria uma variável nova a cada volta. Qual é
+a diferença entre := e = ?

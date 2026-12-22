@@ -1,0 +1,35 @@
+EXERCÍCIO 08/03/3 - APARELHOS
+========================================================================
+
+REVISA: 05/04 (embutir), 08/01 (interfaces), interface opcional
+
+Crie main.go na pasta ex3 com:
+
+  type Aparelho interface          Nome() string
+  type Regulavel interface         Regular(nivel int) error
+  type Recarregavel interface      Bateria() int      (de 0 a 100)
+
+  type Lampada                     só tem nome
+  type Ventilador                  é Regulavel, de 1 a 3
+  type Celular                     é Recarregavel
+
+  NovaLampada(nome string) *Lampada
+  NovoVentilador(nome string) *Ventilador
+  NovoCelular(nome string, bateria int) *Celular
+  resumo(a Aparelho) string
+
+O resumo mostra o nome e só o que o aparelho sabe fazer. Um tipo que
+ainda não existe, mas tenha esses métodos, também deve funcionar:
+
+  sala
+  teto (regulavel)
+  moto (bateria: 15%, carregue!)
+
+O aviso "carregue!" aparece abaixo de 20%. Quem for as duas coisas
+mostra: (regulavel; bateria: 80%). Regular com um nível fora do limite
+devolve o erro: nivel invalido: 7
+
+A main mostra os três acima e, por fim, tenta regular todos os que são
+reguláveis no nível 7:
+
+  teto: nivel invalido: 7

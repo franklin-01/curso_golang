@@ -1,0 +1,59 @@
+REVISÃO DO MÓDULO 01
+========================================================================
+
+Responda sem consultar as aulas. Depois confira.
+
+PERGUNTAS
+------------------------------------------------------------------------
+
+  1. O que é um algoritmo?
+  2. Qual é a diferença entre Print e Println?
+  3. Qual é a diferença entre := e = ?
+  4. Que valor tem uma variável int criada sem valor?
+  5. Quando usar uma constante?
+  6. Por que um telefone deve ser string, e não int?
+  7. Quanto é 7 / 2 em Go? E 7 % 2?
+  8. Como fazer uma divisão entre dois int com casas decimais?
+  9. O que faz o && ? E o || ?
+ 10. O que o %.2f faz no Printf?
+ 11. O que acontece se faltar o & no Scan?
+
+DESCUBRA O RESULTADO (sem executar)
+------------------------------------------------------------------------
+
+  a := 10
+  b := a
+  a += 5
+  a, b = b, a
+  fmt.Println(a, b, a > b)
+
+EU CONSIGO...
+------------------------------------------------------------------------
+
+  [ ] escrever os passos de um problema antes do código
+  [ ] escolher entre int, float64, string e bool
+  [ ] converter um tipo em outro
+  [ ] ler dados e mostrar um resultado alinhado
+  [ ] fazer um programa com entrada, processamento e saída sem ajuda
+
+Se marcou menos de 4, refaça os exercícios 4 e 5 dos tópicos em que
+teve dúvida: ./curso refazer 01/04/5
+
+RESPOSTAS
+------------------------------------------------------------------------
+
+  1. Uma lista de passos, em ordem, que resolve um problema.
+  2. Println pula de linha no fim; Print não.
+  3. := cria a variável; = muda o valor de uma que já existe.
+  4. Zero.
+  5. Quando o valor nunca muda durante o programa.
+  6. Não se fazem contas com ele, e o zero do começo seria perdido.
+  7. 3 e 1.
+  8. Convertendo antes: float64(a) / float64(b).
+  9. && é E: exige os dois lados. || é OU: basta um deles.
+ 10. Mostra um número com 2 casas decimais, arredondando.
+ 11. O Scan não consegue mudar a variável, e ela fica com o valor que
+     tinha antes.
+
+  Resultado do programa: 10 15 false
+  (b guardou 10; a virou 15; depois os dois foram trocados.)

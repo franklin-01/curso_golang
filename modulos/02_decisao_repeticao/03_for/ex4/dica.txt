@@ -1,0 +1,3 @@
+Não dá para saber quantas voltas serão: use for saldo < meta { ... }.
+Dentro dele, some 1 aos meses e atualize o saldo: rende e depois soma o
+depósito.

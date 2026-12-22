@@ -1,0 +1,3 @@
+São dois maps: preços e carrinho (produto e quantidade). O modelo da
+linha é "%-10s%3d%8.2f\n". Uma função recibo(precos, carrinho) ordena as
+chaves, mostra as linhas e devolve o total.

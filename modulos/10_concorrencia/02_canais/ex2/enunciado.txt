@@ -1,0 +1,14 @@
+EXERCÍCIO 10/02/2 - LINHA DE MONTAGEM
+========================================================================
+
+Crie main.go na pasta ex2 com três etapas:
+
+  contar(de, ate int) <-chan int            os números, em ordem
+  filtrar(entrada <-chan int, f func(int) bool) <-chan int
+                                            só os que f aceita
+  somar(entrada <-chan int) int             a soma de tudo o que chegar
+
+As duas primeiras devolvem o canal na hora e o fecham quando terminam. A
+main soma os múltiplos de 3 de 1 a 10:
+
+  18

@@ -1,0 +1,5 @@
+Incluir e Mudar mexem em duas tabelas: transação. Em Mudar, apague os
+marcadores e grave de novo. Para ler, um LEFT JOIN traz uma linha por
+marcador: um livro novo começa quando o id muda. Ou group_concat, se os
+marcadores não tiverem vírgula; eles podem ter. ON DELETE CASCADE só
+vale com foreign_keys(1).

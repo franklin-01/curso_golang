@@ -1,0 +1,62 @@
+REVISÃO DO MÓDULO 11
+========================================================================
+
+Responda sem consultar as aulas. Depois confira.
+
+PERGUNTAS
+------------------------------------------------------------------------
+
+  1. O que há em um pedido HTTP? E em uma resposta?
+  2. O que significam os status 200, 303, 400, 404, 405, 413, 422 e 500?
+  3. Quais são os dois parâmetros de um handler?
+  4. Em que ordem se escreve uma resposta?
+  5. Por que os dados de um servidor precisam de um mutex?
+  6. Qual é a diferença entre "GET /livros/" e "GET /livros/{id}"?
+  7. De onde vêm r.PathValue, r.URL.Query e r.PostFormValue?
+  8. Por que limitar o tamanho do corpo?
+  9. Por que usar html/template, e não text/template nem o Printf?
+ 10. Por que executar o template em um buffer?
+ 11. O que é o padrão POST, redirecionar, GET?
+ 12. A validação feita pelo navegador é suficiente?
+
+DESCUBRA O PROBLEMA
+------------------------------------------------------------------------
+
+  func ver(w http.ResponseWriter, r *http.Request) {
+      livro, ok := livros[r.PathValue("id")]
+      if !ok {
+          http.Error(w, "livro nao encontrado", http.StatusNotFound)
+      }
+      fmt.Fprintln(w, livro.Titulo)
+  }
+
+EU CONSIGO...
+------------------------------------------------------------------------
+
+  [ ] criar um servidor que responde de acordo com o endereço
+  [ ] testar um handler sem abrir uma porta
+  [ ] montar uma página com uma lista de itens
+  [ ] receber um formulário, validar e mostrar os erros
+
+RESPOSTAS
+------------------------------------------------------------------------
+
+  1. Pedido: método, caminho, cabeçalhos e corpo. Resposta: status,
+     cabeçalhos e corpo.
+  2. Certo; veja outro endereço; pedido errado; não existe; método não
+     permitido; grande demais; dados inválidos; falha do servidor.
+  3. Um http.ResponseWriter e um *http.Request.
+  4. Cabeçalhos, WriteHeader e corpo.
+  5. Cada pedido é atendido em uma goroutine.
+  6. O primeiro vale para tudo o que começa assim; o segundo, para um
+     pedaço só.
+  7. Do caminho, da parte depois do ? e do corpo do formulário.
+  8. Para ninguém esgotar a memória do servidor.
+  9. Ele protege os textos conforme o lugar em que aparecem.
+ 10. Para não mandar meia página se houver um erro no meio.
+ 11. Depois de gravar, mande o navegador buscar outra página. Assim,
+     atualizar não grava de novo.
+ 12. Não. Qualquer um pode mandar um pedido sem passar por ela.
+
+  Descubra o problema: falta o return depois do http.Error. A função
+  continua e escreve mais texto na resposta de erro.

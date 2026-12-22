@@ -1,0 +1,4 @@
+Uma função que dá a chave de um campo, ou "", serve para as duas. Para
+que nada mude em caso de erro, mude uma cópia e só troque no fim:
+copia := reflect.New(t).Elem(); copia.Set(original). O tipo do valor é
+reflect.TypeOf(m[chave]), e um nil no map não tem tipo.

@@ -1,0 +1,4 @@
+Dois períodos se cruzam quando a.inicio < b.fim E b.inicio < a.fim.
+Desenhe os casos no papel. Em UTC e no formato RFC 3339, comparar os
+textos é o mesmo que comparar as datas. Conferir e gravar: um INSERT ...
+SELECT ... WHERE NOT EXISTS (...), ou uma transação immediate.

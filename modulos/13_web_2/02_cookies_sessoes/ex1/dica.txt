@@ -1,0 +1,2 @@
+Uma função temaDe(r *http.Request) string, que confere o valor com
+slices.Contains(temas, ...). Um ano: 365 * 24 * 60 * 60 segundos.

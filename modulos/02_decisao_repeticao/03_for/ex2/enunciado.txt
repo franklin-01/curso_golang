@@ -1,0 +1,11 @@
+EXERCÍCIO 02/03/2 - LANÇAMENTO
+========================================================================
+
+Crie na pasta ex2 um programa que leia um número e faça a contagem
+regressiva até 1. No fim, mostre "Fogo!":
+
+  Inicio: 3
+  3...
+  2...
+  1...
+  Fogo!

@@ -1,0 +1,142 @@
+AULA 00/04 - O PRIMEIRO PROGRAMA
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Escrever um programa em Go, executá-lo, compilá-lo e entender as
+mensagens de erro.
+
+O PROGRAMA
+------------------------------------------------------------------------
+
+Um programa em Go é um arquivo de texto com o nome terminado em .go.
+Este é o mais famoso de todos:
+
+  package main
+
+  import "fmt"
+
+  func main() {
+      fmt.Println("Ola, mundo!")
+  }
+
+LINHA POR LINHA
+------------------------------------------------------------------------
+
+  package main
+      Todo arquivo Go pertence a um PACOTE. O pacote main indica um
+      programa que pode ser executado.
+
+  import "fmt"
+      Pede o pacote fmt, da biblioteca padrão, que sabe escrever na
+      tela.
+
+  func main() {
+      Começa a função main. Quando o programa inicia, é aqui que ele
+      começa. A chave { abre o bloco de instruções.
+
+  fmt.Println("Ola, mundo!")
+      Escreve o texto na tela e pula para a linha de baixo. O texto
+      fica entre aspas.
+
+  }
+      Fecha o bloco.
+
+As instruções dentro de main são executadas de cima para baixo, uma de
+cada vez. O recuo no começo da linha é feito com a tecla Tab.
+
+EXECUTAR
+------------------------------------------------------------------------
+
+Dentro da pasta onde está o main.go:
+
+  $ go run main.go
+  Ola, mundo!
+
+O go run compila e executa de uma vez. É o que mais usamos enquanto
+escrevemos um programa. O resultado pode ir para um arquivo, como em
+qualquer comando:
+
+  $ go run main.go > saida.txt
+
+COMPILAR
+------------------------------------------------------------------------
+
+Para gerar um programa pronto, que funciona até em um computador sem o
+Go instalado:
+
+  $ go build -o ola main.go
+  $ ./ola
+  Ola, mundo!
+
+A opção -o escolhe o nome do arquivo criado. O ./ na frente significa
+"o programa que está nesta pasta".
+
+ARRUMAR A APARÊNCIA
+------------------------------------------------------------------------
+
+O Go tem um formato padrão, e uma ferramenta que o aplica sozinha:
+
+  $ gofmt -w main.go
+
+Use sempre antes de terminar. Todo mundo que programa em Go usa.
+
+QUANDO DÁ ERRO
+------------------------------------------------------------------------
+
+Se faltar a aspa final do texto, por exemplo, o Go responde:
+
+  ./main.go:6:27: newline in string
+
+Leia assim:
+
+  main.go       o arquivo
+  6             a linha
+  27            a coluna
+  o resto       o problema ("quebra de linha dentro do texto")
+
+Vá até a linha indicada. Se ela parecer certa, olhe a linha de cima.
+Quando houver vários erros, corrija o PRIMEIRO e tente de novo: os
+outros podem ser consequência dele.
+
+Para abrir o arquivo já na linha 6:
+
+  $ rscode -g main.go:6
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+Na pasta principal do curso:
+
+  $ mkdir -p treino/ola
+  $ cd treino/ola
+  $ rscode main.go           (digite o programa do começo da aula)
+  $ go run main.go
+  $ go build -o ola main.go
+  $ ./ola
+
+Depois, apague a última aspa de propósito, execute e leia o erro.
+Conserte e execute de novo.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  undefined: fmt.println
+      Em Go, Println tem P maiúsculo.
+
+  undefined: fmt
+      Faltou o import "fmt".
+
+  "fmt" imported and not used
+      O import está lá, mas o programa não usa o fmt. O Go não aceita
+      importar algo à toa.
+
+  syntax error: unexpected semicolon or newline before {
+      A chave { precisa ficar na mesma linha do func main().
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 00/04
+  ./curso abrir 00/04/1

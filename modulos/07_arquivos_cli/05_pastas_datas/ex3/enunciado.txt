@@ -1,0 +1,31 @@
+EXERCÍCIO 07/05/3 - ORGANIZAR DOWNLOADS
+========================================================================
+
+REVISA: 07/03 (stderr), 07/04 (flag), MkdirAll, Rename, Stat
+
+Crie main.go na pasta ex3: um comando que move os arquivos de uma pasta
+para subpastas, conforme a extensão:
+
+  $ ./organizar -simular downloads
+  foto.JPG -> jpg/foto.JPG
+  leiame -> outros/leiame
+  notas.txt -> txt/notas.txt
+  3 arquivo(s) (simulacao)
+
+  $ ./organizar downloads        (as mesmas linhas, e agora move)
+  ...
+  3 arquivo(s)
+
+Regras:
+
+  - o nome da subpasta é a extensão em minúsculas, sem o ponto; sem
+    extensão, "outros";
+  - ignore as pastas e os arquivos ocultos, que começam com ponto;
+  - NUNCA substitua um arquivo: se o destino existe, avise no stderr
+    "Ja existe: txt/notas.txt", não mova e siga em frente. Ele não
+    entra na contagem, e o código final é 1. Vale também na simulação;
+  - com -simular, nada muda no disco: nem as pastas são criadas;
+  - sem a pasta: "Uso: organizar [-simular] PASTA", código 2. Outros
+    problemas: "Erro: " e o erro, código 1.
+
+Teste em uma pasta criada só para isso, e não nos seus arquivos!

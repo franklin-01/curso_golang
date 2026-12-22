@@ -1,0 +1,4 @@
+fs.Glob(posts, "*.txt") e fs.ReadFile leem de qualquer fs.FS; nos
+testes, ele é um fstest.MapFS, que vive na memória. Para os links, use
+url.Values.Encode(), que já põe as chaves em ordem. A última página é
+(n + 2) / 3, e pelo menos 1.

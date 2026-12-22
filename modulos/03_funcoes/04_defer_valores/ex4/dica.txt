@@ -1,0 +1,3 @@
+Crie var condicao func(int) bool antes do switch, e dê um valor a ela em
+cada case. Para "tres", use multiploDe(3). Para "impar" e "todos",
+funções anônimas. No default, avise e use return.

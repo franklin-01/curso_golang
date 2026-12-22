@@ -1,0 +1,41 @@
+EXERCÍCIO 07/04/5 - DESAFIO: GAVETA DE ANOTAÇÕES
+========================================================================
+
+REVISA: módulo 06, 07/01 a 07/04
+
+Crie main.go na pasta ex5: um comando que guarda textos curtos com um
+nome, em gavetas. Ele tem subcomandos, cada um com as suas opções:
+
+  guardar [-gaveta G] [-forcar] CHAVE TEXTO...
+  pegar   [-gaveta G] CHAVE
+  listar  [-gaveta G]
+  apagar  [-gaveta G] CHAVE
+
+  $ ./gaveta guardar wifi senha da visita
+  $ ./gaveta guardar -gaveta trabalho ramal 2041
+  $ ./gaveta pegar wifi
+  senha da visita
+  $ ./gaveta listar
+  geral/wifi
+  trabalho/ramal
+  $ ./gaveta listar -gaveta trabalho
+  trabalho/ramal
+
+Regras:
+
+  - a gaveta padrão é "geral"; em listar, sem a opção, mostra todas;
+  - guardar uma chave que já existe é um erro, a não ser com -forcar;
+  - uma gaveta que fica vazia desaparece;
+  - guardar e apagar não mostram nada quando dá certo;
+  - os dados ficam em gaveta.json, ou no arquivo da variável de
+    ambiente GAVETA_ARQUIVO, com a permissão 0o600: só você lê;
+  - erros no stderr, com o código 1:
+
+      Erro: wifi ja existe em geral (use -forcar)
+      Erro: xyz nao existe em geral
+
+  - sem subcomando, com um desconhecido ou com argumentos faltando ou
+    sobrando: mostre no stderr "Uso: gaveta COMANDO [opcoes]" e as
+    quatro formas acima, com o código 2.
+
+Aviso: o arquivo não é criptografado. Não o use para senhas de verdade.

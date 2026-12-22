@@ -1,0 +1,3 @@
+u, err := url.Parse(texto); confira u.Scheme e u.Host. Tire os espaços e
+o fim de linha do corpo. Dois maps: código para link, e endereço para
+código. Tudo do POST acontece com uma chave só na mão.

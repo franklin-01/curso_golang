@@ -1,0 +1,19 @@
+EXERCÍCIO 09/04/3 - QUEM É MAIS RÁPIDO?
+========================================================================
+
+REVISA: 04/04 (strings.Builder), 04/03 (map), benchmark
+
+O pacote texto tem duas funções corretas, mas lentas:
+
+  JuntarLento(partes []string, sep string) string
+  ContarLento(palavras []string) map[string]int
+
+1. Crie, em rapido.go, as funções Juntar e Contar, com os mesmos
+   resultados e bem mais rápidas. Não use strings.Join em Juntar: a
+   ideia é entender como ela funciona.
+2. Em texto_test.go, teste que as rápidas dão o mesmo resultado que as
+   lentas, em pelo menos 5 casos no total.
+3. Crie quatro benchmarks, com 1000 itens cada: BenchmarkJuntarLento,
+   BenchmarkJuntar, BenchmarkContarLento e BenchmarkContar.
+4. Grave o resultado de go test -bench . -benchmem em bench.txt e
+   compare as colunas.

@@ -1,0 +1,2 @@
+Mostre i e soma dentro do laço, com n = 4. Todos os números de 1 a 4
+aparecem? A soma começa com quanto?

@@ -1,0 +1,2 @@
+Em aniversario, use o índice: lista[i].Idade++. Com for _, p := range,
+você mudaria uma cópia.

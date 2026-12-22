@@ -1,0 +1,157 @@
+AULA 10/02 - CANAIS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Passar dados de uma goroutine para outra com segurança.
+
+O CANAL
+------------------------------------------------------------------------
+
+Um CANAL é um tubo com um tipo: o que entra de um lado sai do outro.
+
+  ch := make(chan string)       cria
+  ch <- "oi"                    envia
+  texto := <-ch                 recebe
+
+  func main() {
+      ch := make(chan string)
+      go func() { ch <- "pronto" }()
+      fmt.Println(<-ch)
+  }
+
+Em um canal comum, sem buffer, quem envia fica PARADO até alguém
+receber, e quem recebe fica parado até alguém enviar. É como entregar um
+pacote em mãos. Assim, o canal também sincroniza: não é preciso
+WaitGroup neste exemplo.
+
+O lema do Go: não se comunique compartilhando memória; compartilhe
+memória se comunicando.
+
+CANAL COM BUFFER
+------------------------------------------------------------------------
+
+  ch := make(chan int, 3)
+
+Agora há uma caixa de correio com 3 lugares. Quem envia só para quando
+ela está cheia; quem recebe, quando está vazia. Use o buffer se souber o
+motivo do tamanho, e não para "resolver" um programa travado.
+
+FECHAR
+------------------------------------------------------------------------
+
+  close(ch)
+
+Avisa que não virá mais nada. Quem recebe pode usar o range, que
+termina sozinho quando o canal é fechado e esvaziado:
+
+  for n := range ch {
+      fmt.Println(n)
+  }
+
+Ou perguntar: v, ok := <-ch. O ok é false se o canal está fechado e
+vazio.
+
+As regras:
+
+  - quem ENVIA fecha; quem recebe, nunca;
+  - enviar para um canal fechado, ou fechá-lo duas vezes, é um panic;
+  - fechar não é obrigatório. Só feche se alguém precisa saber que
+    acabou.
+
+A DIREÇÃO
+------------------------------------------------------------------------
+
+  func gerar(n int) <-chan int        devolve um canal só para receber
+  func gravar(saida chan<- int)       recebe um canal só para enviar
+
+O compilador recusa o uso errado. Um padrão muito comum: a função cria o
+canal, começa uma goroutine que envia e fecha, e devolve o canal:
+
+  func gerar(n int) <-chan int {
+      ch := make(chan int)
+      go func() {
+          defer close(ch)
+          for i := range n {
+              ch <- i
+          }
+      }()
+      return ch
+  }
+
+  for v := range gerar(3) { ... }
+
+LINHA DE MONTAGEM
+------------------------------------------------------------------------
+
+Funções assim se encaixam: cada etapa recebe um canal e devolve outro, e
+todas trabalham ao mesmo tempo.
+
+  for v := range dobrar(gerar(5)) { ... }
+
+É como os pipes do terminal: cat arquivo | grep x | sort.
+
+GRUPO DE TRABALHADORES
+------------------------------------------------------------------------
+
+Com 10000 arquivos, 10000 goroutines esgotariam os recursos. Crie um
+número fixo de trabalhadores, que pegam tarefas do mesmo canal:
+
+  tarefas := make(chan string)
+  var wg sync.WaitGroup
+  for range 4 {                         // 4 trabalhadores
+      wg.Add(1)
+      go func() {
+          defer wg.Done()
+          for nome := range tarefas {   // pega a proxima
+              processar(nome)
+          }
+      }()
+  }
+  for _, nome := range nomes {
+      tarefas <- nome
+  }
+  close(tarefas)                        // acabou: podem ir embora
+  wg.Wait()
+
+Se os trabalhadores também enviam resultados por um canal, alguém
+precisa fechá-lo depois que TODOS terminarem:
+
+  go func() {
+      wg.Wait()
+      close(resultados)
+  }()
+
+GOROUTINES PRESAS
+------------------------------------------------------------------------
+
+Se ninguém mais recebe de um canal, quem envia fica parado para sempre,
+gastando memória: é um VAZAMENTO de goroutine. Ao começar uma, saiba
+sempre como ela termina.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/fabrica.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  fatal error: all goroutines are asleep - deadlock!
+      Todas esperam. O caso clássico: enviar e receber na mesma
+      goroutine, em um canal sem buffer; ou um range em um canal que
+      ninguém fecha.
+
+  panic: send on closed channel
+      Fechou cedo demais. Feche depois do último envio.
+
+  invalid operation: cannot send to receive-only channel
+  <-chan int ch
+      A direção do parâmetro está trocada.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 10/02
+  ./curso abrir 10/02/1

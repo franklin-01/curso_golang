@@ -1,0 +1,112 @@
+AULA 02/01 - DECISÃO COM IF
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Fazer o programa seguir caminhos diferentes, conforme os dados.
+
+O IF
+------------------------------------------------------------------------
+
+Até agora, os programas executavam todas as linhas. Com o if (SE), um
+bloco só é executado quando a condição é verdadeira:
+
+  if idade >= 18 {
+      fmt.Println("Pode dirigir")
+  }
+
+A CONDIÇÃO é qualquer expressão que resulte em bool. São as mesmas
+comparações da aula 01/04.
+
+Em Go, a condição não leva parênteses, e as chaves são obrigatórias,
+mesmo com uma linha só.
+
+O ELSE
+------------------------------------------------------------------------
+
+O else (SENÃO) é o outro caminho:
+
+  if idade >= 18 {
+      fmt.Println("Pode dirigir")
+  } else {
+      fmt.Println("Ainda nao pode")
+  }
+
+Só um dos dois blocos é executado. O else fica na mesma linha da chave
+que fecha o if.
+
+VÁRIOS CAMINHOS
+------------------------------------------------------------------------
+
+  if nota >= 9 {
+      fmt.Println("Excelente")
+  } else if nota >= 7 {
+      fmt.Println("Bom")
+  } else {
+      fmt.Println("Precisa estudar")
+  }
+
+As condições são testadas de cima para baixo. A primeira verdadeira
+vence, e o resto é ignorado. Por isso, a ORDEM importa: se nota >= 7
+viesse primeiro, ninguém receberia "Excelente".
+
+Quando chegamos ao else if nota >= 7, já sabemos que a nota é menor que
+9. Não é preciso escrever isso.
+
+IF DENTRO DE IF
+------------------------------------------------------------------------
+
+  if temIngresso {
+      if idade >= 18 {
+          fmt.Println("Pode entrar")
+      } else {
+          fmt.Println("So com responsavel")
+      }
+  }
+
+Funciona, mas muitos níveis cansam quem lê. Muitas vezes, && resolve:
+
+  if temIngresso && idade >= 18 {
+
+VARIÁVEL QUE DEPENDE DA DECISÃO
+------------------------------------------------------------------------
+
+Crie a variável ANTES do if e mude-a dentro dele, com = :
+
+  desconto := 0.0
+  if total > 100 {
+      desconto = total * 0.10
+  }
+  fmt.Println(total - desconto)
+
+Uma variável criada dentro das chaves só existe ali dentro.
+
+Com uma variável bool, não compare com true:
+
+  if chovendo {          // melhor que: if chovendo == true
+  if !chovendo {         // melhor que: if chovendo == false
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/cinema. Antes de executar, escolha três
+idades e escreva no papel o que vai aparecer para cada uma.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  syntax error: unexpected keyword else, expected }
+      O else ficou na linha de baixo. Escreva } else { em uma linha só.
+
+  non-boolean condition in if statement
+      A condição não é uma pergunta. Muitas vezes é = no lugar de ==.
+
+  undefined: desconto (depois do if)
+      A variável foi criada dentro do bloco. Crie-a antes do if.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 02/01
+  ./curso abrir 02/01/1

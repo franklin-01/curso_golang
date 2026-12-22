@@ -1,0 +1,27 @@
+EXERCÍCIO 14/01/4 - JUNTAR REGISTROS DE VÁRIOS SERVIDORES
+========================================================================
+
+REVISA: 06/02 (erros), 07/01 (Scanner), 07/05 (datas), iter.Pull
+
+Cada servidor grava o seu registro, já em ordem de hora:
+
+  2026-03-10T12:00:01Z pedido recebido
+
+O go.mod (module registros) já existe na pasta ex4. Crie o pacote
+registros:
+
+  type Linha struct     Hora time.Time; Texto string
+
+  Ler(r io.Reader) iter.Seq2[Linha, error]
+        uma linha por vez, sem ler o resto. Pula as vazias. Em uma linha
+        errada, ou se a leitura falhar, entrega o erro, uma vez, e
+        termina. O erro diz o número: "linha 3: ..."
+
+  Intercalar(fontes ...iter.Seq2[Linha, error]) iter.Seq2[Linha, error]
+        junta as fontes em uma só sequência, em ordem de hora. No
+        empate, vem antes a da primeira fonte. Um erro em qualquer uma é
+        entregue assim que for encontrado, e termina tudo
+
+Os arquivos podem ter muitos gigabytes: guarde só uma linha de cada
+fonte na memória. Quando o for para, todas as fontes têm de ser
+encerradas.

@@ -1,0 +1,2 @@
+O modelo é "%3d  %s\n". Para saber se é vazia:
+strings.TrimSpace(linha) == ""

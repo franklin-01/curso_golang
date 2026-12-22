@@ -1,0 +1,15 @@
+EXERCÍCIO 05/02/2 - TROCA E ZERAGEM
+========================================================================
+
+Crie main.go na pasta ex2 com:
+
+  trocar(a, b *int)       troca os valores das duas variáveis
+  zerar(n *int) bool      coloca 0 na variável e devolve true; se o
+                          ponteiro for nil, não faz nada e devolve false
+
+A main usa x := 1 e y := 2, troca os dois, zera o y e tenta zerar um
+ponteiro nil. Mostra:
+
+  2 1
+  2 0
+  Zerou nil: false

@@ -1,0 +1,19 @@
+EXERCÍCIO 12/03/2 - O MIGRADOR
+========================================================================
+
+O go.mod (module migrar) já existe na pasta ex2. Crie migrar.go, no
+pacote migrar, do zero. Você vai reaproveitá-lo nos próximos projetos:
+
+  ErrVersao                      "o banco e de uma versao mais nova"
+  Versao(db *sql.DB) (int, error)
+  Migrar(db *sql.DB, passos []string) (int, error)
+
+  - Migrar executa só os passos que faltam, em ordem, e devolve quantos
+    executou;
+  - cada passo, com a mudança do número da versão, é uma transação. Um
+    passo pode ter vários comandos;
+  - se um passo falha, ele não deixa nada para trás, os anteriores
+    continuam valendo, e o erro diz qual foi, contando do 1, e embrulha
+    o original: migracao 3: SQL logic error: ...
+  - se a versão do banco é maior que o número de passos, ErrVersao, sem
+    mudar nada. É um programa velho abrindo um banco novo.

@@ -1,0 +1,6 @@
+comida; 35.90
+transporte; 12
+comida; abc
+comida; 14.10
+linha sem separador
+transporte; 8.50

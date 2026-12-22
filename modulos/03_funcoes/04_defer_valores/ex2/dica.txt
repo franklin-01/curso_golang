@@ -1,0 +1,2 @@
+O corpo de duasVezes é: return f(f(n)). Ao passar dobro, não use
+parênteses: duasVezes(5, dobro).

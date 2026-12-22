@@ -1,0 +1,4 @@
+Anote em uma função com defer: ela é executada mesmo em um panic. Um
+panic que não foi recuperado continua subindo sozinho, então basta saber
+que houve um: uma variável terminou, que só vira true depois do
+h.ServeHTTP. Leia r.Pattern só no fim.

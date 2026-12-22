@@ -1,0 +1,21 @@
+EXERCÍCIO 10/03/3 - O PRIMEIRO QUE RESPONDER
+========================================================================
+
+REVISA: 06/02 (errors.Join), 10/02 (canais), select
+
+O mesmo dado está em vários servidores. Crie main.go na pasta ex3 com:
+
+  maisRapido(fontes []func() (string, error), prazo time.Duration)
+      (string, error)
+
+  - chama todas ao mesmo tempo e devolve a primeira resposta SEM erro;
+  - se todas falharem, devolve ErrTodas junto com cada erro (errors.Is
+    funciona para todos), sem esperar o prazo;
+  - se o prazo TOTAL vencer, devolve ErrPrazo;
+  - sem nenhuma fonte, ErrTodas;
+  - nenhuma goroutine fica presa.
+
+A main tem três fontes: uma responde "A" em 200 ms, outra "B" em 50 ms,
+e outra falha na hora:
+
+  B <nil>

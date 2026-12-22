@@ -1,0 +1,22 @@
+EXERCÍCIO 11/01/4 - FRASE DO MOMENTO
+========================================================================
+
+REVISA: 07/01 (arquivos), 07/04 (flag), 10/04 (atomic), 11/01
+
+Crie main.go na pasta ex4: um servidor configurado por opções.
+
+  $ ./frases -porta 9000 -arquivo frases.txt
+  Servindo 3 frase(s) em http://localhost:9000
+
+  /frase     a próxima frase do arquivo. Depois da última, volta à
+             primeira. As linhas em branco do arquivo são ignoradas
+  /total     quantas frases há
+
+Os padrões são a porta 8080 e o arquivo frases.txt. Erros no começo vão
+para o stderr, com o código 1:
+
+  Erro: open x.txt: no such file or directory
+  Erro: x.txt nao tem frases
+  Erro: listen tcp ...               (a porta está ocupada)
+
+O arquivo é lido uma vez, no começo.

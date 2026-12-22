@@ -1,0 +1,3 @@
+barra pode juntar asteriscos com += em um texto. Para a última linha,
+percorra as vendas com o índice, compare com a média (float64) e use
+nomes[i]. Um contador diz se apareceu alguém.

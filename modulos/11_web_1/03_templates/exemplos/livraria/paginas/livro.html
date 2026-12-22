@@ -1,0 +1,5 @@
+{{define "conteudo"}}
+<h1>{{.Titulo}}</h1>
+<p>{{with .Resumo}}{{.}}{{else}}Sem resumo.{{end}}</p>
+<p><strong>{{.Preco | reais}}</strong></p>
+{{end}}

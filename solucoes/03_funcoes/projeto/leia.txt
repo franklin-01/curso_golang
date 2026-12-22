@@ -1,0 +1,8 @@
+Calculadora em sequencia
+
+Para compilar:  go build -o calc main.go
+Para executar:  ./calc
+
+Exemplo de conta: 5 + 3 * 2 =
+O resultado e 16, porque a conta segue a ordem digitada.
+Para sair, digite: fim

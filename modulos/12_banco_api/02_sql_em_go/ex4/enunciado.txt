@@ -1,0 +1,32 @@
+EXERCÍCIO 12/02/4 - OS GASTOS DO MÊS
+========================================================================
+
+REVISA: 07/04 (opções), 07/05 (datas), módulo 09, 12/01 e 12/02
+
+Crie main.go na pasta ex4: um programa que guarda gastos em um banco.
+
+  $ ./gastos -banco g.db novo -dia 2026-03-10 mercado 52,90 pao e leite
+  gasto 1 gravado
+  $ ./gastos -banco g.db mes 2026-03
+  1  2026-03-10  mercado     52,90  pao e leite
+  2  2026-03-12  transporte   8,00
+  total: 60,90
+  $ ./gastos -banco g.db resumo 2026-03
+  mercado: 52,90 (1)
+  transporte: 8,00 (1)
+  $ ./gastos -banco g.db apagar 2
+
+  - o banco padrão é gastos.db, e -dia, sem nada, é hoje;
+  - o valor aceita 52,90, 52.9 e 52, e é guardado em centavos. Precisa
+    ser maior que zero;
+  - a descrição é o que sobrar, e pode faltar: fica NULL no banco;
+  - mes lista em ordem de dia, e depois de id. O valor tem 8 posições,
+    alinhado à direita, e a categoria, 10, à esquerda. Não deixe espaços
+    no fim da linha;
+  - resumo mostra as categorias da que mais gastou para a que menos
+    gastou, com a quantidade entre parênteses;
+  - um mês sem gastos mostra só: nenhum gasto
+
+Erros de uso (comando, valor, data ou mês errados): código 2. Apagar um
+que não existe, ou um problema com o banco: código 1. Sempre no stderr,
+começando com "Erro: ".

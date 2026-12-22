@@ -1,0 +1,3 @@
+A maior e a menor nota começam com o valor da primeira. Para a
+porcentagem, converta antes de dividir. No Printf, o sinal de % é
+escrito %%.

@@ -1,0 +1,15 @@
+EXERCÍCIO 03/02/2 - MENOR E MAIOR
+========================================================================
+
+Crie main.go na pasta ex2 com a função:
+
+  extremos(a, b, c int) (menor, maior int)
+
+Ela devolve o menor e o maior de três números. A main lê os números e
+mostra os dois valores. Depois, chama a função outra vez, com 1, 2 e 3,
+e usa só o maior, ignorando o menor com _ :
+
+  Numeros: 8 3 5
+  Menor: 3
+  Maior: 8
+  Maior de 1, 2 e 3: 3

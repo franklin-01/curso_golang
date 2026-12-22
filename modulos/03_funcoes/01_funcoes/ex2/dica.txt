@@ -1,0 +1,2 @@
+saudacao não mostra nada: ela devolve "Ola, " + nome + "!". Quem mostra
+é a main. Já linha mostra, e não tem tipo de retorno.

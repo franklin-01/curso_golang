@@ -1,0 +1,34 @@
+EXERCÍCIO 02/04/4 - CAIXA DO BANCO
+========================================================================
+
+REVISA: 00/04 (go build), 01/05 (Scan e Printf), 02/01 (if), 02/02
+        (switch)
+
+Faça um menu que se repete até o usuário escolher sair. O saldo começa
+em zero. As opções:
+
+  1  depositar: lê um valor e soma ao saldo
+  2  sacar: lê um valor e tira do saldo
+  3  mostrar o saldo
+  0  sair
+
+Exemplo de execução:
+
+  Opcao: 1
+  Valor: 100
+  Deposito feito
+  Opcao: 2
+  Valor: 500
+  Saldo insuficiente
+  Opcao: 2
+  Valor: 30
+  Saque feito
+  Opcao: 3
+  Saldo: R$ 70.00
+  Opcao: 0
+  Ate logo
+
+Valores zerados ou negativos mostram "Valor invalido" e não mudam o
+saldo. Uma opção que não existe mostra "Opcao invalida".
+
+No fim, compile com o nome banco.

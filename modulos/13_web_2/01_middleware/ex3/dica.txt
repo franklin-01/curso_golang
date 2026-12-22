@@ -1,0 +1,4 @@
+Em Encadear, percorra os middlewares de trás para a frente, com
+slices.Backward. strings.Cut separa "Bearer" da chave, e
+strings.EqualFold compara sem diferenciar maiúsculas. SemCache serve
+como um Middleware, porque tem o mesmo tipo.

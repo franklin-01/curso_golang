@@ -1,0 +1,33 @@
+EXERCÍCIO 11/02/5 - DESAFIO: GUARDA-CHAVES
+========================================================================
+
+REVISA: 08/projeto (armazém), módulo 09 (testes), 10/04, 11/01 e 11/02
+
+Um servidor que guarda textos por chave, e que várias pessoas editam sem
+apagar o trabalho umas das outras. O go.mod (module chaves) já existe na
+pasta ex5. Crie chaves.go, no pacote chaves:
+
+  Novo() http.Handler
+
+  GET /chaves/{chave...}      200 e o texto; 404 se não existe. A chave
+                              pode ter barras: /chaves/config/cor
+  PUT /chaves/{chave...}      grava o corpo: 201 se criou, 204 se trocou
+  DELETE /chaves/{chave...}   204, ou 404
+  GET /chaves                 as chaves em ordem, uma por linha. Com
+                              ?prefixo=config/, só as que começam assim
+
+Textos de até 1000 bytes; acima disso, 413, sem mudar nada. Uma chave
+vazia (/chaves/) dá 400 ao gravar.
+
+VERSÕES. A versão de uma chave começa em 1 e aumenta a cada gravação.
+GET e PUT devolvem a versão no cabeçalho ETag, entre aspas: ETag: "3".
+
+  - GET com If-None-Match: "3", se a versão é a 3: responde 304, sem
+    corpo. O cliente já tem o texto;
+  - PUT ou DELETE com If-Match: "3", se a versão NÃO é a 3, ou se a
+    chave não existe: responde 412 e não muda nada. Alguém editou antes;
+  - apagar e criar de novo NÃO volta a versão para 1: ela continua de
+    onde estava.
+
+Crie chaves_test.go, no pacote chaves_test, com pelo menos 8 testes. O
+corretor vai pôr defeitos no código.

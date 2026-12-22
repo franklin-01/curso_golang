@@ -1,0 +1,2 @@
+return a / b, a % b
+Na main: quociente, resto := dividir(17, 5)

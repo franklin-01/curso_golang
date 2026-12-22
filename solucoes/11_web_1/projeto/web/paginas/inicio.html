@@ -1,0 +1,25 @@
+{{define "conteudo"}}
+<form method="post" action="/recados">
+  <p><label>Nome <input name="autor" value="{{.Autor}}"></label></p>
+  {{with .Erros.autor}}<p class="erro">{{.}}</p>{{end}}
+  <p><label>Recado <textarea name="texto">{{.Texto}}</textarea></label></p>
+  {{with .Erros.texto}}<p class="erro">{{.}}</p>{{end}}
+  <button>Deixar recado</button>
+</form>
+<form method="get" action="/">
+  <input name="busca" value="{{.Busca}}"> <button>Buscar</button>
+</form>
+{{range .Recados}}
+<article>
+  <p><strong>{{.Autor}}</strong> <time>{{.Criado.Format "02/01/2006 15:04"}}</time></p>
+  <p class="texto">{{.Texto}}</p>
+  <form method="post" action="/recados/{{.ID}}/apagar"><button>Apagar</button></form>
+</article>
+{{else}}
+<p>Nenhum recado.</p>
+{{end}}
+<nav>
+  {{with .Novos}}<a href="{{.}}">mais novos</a>{{end}}
+  {{with .Antigos}}<a href="{{.}}">mais antigos</a>{{end}}
+</nav>
+{{end}}

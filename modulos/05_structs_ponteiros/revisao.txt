@@ -1,0 +1,55 @@
+REVISÃO DO MÓDULO 05
+========================================================================
+
+Responda sem consultar as aulas. Depois confira.
+
+PERGUNTAS
+------------------------------------------------------------------------
+
+  1. Quando usar uma struct em vez de vários slices ou maps?
+  2. Se b := a, sendo a uma struct, mudar b.Nome muda a.Nome?
+  3. O que & e * fazem?
+  4. O que acontece ao usar *p quando p é nil?
+  5. Por que o fmt.Scan precisa de & ?
+  6. Qual é a diferença entre um receptor (c Conta) e (c *Conta)?
+  7. Por que o range com valor não muda os itens de um slice de structs?
+  8. O que o método String() faz por um tipo?
+  9. O que é embutir uma struct em outra?
+
+DESCUBRA O RESULTADO (sem executar)
+------------------------------------------------------------------------
+
+  type Ponto struct{ X int }
+
+  func f(p Ponto)   { p.X = 10 }
+  func g(p *Ponto)  { p.X = 20 }
+
+  a := Ponto{X: 1}
+  f(a)
+  fmt.Println(a.X)
+  g(&a)
+  fmt.Println(a.X)
+
+EU CONSIGO...
+------------------------------------------------------------------------
+
+  [ ] criar uma struct e um slice dela
+  [ ] desenhar no papel uma variável e um ponteiro para ela
+  [ ] escolher entre receptor de valor e de ponteiro
+  [ ] escrever um tipo com métodos que protegem as suas regras
+
+RESPOSTAS
+------------------------------------------------------------------------
+
+  1. Quando vários dados descrevem a mesma coisa.
+  2. Não. A atribuição copia todos os campos.
+  3. & dá o endereço de uma variável; * acessa o que está no endereço.
+  4. panic: invalid memory address or nil pointer dereference.
+  5. Para poder mudar a variável de quem chamou.
+  6. O primeiro recebe uma cópia; o segundo pode mudar o original.
+  7. A variável do range é uma cópia. Use o índice.
+  8. Define como ele aparece no Println e no %v ou %s.
+  9. Colocar o tipo sem nome de campo: os campos e métodos dele ficam
+     acessíveis direto.
+
+  Resultado do programa: 1 e 20

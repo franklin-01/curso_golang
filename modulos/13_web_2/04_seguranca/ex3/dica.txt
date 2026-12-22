@@ -1,0 +1,4 @@
+Leia uma função de cada vez, e pergunte: que valores vêm do visitante, e
+onde eles vão parar? Quem pode chamar isto? O que aparece se der erro?
+Há falhas em: buscar (2), arquivo, entrar (3), ver e apagar (2), e
+falhar. E a proteção contra CSRF vale para o site todo.

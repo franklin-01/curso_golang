@@ -1,0 +1,116 @@
+PROJETO 10 - VERIFICADOR DE SITES
+========================================================================
+
+REVISA: módulos 06 a 10
+
+Um programa que visita vários sites ao mesmo tempo e diz quais estão
+funcionando. É o seu primeiro contato com a web, e o último projeto
+antes de você criar os seus próprios servidores.
+
+O PROGRAMA
+------------------------------------------------------------------------
+
+  verificar [-n 5] [-prazo 2s] [-json] [URL...]
+
+  $ ./verificar < lista.txt
+  ok     200  http://localhost:8080/ok
+  falha  404  http://localhost:8080/sumiu
+  falha  -    http://localhost:9999/: sem conexao
+  3 verificado(s): 1 ok, 2 com falha
+
+  -n          quantos sites visitar ao mesmo tempo
+  -prazo      quanto esperar por cada um
+  -json       mostra só uma lista JSON, sem o resumo:
+                [{"url": "...", "status": 200, "ms": 12, "erro": ""}]
+              com status 0 quando não houve resposta
+
+Sem URLs nos argumentos, lê uma por linha da entrada, ignorando as
+linhas vazias e as que começam com #.
+
+  - um site está ok se responder com status de 200 a 299;
+  - os resultados saem na ORDEM em que os sites foram informados;
+  - os erros aparecem assim, tanto no texto quanto no JSON:
+      prazo esgotado       demorou mais que o prazo
+      cancelado            o usuário teclou Ctrl+C
+      sem conexao          qualquer outro erro
+  - com Ctrl+C, para tudo na hora e mostra o que já foi verificado; os
+    outros aparecem como cancelado;
+  - código 0 se todos estão ok; 1 se algum falhou; 2 se nenhuma URL foi
+    informada, com "Erro: nenhuma URL" no stderr, ou se -n ou -prazo não
+    for maior que zero, com "Erro: -n e -prazo devem ser maiores que
+    zero".
+
+A ORGANIZAÇÃO
+------------------------------------------------------------------------
+
+  go.mod                        module exemplo.com/verificar (pronto)
+  servidor/main.go              servidor de testes (pronto)
+  verifica/verifica.go          a lógica, sem nada de rede
+  verifica/verifica_test.go     os seus testes
+  main.go                       opções, rede e tela
+  leia.txt
+
+O PACOTE VERIFICA
+------------------------------------------------------------------------
+
+  type Buscador interface {
+      Buscar(ctx context.Context, url string) (status int, err error)
+  }
+
+  type Resultado struct {
+      URL    string          `json:"url"`
+      Status int             `json:"status"`
+      MS     int64           `json:"ms"`
+      Erro   string          `json:"erro"`
+  }
+
+  (r Resultado) OK() bool
+
+  Todos(ctx context.Context, b Buscador, urls []string, n int,
+      prazo time.Duration) []Resultado
+      no máximo n buscas ao mesmo tempo, cada uma com um contexto com o
+      prazo. Se o ctx for cancelado, as que ainda não começaram não
+      começam. Um n menor que 1 vale 1
+
+Como a rede fica atrás de uma interface, os testes usam um dublê: são
+rápidos e funcionam sem internet. Escreva pelo menos 6, no pacote
+verifica_test.
+
+VISITAR UM SITE
+------------------------------------------------------------------------
+
+O módulo 11 explica a web com calma. Por enquanto, isto basta, com o
+pacote net/http:
+
+  req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+  if err != nil {
+      return 0, err
+  }
+  resp, err := http.DefaultClient.Do(req)
+  if err != nil {
+      return 0, err
+  }
+  defer resp.Body.Close()        // sempre feche o corpo da resposta
+  return resp.StatusCode, nil
+
+Quando o ctx vence ou é cancelado, o Do devolve um erro que embrulha
+context.DeadlineExceeded ou context.Canceled. Use errors.Is.
+
+O SERVIDOR DE TESTES
+------------------------------------------------------------------------
+
+Em outro terminal, na pasta do projeto:
+
+  $ go run ./servidor
+  Servindo em http://localhost:8080
+
+  /ok        responde na hora, com 200
+  /lento     responde depois de 5 segundos
+  /erro      responde com 500
+  o resto    responde com 404
+
+ENTREGA
+------------------------------------------------------------------------
+
+  - sem corridas, aprovado pelo go vet ./... e formatado;
+  - um leia.txt que explique como usar e como executar os testes.

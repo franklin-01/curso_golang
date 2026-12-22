@@ -1,0 +1,2 @@
+compila
+exata "Ola, mundo!"

@@ -1,0 +1,14 @@
+EXERCÍCIO 00/02/4 - ARRUMANDO A BAGUNÇA
+========================================================================
+
+REVISA: 00/01 (ls -a, ocultos, > e caminhos)
+
+A pasta bagunca, dentro de ex4, tem arquivos misturados. Organize:
+
+1. Crie, dentro de ex4, as pastas textos e registros.
+2. Mova todos os arquivos .txt de bagunca para textos.
+3. Mova todos os arquivos .log de bagunca para registros.
+4. Apague os arquivos .tmp de bagunca. Atenção: um deles está oculto.
+5. A pasta bagunca deve ficar vazia. Apague-a também.
+6. Grave a lista de arquivos da pasta textos em indice.txt, na pasta
+   ex4.

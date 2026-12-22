@@ -1,0 +1,118 @@
+AULA 07/01 - ARQUIVOS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Guardar dados que continuam existindo depois que o programa termina.
+
+LER TUDO DE UMA VEZ
+------------------------------------------------------------------------
+
+  dados, err := os.ReadFile("poema.txt")
+  if err != nil {
+      fmt.Println("Erro:", err)
+      return
+  }
+  texto := string(dados)
+
+ReadFile devolve um []byte, isto é, os bytes do arquivo. A conversão
+string(dados) os transforma em texto.
+
+O caminho é relativo à pasta em que você ESTÁ ao executar o programa,
+e não à pasta do código.
+
+GRAVAR TUDO DE UMA VEZ
+------------------------------------------------------------------------
+
+  err := os.WriteFile("saida.txt", []byte("Ola\n"), 0o644)
+
+Se o arquivo não existe, é criado. Se existe, o conteúdo antigo é
+APAGADO. O 0o644 são as permissões: você lê e grava, os outros só leem
+(o mesmo que ls -l mostra como rw-r--r--).
+
+LER LINHA POR LINHA
+------------------------------------------------------------------------
+
+Um arquivo enorme pode não caber na memória. Abra-o e use o Scanner que
+você já conhece:
+
+  f, err := os.Open("log.txt")
+  if err != nil {
+      return err
+  }
+  defer f.Close()
+
+  leitor := bufio.NewScanner(f)
+  for leitor.Scan() {
+      fmt.Println(leitor.Text())
+  }
+  return leitor.Err()
+
+  - Todo arquivo aberto precisa ser fechado. O defer garante isso em
+    qualquer saída da função;
+  - o defer vem DEPOIS de conferir o erro;
+  - leitor.Err() conta se a leitura parou por um problema. No fim
+    normal do arquivo, devolve nil.
+
+CRIAR E ACRESCENTAR
+------------------------------------------------------------------------
+
+  f, err := os.Create("novo.txt")      // cria ou apaga o que havia
+
+Para acrescentar no fim, sem apagar:
+
+  f, err := os.OpenFile("diario.txt",
+      os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
+
+O | junta as opções: acrescentar, criar se não existir, só escrever.
+
+Para escrever em um arquivo aberto, use a família Fprint. É igual ao
+que você conhece, com o destino na frente:
+
+  fmt.Fprintln(f, "uma linha")
+  fmt.Fprintf(f, "%s: %d\n", nome, idade)
+
+Ao gravar, o Close também pode falhar (disco cheio, por exemplo). Por
+isso, em código cuidadoso, a função termina com return f.Close().
+
+O ARQUIVO NÃO EXISTE
+------------------------------------------------------------------------
+
+Muitas vezes isso não é um problema: na primeira execução, ainda não há
+nada salvo. Reconheça a situação com errors.Is:
+
+  dados, err := os.ReadFile("dados.txt")
+  if errors.Is(err, os.ErrNotExist) {
+      return nil, nil              // primeira vez: comeca vazio
+  }
+  if err != nil {
+      return nil, err              // outro problema
+  }
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/compras. Execute-o duas vezes e veja o
+arquivo criado com cat compras.txt.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  open x.txt: no such file or directory
+      O arquivo não está na pasta em que você executou o programa.
+      Confira com pwd e ls.
+
+  Uma linha a mais no fim
+      strings.Split(texto, "\n") de um texto que termina com \n devolve
+      um último item vazio. Use antes strings.TrimRight(texto, "\n"),
+      ou o Scanner.
+
+  write x.txt: bad file descriptor
+      O arquivo foi aberto com os.Open, que é só para leitura.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 07/01
+  ./curso abrir 07/01/1

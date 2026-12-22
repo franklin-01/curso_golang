@@ -1,0 +1,31 @@
+MÓDULO 13 - WEB II: USUÁRIOS E SEGURANÇA
+========================================================================
+
+Duração: 4 dias de estudo.
+
+Ao terminar, você será capaz de:
+
+  - escrever middlewares, que cuidam do que é comum a todas as rotas;
+  - lembrar de um visitante entre um pedido e outro;
+  - criar contas, com senhas guardadas do jeito certo;
+  - decidir quem pode fazer o quê;
+  - reconhecer e fechar as falhas mais comuns em aplicações web.
+
+Tópicos:
+
+  01  Middleware
+  02  Cookies e sessões
+  03  Senhas e login
+  04  Segurança
+  Projeto: login na aplicação
+
+A partir do tópico 03, os programas usam o pacote golang.org/x/crypto,
+para guardar senhas. Como no módulo 12, o Go o baixa sozinho na primeira
+vez, com internet.
+
+UM AVISO
+------------------------------------------------------------------------
+
+As técnicas de ataque deste módulo servem para testar os SEUS programas,
+no seu computador. Testá-las no site de outra pessoa, sem autorização, é
+crime.

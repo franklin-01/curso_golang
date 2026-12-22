@@ -1,0 +1,24 @@
+EXERCÍCIO 12/01/4 - DE CSV PARA SQL
+========================================================================
+
+REVISA: 04/04 (textos), 06/02 (erros), 11/03/4 (CSV), 12/01
+
+Crie main.go na pasta ex4: um programa que lê um CSV da entrada e mostra
+os comandos SQL que criam e preenchem uma tabela.
+
+  $ ./csv2sql pessoas <dados.csv
+  $ ./csv2sql pessoas <dados.csv | sqlite3 pessoas.db
+
+  - a primeira linha do CSV tem os nomes das colunas;
+  - o tipo de cada coluna é INTEGER, se todos os valores forem inteiros;
+    REAL, se todos forem números; senão, TEXT. As células vazias não
+    contam, e viram NULL. Uma coluna toda vazia é TEXT;
+  - a tabela e as colunas só podem ter letras sem acento, números e _, e
+    não começam com número. Qualquer outra coisa é um erro, porque os
+    nomes não podem ser protegidos com aspas simples:
+      Erro: nome invalido: "x; DROP TABLE y"
+  - as aspas dentro dos textos são duplicadas;
+  - tudo fica entre BEGIN; e COMMIT;, para gravar tudo ou nada.
+
+Sem o nome da tabela: Uso: csv2sql tabela, no stderr, com código 2. Os
+outros erros: código 1, sem mostrar SQL pela metade.

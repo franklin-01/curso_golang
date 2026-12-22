@@ -1,0 +1,2 @@
+Converta as duas com time.Parse(time.DateOnly, ...), conferindo cada
+erro. Depois: int(b.Sub(a).Hours() / 24).

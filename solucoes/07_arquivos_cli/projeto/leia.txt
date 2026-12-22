@@ -1,0 +1,14 @@
+Tarefas - gerenciador de tarefas para o terminal
+
+Para compilar:  go build -o tarefas .
+Para instalar:  go install .
+
+Comandos:
+  tarefas adicionar [-prioridade P] [-vence DATA] TEXTO...
+      P e alta, media ou baixa
+  tarefas listar [-todas] [-json] [-hoje DATA]
+  tarefas feito ID
+  tarefas remover ID
+
+As datas usam o formato 2026-03-10. Os dados ficam em ~/.tarefas.json,
+ou no arquivo da variavel de ambiente TAREFAS_ARQUIVO.

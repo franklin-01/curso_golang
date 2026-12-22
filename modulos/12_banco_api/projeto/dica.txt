@@ -1,0 +1,7 @@
+A ordem mais fácil: tarefa, banco, api, servidor, cliente, comando. Use
+o curl antes de escrever o cliente. No PATCH, leia a tarefa, aplique os
+campos (ponteiros), valide e grave. Várias vezes a mesma opção: fs.Func(
+"etiqueta", "...", func(s string) error { ... }). No banco, a busca com
+instr(lower(titulo), ?) > 0 só ignora maiúsculas sem acento, o que
+basta. Uma consulta por tarefa para buscar as etiquetas é simples; uma
+consulta só é melhor.

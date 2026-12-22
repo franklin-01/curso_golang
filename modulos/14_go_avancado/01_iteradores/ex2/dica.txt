@@ -1,0 +1,4 @@
+Os contadores ficam DENTRO da função que recebe o yield: fora dela, a
+segunda volta começaria do número em que a primeira parou. Em Primeiros,
+retorne logo depois de entregar o último, e não no começo da volta
+seguinte.

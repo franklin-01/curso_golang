@@ -1,0 +1,128 @@
+AULA 01/04 - OPERADORES
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Fazer contas, comparar valores e combinar condições.
+
+CONTAS
+------------------------------------------------------------------------
+
+  +    soma             7 + 2     9
+  -    subtração        7 - 2     5
+  *    multiplicação    7 * 2     14
+  /    divisão          7 / 2     3   (veja abaixo!)
+  %    resto            7 % 2     1
+
+A DIVISÃO TEM UMA PEGADINHA
+------------------------------------------------------------------------
+
+Entre dois int, o resultado é int, e as casas decimais somem:
+
+  fmt.Println(7 / 2)          // 3
+  fmt.Println(7.0 / 2.0)      // 3.5
+
+Com variáveis int, converta ANTES de dividir:
+
+  soma := 7
+  media := float64(soma) / 2      // 3.5
+
+Se converter depois, é tarde: float64(soma / 2) dá 3.
+
+Dividir um int por zero interrompe o programa com um erro.
+
+PARA QUE SERVE O RESTO
+------------------------------------------------------------------------
+
+O % dá o que sobra de uma divisão inteira. Ele é muito útil:
+
+  17 % 5         2: 17 dividido por 5 dá 3, e sobram 2
+  130 / 60       2 horas...
+  130 % 60       ...e 10 minutos
+  n % 2          0 se n é par
+
+O % só funciona com inteiros.
+
+QUEM VEM PRIMEIRO
+------------------------------------------------------------------------
+
+Como na escola: primeiro * / %, depois + e - . Os parênteses mudam a
+ordem:
+
+  2 + 3 * 4        14
+  (2 + 3) * 4      20
+
+Na dúvida, use parênteses: eles também ajudam quem lê.
+
+ATALHOS PARA MUDAR UMA VARIÁVEL
+------------------------------------------------------------------------
+
+  pontos = pontos + 10     pega o valor atual, soma 10 e guarda
+  pontos += 10             a mesma coisa, mais curto
+  pontos -= 3              diminui 3
+  pontos *= 2              dobra
+  pontos++                 soma 1
+  pontos--                 diminui 1
+
+COMPARAÇÕES
+------------------------------------------------------------------------
+
+Uma comparação é uma pergunta. A resposta é um bool:
+
+  ==    igual               5 == 5     true
+  !=    diferente           5 != 5     false
+  >     maior               5 > 3      true
+  <     menor               5 < 3      false
+  >=    maior ou igual      5 >= 5     true
+  <=    menor ou igual      5 <= 4     false
+
+  idade := 20
+  adulto := idade >= 18      // true
+
+Não confunda: = guarda um valor; == compara dois valores.
+
+COMBINAR PERGUNTAS
+------------------------------------------------------------------------
+
+  &&    E      true só se os dois lados forem true
+  ||    OU     true se pelo menos um lado for true
+  !     NÃO    inverte
+
+  temIngresso := true
+  podeEntrar := adulto && temIngresso      // true
+  naoPode := !podeEntrar                   // false
+
+Para saber se um número está entre dois valores, faça duas perguntas:
+
+  entre := nota >= 0 && nota <= 10
+
+O jeito da matemática, 0 <= nota <= 10, não existe em Go.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo completo está em exemplos/compra. Antes de executar, anote em
+um papel o resultado que espera de cada linha.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  A média veio sem casas decimais
+      Foi uma divisão entre int. Converta antes de dividir.
+
+  mismatched types int and float64
+      Os dois lados da conta precisam ter o mesmo tipo.
+
+  invalid operation: operator ! not defined on ...
+      O ! só funciona com bool.
+
+  Resultado como 0.30000000000000004
+      Normal: o computador guarda números com casas decimais de forma
+      aproximada. A aula 01/05 mostra como escolher as casas.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 01/04
+  ./curso abrir 01/04/1

@@ -1,0 +1,4 @@
+O mux anota o Pattern no *http.Request que ele recebe. r.WithContext
+cria OUTRO: guarde-o em uma variável, e leia o Pattern dela. Para o
+status e os bytes, uma struct que embute o http.ResponseWriter e tem
+Unwrap. Sem WriteHeader, o status é 200.

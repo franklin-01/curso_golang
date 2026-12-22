@@ -1,0 +1,14 @@
+EXERCÍCIO 13/04/1 - OS CABEÇALHOS DE PROTEÇÃO
+========================================================================
+
+Complete cabecalhos.go. Proteger põe em toda resposta:
+
+  Content-Security-Policy: default-src 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: same-origin
+
+  - com https true, também Strict-Transport-Security: max-age=31536000;
+  - recusa pedidos de outros sites que podem mudar alguma coisa, com a
+    proteção do próprio Go. As origens da lista confiaveis são aceitas.
+    Uma origem mal escrita é um erro de Proteger;
+  - os cabeçalhos aparecem também nas respostas recusadas.

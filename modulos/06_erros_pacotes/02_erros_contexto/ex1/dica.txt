@@ -1,0 +1,2 @@
+var ErrEsgotado = errors.New("produto esgotado"), fora das funções. Na
+main: if errors.Is(err, ErrEsgotado)

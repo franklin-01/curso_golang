@@ -1,0 +1,21 @@
+EXERCÍCIO 07/04/3 - ESPIAR UM ARQUIVO
+========================================================================
+
+REVISA: 07/01 (Scanner), 07/03 (stdin quando não há arquivo), flag
+
+Crie main.go na pasta ex3: um comando que mostra um pedaço de um texto.
+
+  -inicio N      primeira linha a mostrar (padrão 1)
+  -linhas N      quantas linhas mostrar (padrão 10)
+  -numerar       põe o número da linha na frente ("%4d  ")
+
+  $ ./espiar -inicio 2 -linhas 2 -numerar poema.txt
+     2  segunda linha
+     3  terceira linha
+
+Sem arquivo, lê a entrada: seq 100 | ./espiar -linhas 3
+
+Pare de ler assim que mostrar a última linha pedida: não percorra um
+arquivo enorme à toa. -inicio e -linhas menores que 1, ou mais de um
+arquivo, são erro de uso: "Uso: espiar [opcoes] [ARQUIVO]", código 2. Um
+arquivo que não abre: "Erro: " e o erro, código 1.

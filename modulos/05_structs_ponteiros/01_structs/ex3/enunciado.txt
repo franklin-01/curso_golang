@@ -1,0 +1,23 @@
+EXERCÍCIO 05/01/3 - EQUIPE
+========================================================================
+
+REVISA: 04/01 (filtro), 04/02 (SortFunc e Clone), structs
+
+Crie main.go na pasta ex3 com:
+
+  type Pessoa struct                        Nome (string), Idade (int)
+  porIdade(lista []Pessoa) []Pessoa         uma lista NOVA, da mais nova
+                                            para a mais velha; empate em
+                                            ordem alfabética
+  adultos(lista []Pessoa) []Pessoa          só quem tem 18 ou mais
+  aniversario(lista []Pessoa, nome string) bool
+      soma 1 à idade da pessoa, na própria lista; false se não achar
+
+A main começa com Rui 30, Ana 17 e Bia 22. Faz o aniversário da Ana,
+tenta o do Leo e mostra:
+
+  Leo nao encontrado
+  Ana 18
+  Bia 22
+  Rui 30
+  Adultos: 3

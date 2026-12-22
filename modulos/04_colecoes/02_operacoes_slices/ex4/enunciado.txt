@@ -1,0 +1,23 @@
+EXERCÍCIO 04/02/4 - MEDIANA E PÓDIO
+========================================================================
+
+REVISA: 01/04 (resto e divisão), 02/03 (for), 03/01 a 03/03
+
+A MEDIANA é o valor do meio de uma lista ordenada. Com quantidade par,
+é a média dos dois do meio. Crie main.go na pasta ex4 com:
+
+  mediana(valores []float64) (float64, bool)
+      false para lista vazia; não muda a lista recebida
+  podio(valores []float64, n int) []float64
+      os n maiores, do maior para o menor; se houver menos de n,
+      devolve todos; também não muda a lista
+
+A main lê uma quantidade e os tempos, e mostra:
+
+  Quantidade: 5
+  Tempos: 9 2 7 4 5
+  Mediana: 5.00
+  Podio: [9 7 5]
+  Na ordem lida: [9 2 7 4 5]
+
+Com quantidade 0, mostre só: Sem dados

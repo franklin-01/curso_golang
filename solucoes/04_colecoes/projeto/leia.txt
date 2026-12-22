@@ -1,0 +1,4 @@
+Contador de palavras
+
+Para compilar:  go build -o contador main.go
+Para usar:      ./contador < texto.txt

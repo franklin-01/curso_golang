@@ -1,0 +1,2 @@
+Embutir é escrever só o tipo: Veiculo. O caminhão ganha Acelerar de
+graça. No Descrever dele, chame c.Veiculo.Descrever().

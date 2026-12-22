@@ -1,0 +1,34 @@
+EXERCÍCIO 06/01/5 - DESAFIO: BANCO COM MOTIVOS
+========================================================================
+
+REVISA: módulos 03 a 05 e erros
+
+Crie main.go na pasta ex5 com um tipo Banco, que guarda contas (dono e
+saldo, int), e os métodos abaixo. Todos devolvem error:
+
+  Abrir(dono string) error
+  Depositar(dono string, valor int) error
+  Sacar(dono string, valor int) error
+  Transferir(de, para string, valor int) error
+
+As mensagens:
+
+  conta ja existe: Ana
+  conta nao encontrada: Leo
+  valor invalido: -5
+  saldo insuficiente: tem 30, precisa de 50
+
+Transferir aproveita Sacar e Depositar e acrescenta contexto:
+
+  transferencia: conta nao encontrada: Leo
+
+Se o depósito falhar, o dinheiro NÃO pode sumir da conta de origem.
+
+A main lê comandos: abrir DONO, depositar DONO VALOR, sacar DONO VALOR,
+transferir DE PARA VALOR. Ela mostra "ok" ou "erro: " e a mensagem. Um
+comando errado mostra "erro: comando invalido", e um número errado,
+"erro: numero invalido: "x"". No fim, os saldos em ordem alfabética:
+
+  ok
+  erro: conta nao encontrada: Leo
+  Ana: 30

@@ -1,0 +1,100 @@
+PROJETO 12 - API DE TAREFAS
+========================================================================
+
+REVISA: 07/projeto (gerenciador de tarefas), 11/projeto, módulo 12
+
+O gerenciador de tarefas do módulo 07 vira uma API, com banco, e ganha
+um cliente na linha de comando. São dois programas no mesmo módulo.
+
+A ORGANIZAÇÃO
+------------------------------------------------------------------------
+
+  go.mod                    module exemplo.com/tarefas (pronto)
+  tarefa/tarefa.go          tipos, validação, erros e a interface
+                            Armazem
+  banco/banco.go            SQLite, com migrações
+  api/api.go                os handlers
+  cliente/cliente.go        o cliente HTTP
+  cmd/servidor/main.go      o servidor
+  cmd/tarefas/main.go       o comando
+  leia.txt, e os seus testes em cada pacote
+
+O PACOTE TAREFA
+------------------------------------------------------------------------
+
+  type Tarefa struct    ID int64, Titulo string, Feita bool, Prazo
+                        string (como 2026-03-10, ou ""), Etiquetas
+                        []string; no JSON, os nomes em minúsculas
+  type Filtro struct    Feita *bool; Etiqueta, Busca string;
+                        Depois int64; Limite int
+  ErrNaoExiste          "tarefa nao existe"
+  ErroValidacao         tem Campos map[string]string
+
+  (t Tarefa) Validar() (Tarefa, error)
+        arruma e confere: o título, sem espaços em volta, tem de 1 a 100
+        caracteres; o prazo é uma data ou vazio; as etiquetas ficam em
+        minúsculas, em ordem e sem repetição, e nenhuma é vazia. Um
+        *ErroValidacao diz todos os campos errados: titulo, prazo,
+        etiquetas
+
+  type Armazem interface
+      Criar(ctx, t Tarefa) (Tarefa, error)
+      Ver(ctx, id int64) (Tarefa, error)
+      Listar(ctx, f Filtro) ([]Tarefa, error)      em ordem de id
+      Mudar(ctx, t Tarefa) error
+      Apagar(ctx, id int64) error
+
+O PACOTE BANCO
+------------------------------------------------------------------------
+
+  Abrir(arquivo string) (*Banco, error), Fechar() error, e um
+  tarefa.Armazem. As etiquetas ficam em outra tabela.
+
+O PACOTE API
+------------------------------------------------------------------------
+
+  Nova(a tarefa.Armazem) http.Handler
+
+  POST /tarefas        201 e Location
+  GET /tarefas         {"itens": [...], "proximo": 20}. Aceita
+                       feita=true ou false, etiqueta, busca (no título,
+                       sem diferenciar maiúsculas), depois e limite
+                       (padrão 20, máximo 100). proximo só existe se há
+                       mais
+  GET /tarefas/{id}
+  PATCH /tarefas/{id}  só os campos mandados; responde a tarefa inteira
+  DELETE /tarefas/{id} 204
+
+Erros: {"erro": "..."}, e nos 422 também "campos". 400 para JSON errado,
+campos desconhecidos (id também) e opções inválidas; 404; 500 com "erro
+interno", sem detalhes. etiquetas é sempre uma lista na resposta.
+
+OS PROGRAMAS
+------------------------------------------------------------------------
+
+  $ ./servidor -porta 8080 -banco tarefas.db
+  encerra com cuidado no Ctrl+C e no SIGTERM, com o código 0
+
+  $ ./tarefas -api http://localhost:8080 nova -prazo 2026-03-10
+        -etiqueta casa -etiqueta urgente comprar pao
+  tarefa 1 criada
+  $ ./tarefas listar            também -etiqueta X e -todas
+  1 [ ] comprar pao (2026-03-10) #casa #urgente
+  $ ./tarefas feita 1
+  tarefa 1 feita
+  $ ./tarefas apagar 1
+  tarefa 1 apagada
+
+  - listar mostra só as que faltam; com -todas, as feitas também, com
+    [x]. Percorre todas as páginas. Sem nenhuma: nenhuma tarefa;
+  - o endereço padrão da API é http://localhost:8080;
+  - erros no stderr, com "Erro: ". Uso errado: código 2; o resto, 1. Os
+    campos errados aparecem na mensagem.
+
+ENTREGA
+------------------------------------------------------------------------
+
+  - pelo menos 20 testes, com cobertura de 70% nos pacotes tarefa,
+    banco, api e cliente;
+  - formatado e aprovado pelo go vet; leia.txt explica como executar e
+    como testar.

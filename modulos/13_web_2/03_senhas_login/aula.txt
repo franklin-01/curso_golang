@@ -1,0 +1,123 @@
+AULA 13/03 - SENHAS E LOGIN
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Criar contas, conferir senhas e decidir quem pode fazer o quê.
+
+NUNCA GUARDE UMA SENHA
+------------------------------------------------------------------------
+
+Bancos vazam. Quem recebe uma cópia do seu não pode descobrir as senhas,
+que muita gente repete em outros sites. Guarde um hash, mas não qualquer
+um: um computador testa bilhões de SHA-256 por segundo. O bcrypt é lento
+de propósito, e mistura um SAL, um texto sorteado para cada senha, que
+impede atacar todas de uma vez.
+
+  go get golang.org/x/crypto/bcrypt
+
+  hash, err := bcrypt.GenerateFromPassword(
+      []byte(senha), bcrypt.DefaultCost)
+  // $2a$10$N9qo8uLOickgx2ZMRZoMye...: guarde este texto
+
+  err := bcrypt.CompareHashAndPassword(hash, []byte(senha))
+  if errors.Is(err, bcrypt.ErrMismatchedHashAndPassword) {
+      // senha errada
+  }
+
+O sal e o custo vão dentro do próprio texto. Cada ponto a mais no custo
+dobra o tempo; o padrão, 10, leva algumas dezenas de milissegundos. O
+bcrypt só aceita até 72 bytes: confira antes.
+
+E o SHA-256 da aula passada? Serve para os códigos de sessão, que têm
+128 bits sorteados e não se adivinham. Uma senha se adivinha.
+
+BOAS REGRAS PARA SENHAS
+------------------------------------------------------------------------
+
+  - um mínimo de tamanho (10 caracteres), e nada de exigir símbolos;
+  - recuse as mais comuns (1234567890, senha12345) e o próprio nome;
+  - nunca a mostre, nem no log, nem em um campo preenchido de novo;
+  - para trocar a senha, peça a atual.
+
+O LOGIN
+------------------------------------------------------------------------
+
+  1. Procure o usuário pelo nome.
+  2. Confira a senha.
+  3. Errou qualquer um dos dois: a MESMA mensagem, "nome ou senha
+     errados". Dizer "esse usuário não existe" entrega quem tem conta.
+  4. Acertou: encerre a sessão antiga, se há uma, e crie outra, com um
+     código novo. Assim, um código que alguém plantou antes não serve.
+
+Há um detalhe: se o usuário não existe e você responde na hora, sem o
+bcrypt, o TEMPO conta o segredo. Compare a senha com um hash de mentira.
+
+QUEM É, E O QUE PODE
+------------------------------------------------------------------------
+
+  AUTENTICAÇÃO   quem é esta pessoa? (login, sessão)       401 ou
+                                                           /entrar
+  AUTORIZAÇÃO    ela pode fazer isto?                      403 ou 404
+
+Um middleware cuida da primeira:
+
+  func (s *site) exigeLogin(h http.HandlerFunc) http.HandlerFunc {
+      return func(w http.ResponseWriter, r *http.Request) {
+          nome := s.usuario(r)
+          if nome == "" {
+              http.Redirect(w, r, "/entrar", http.StatusSeeOther)
+              return
+          }
+          h(w, r.WithContext(comUsuario(r.Context(), nome)))
+      }
+  }
+
+A segunda é conferida em CADA ação, com o dono do dado:
+
+  SELECT ... FROM notas WHERE id = ? AND dono = ?
+
+Esconder o botão não basta: o pedido pode ser feito com o curl. Esquecer
+essa conferência é a falha mais comum das aplicações web. Se a
+existência do dado também é segredo, responda 404 no lugar de 403.
+
+VOLTAR PARA ONDE ESTAVA
+------------------------------------------------------------------------
+
+Quem pediu /conta sem estar logado vai para /entrar?volta=/conta, e
+depois do login, para /conta. Mas o endereço veio do visitante. Só
+aceite caminhos do próprio site:
+
+  strings.HasPrefix(v, "/") && !strings.HasPrefix(v, "//") &&
+      !strings.Contains(v, `\`)
+
+//mau.example é outro site, e os navegadores tratam \ como /.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo em exemplos/custo mede o tempo de cada custo, e mostra que
+duas vezes a mesma senha dá dois textos diferentes. Quanto tempo levaria
+para testar um milhão de senhas no custo 10?
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  crypto/bcrypt: hashedPassword is not the hash of the given password
+      A senha está errada: é a mensagem de ErrMismatchedHashAndPassword.
+
+  crypto/bcrypt: hashedSecret too short to be a bcrypted password
+      O que foi guardado não é um hash. A coluna ficou vazia?
+
+  bcrypt: password length exceeds 72 bytes
+      Confira o tamanho antes. São bytes: "ã" vale dois.
+
+  Comparar com hash == outroHash
+      Nunca dá certo, por causa do sal. Use CompareHashAndPassword.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 13/03
+  ./curso abrir 13/03/1

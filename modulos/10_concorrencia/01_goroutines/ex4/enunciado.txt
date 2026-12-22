@@ -1,0 +1,21 @@
+EXERCÍCIO 10/01/4 - CONTAR EM PARALELO
+========================================================================
+
+REVISA: 07/01 (arquivos), 07/03 (argumentos), 08/02 (io.Reader)
+
+Crie main.go na pasta ex4: conta as palavras de cada arquivo informado,
+todos ao mesmo tempo, e mostra na ordem dos argumentos:
+
+  $ ./contar um.txt nada.txt dois.txt
+  um.txt: 3
+  dois.txt: 5
+  Total: 8
+
+No stderr:
+
+  Erro: open nada.txt: no such file or directory
+
+Um arquivo com erro não impede os outros, mas o código de saída é 1. Sem
+argumentos: "Uso: contar ARQUIVO...", no stderr, código 2.
+
+A contagem fica em contarPalavras(r io.Reader) (int, error).

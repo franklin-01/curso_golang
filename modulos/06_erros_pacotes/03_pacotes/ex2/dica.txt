@@ -1,0 +1,2 @@
+Os dois arquivos começam com package geometria. Na main, escreva
+geometria.Retangulo{Largura: 3, Altura: 4}.

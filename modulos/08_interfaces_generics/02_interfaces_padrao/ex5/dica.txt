@@ -1,0 +1,3 @@
+No Read: n, err := l.origem.Read(p); troque p[0] até p[n-1]; devolva n,
+err. No Write, faça uma cópia antes, porque o p não é seu. Normalize o
+passo: ((passo % 26) + 26) % 26.

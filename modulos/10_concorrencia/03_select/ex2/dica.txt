@@ -1,0 +1,3 @@
+O canal é um chan struct{}. Entrar é p.lugares <- struct{}{}; sair é
+<-p.lugares. Tentar e Sair usam select com default; Esperar, com
+time.After.

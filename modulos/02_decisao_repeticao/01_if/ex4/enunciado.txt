@@ -1,0 +1,24 @@
+EXERCÍCIO 02/01/4 - CARRINHO DE COMPRAS
+========================================================================
+
+REVISA: 00/04 (gofmt), 01/02 (constantes), 01/04 (contas), 01/05
+        (Scan e Printf)
+
+Leia o preço de um produto (float64) e a quantidade (int). O programa
+calcula o subtotal, o desconto, o frete e o total:
+
+  - desconto de 10% se o subtotal for 200 ou mais; de 5% se for 100 ou
+    mais; senão, não há desconto;
+  - o frete custa 15.00, mas é grátis se o valor COM desconto for 150
+    ou mais.
+
+Exemplo de execução:
+
+  Preco: 50
+  Quantidade: 3
+  Subtotal: R$ 150.00
+  Desconto: R$ 7.50
+  Frete: R$ 15.00
+  Total: R$ 157.50
+
+O valor do frete deve ser uma constante. Formate com gofmt.

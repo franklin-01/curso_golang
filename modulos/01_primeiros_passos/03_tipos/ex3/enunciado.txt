@@ -1,0 +1,23 @@
+EXERCÍCIO 01/03/3 - NOME COMPLETO
+========================================================================
+
+REVISA: 01/02 (variáveis), textos, len, conversão
+
+Crie na pasta ex3 um programa com estas variáveis:
+
+  nome := "Carla"
+  sobrenome := "Dias"
+  altura := 1.68
+
+O programa deve criar mais três variáveis a partir delas:
+
+  - completo: nome e sobrenome juntos, com um espaço no meio;
+  - tamanho: o tamanho de completo;
+  - metros: a altura convertida para int.
+
+E mostrar:
+
+  Nome completo: Carla Dias
+  Tamanho: 10
+  Altura: 1.68
+  Metros inteiros: 1

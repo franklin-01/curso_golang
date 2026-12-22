@@ -1,0 +1,164 @@
+AULA 12/04 - API COM JSON
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Criar um servidor para outros programas, e um programa que o usa.
+
+O QUE É UMA API
+------------------------------------------------------------------------
+
+Uma página HTML é para pessoas. Uma API responde DADOS, para programas:
+um aplicativo de celular, outra página, um comando. Hoje, quase todas
+usam HTTP com JSON. O costume mais comum se chama REST: o caminho é a
+coisa, e o método é a ação.
+
+  GET    /livros        a lista               200
+  POST   /livros        cria                  201 e Location
+  GET    /livros/3      um                    200 ou 404
+  PUT    /livros/3      troca inteiro         200 ou 404
+  PATCH  /livros/3      muda uma parte        200 ou 404
+  DELETE /livros/3      apaga                 204, sem corpo
+
+RESPONDER
+------------------------------------------------------------------------
+
+  func responder(w http.ResponseWriter, status int, dados any) {
+      w.Header().Set("Content-Type", "application/json")
+      w.WriteHeader(status)
+      if err := json.NewEncoder(w).Encode(dados); err != nil {
+          log.Println("responder:", err)
+      }
+  }
+
+O json.NewEncoder escreve direto em um io.Writer. Um slice nil vira
+null; quem usa a API espera uma lista. Comece com lista := []Livro{}.
+
+Os erros também são JSON, sempre com a mesma forma:
+
+  func falhar(w http.ResponseWriter, status int, mensagem string) {
+      responder(w, status, map[string]string{"erro": mensagem})
+  }
+
+LER
+------------------------------------------------------------------------
+
+  func ler(w http.ResponseWriter, r *http.Request, destino any) error {
+      d := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<20))
+      d.DisallowUnknownFields()
+      if err := d.Decode(destino); err != nil {
+          return err
+      }
+      if err := d.Decode(&struct{}{}); err != io.EOF {
+          return errors.New("ha mais de um valor")
+      }
+      return nil
+  }
+
+O DisallowUnknownFields recusa campos desconhecidos: quem escreve
+"preso" em vez de "preco" descobre na hora. O segundo Decode confere se
+não sobrou nada.
+
+  400   o JSON está errado
+  422   o JSON está certo, mas os dados não: preço negativo
+
+O QUE VEIO E O QUE NÃO VEIO
+------------------------------------------------------------------------
+
+Em um PATCH, só alguns campos são mandados. Com int, o zero e a ausência
+são iguais. Com um ponteiro, não:
+
+  var m struct {
+      Titulo *string `json:"titulo"`
+      Paginas *int   `json:"paginas"`
+  }
+  ...
+  if m.Titulo != nil {
+      livro.Titulo = *m.Titulo
+  }
+
+NOMES E DATAS
+------------------------------------------------------------------------
+
+Escolha os nomes dos campos e nunca mais os mude: há programas que
+dependem deles. Acrescentar um campo é seguro; tirar ou trocar, não. O
+time.Time vira 2026-03-10T18:04:05Z, o formato RFC 3339.
+
+`json:"senha"` em uma struct que vai na resposta é um vazamento. Use um
+tipo para o banco e outro para a resposta, ou `json:"-"`.
+
+O CLIENTE
+------------------------------------------------------------------------
+
+  cliente := &http.Client{Timeout: 10 * time.Second}
+
+  req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+  if err != nil {
+      return err
+  }
+  resp, err := cliente.Do(req)
+  if err != nil {
+      return err                      // rede: nem chegou a responder
+  }
+  defer resp.Body.Close()
+  if resp.StatusCode != http.StatusOK {
+      return fmt.Errorf("a API respondeu %s", resp.Status)
+  }
+  return json.NewDecoder(resp.Body).Decode(&livro)
+
+Os quatro cuidados: um prazo, sempre (o http.Get não tem nenhum!); o
+Close do corpo; o status, porque um 404 NÃO é um err; e o limite do que
+se lê, com io.LimitReader.
+
+Para mandar JSON, o corpo é um io.Reader:
+
+  dados, err := json.Marshal(livro)
+  req, err := http.NewRequestWithContext(ctx, http.MethodPost, url,
+      bytes.NewReader(dados))
+  req.Header.Set("Content-Type", "application/json")
+
+Crie um http.Client só e use-o sempre: ele guarda as conexões abertas.
+
+TESTAR O CLIENTE
+------------------------------------------------------------------------
+
+O httptest também tem um servidor de verdade, em uma porta livre:
+
+  srv := httptest.NewServer(http.HandlerFunc(
+      func(w http.ResponseWriter, r *http.Request) {
+          fmt.Fprint(w, `{"id": 1}`)
+      }))
+  defer srv.Close()
+  // use srv.URL no lugar do endereco da API
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/livros. Em outro terminal:
+
+  $ curl -i -d '{"titulo":"Go"}' http://localhost:8080/livros
+  $ curl -s http://localhost:8080/livros
+
+O programa jq, se instalado, deixa o JSON bonito: curl -s ... | jq
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  invalid character '<' looking for beginning of value
+      Veio HTML em vez de JSON. O endereço está certo? E o status?
+
+  Os campos chegam vazios
+      Não são exportados, ou a etiqueta json tem outro nome.
+
+  json: unknown field "preso"
+      É o DisallowUnknownFields trabalhando.
+
+  http: superfluous response.WriteHeader call
+      Falta um return depois de falhar.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 12/04
+  ./curso abrir 12/04/1

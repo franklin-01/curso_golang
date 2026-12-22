@@ -1,0 +1,10 @@
+EXERCÍCIO 02/02/1 - DIA DA SEMANA
+========================================================================
+
+O programa lê um número de 1 a 7 e mostra o dia da semana. Domingo é o
+dia 1. Complete os casos que faltam. Para outros números, mostre:
+
+  Dia invalido
+
+Os nomes, na ordem: Domingo, Segunda, Terca, Quarta, Quinta, Sexta,
+Sabado.

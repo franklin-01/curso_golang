@@ -1,0 +1,2 @@
+Um type switch com três casos úteis. No case string, tente o
+strconv.ParseFloat; se der erro, o valor vai para os ignorados.

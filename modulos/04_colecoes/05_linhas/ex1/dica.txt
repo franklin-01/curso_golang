@@ -1,0 +1,2 @@
+Crie o leitor com bufio.NewScanner(os.Stdin), chame leitor.Scan() e
+pegue leitor.Text(). O import passa a ter bufio, fmt, os e strings.

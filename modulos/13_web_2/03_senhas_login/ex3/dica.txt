@@ -1,0 +1,3 @@
+url.Values{"volta": {r.URL.RequestURI()}}.Encode() codifica o endereço.
+O middleware exigeLogin põe o nome no contexto. Confira volta tanto no
+GET quanto no POST: o campo escondido também pode ser mudado.

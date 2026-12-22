@@ -1,0 +1,29 @@
+EXERCÍCIO 03/02/5 - DESAFIO: EQUAÇÃO DO 2º GRAU
+========================================================================
+
+REVISA: módulos 01 e 02, 03/01, 03/02
+
+Uma equação do 2º grau tem a forma a*x*x + b*x + c = 0. As respostas se
+chamam raízes, e a quantidade depende do delta:
+
+  delta = b*b - 4*a*c
+
+  delta < 0     nenhuma raiz
+  delta == 0    uma raiz:    -b / (2*a)
+  delta > 0     duas raízes: (-b - raiz(delta)) / (2*a)
+                             (-b + raiz(delta)) / (2*a)
+
+Crie main.go na pasta ex5 com:
+
+  raizes(a, b, c float64) (x1, x2 float64, quantidade int)
+      x1 é sempre a menor. Com uma raiz, x1 e x2 são iguais. Sem raiz,
+      os dois são 0. Se a for 0, não é do 2º grau: quantidade é -1
+
+A main lê a, b e c e mostra um destes resultados:
+
+  Raizes: 2.00 e 3.00
+  Raiz: 1.00
+  Nenhuma raiz
+  Nao e do segundo grau
+
+Use math.Sqrt para a raiz quadrada.

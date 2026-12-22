@@ -1,0 +1,4 @@
+iter.Pull2 devolve proximo() (Linha, error, bool). Guarde, para cada
+fonte, a linha que está esperando a vez; a cada volta, entregue a menor
+e peça outra àquela fonte. Um defer parar() dentro do for é o que se
+quer aqui: todos são executados quando o iterador termina.

@@ -1,0 +1,12 @@
+EXERCÍCIO 09/04/1 - EXEMPLOS QUE NÃO MENTEM
+========================================================================
+
+O pacote medida converte minutos em texto e está certo. No arquivo
+exemplo_test.go, o exemplo de Texto está sem a saída esperada, e por
+isso não é conferido.
+
+1. Complete ExampleTexto com o comentário Output, para 90 e 45 minutos.
+2. Crie ExampleDuracao_Somar, que soma 50 e 25 minutos e mostra o
+   resultado com Println.
+
+Veja o resultado com go test -v e com go doc -all.

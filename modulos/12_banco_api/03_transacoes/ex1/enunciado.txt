@@ -1,0 +1,13 @@
+EXERCÍCIO 12/03/1 - A TRANSFERÊNCIA
+========================================================================
+
+A função Transferir, em contas.go, na pasta ex1, tem três comandos
+soltos. Quando algo dá errado no meio, o dinheiro some, e o registro
+fica errado. Corrija-a:
+
+  - os três comandos ficam em uma transação;
+  - se a conta de origem não existe ou não tem saldo, ErrSaldo;
+  - se a de destino não existe, ErrConta;
+  - em qualquer erro, nada muda: nem os saldos, nem o registro;
+  - 50 transferências ao mesmo tempo funcionam, sem nenhum erro de banco
+    ocupado. O Abrir já está pronto para isso.

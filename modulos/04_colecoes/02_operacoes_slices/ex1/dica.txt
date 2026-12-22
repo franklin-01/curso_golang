@@ -1,0 +1,2 @@
+O último índice da fatia fica de fora. Os dias úteis vão do índice 1 ao
+5: dias[1:6].

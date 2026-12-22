@@ -1,0 +1,26 @@
+EXERCÍCIO 10/03/4 - DUAS FILAS EM UMA
+========================================================================
+
+REVISA: 05/01 (structs), 08/04 (generics), 10/02, canal nil
+
+Crie main.go na pasta ex4 com:
+
+  Juntar[T any](a, b <-chan T, parar <-chan struct{}) <-chan T
+
+A saída recebe tudo o que chegar de a ou de b, assim que chegar. Ela é
+fechada quando AS DUAS entradas fecharem, ou quando parar for fechado,
+mesmo que ninguém esteja recebendo da saída naquele momento. Use uma
+goroutine só, com select, sem default e sem gastar processador à toa.
+
+A main junta duas filas de um banco, uma comum, com uma pessoa a cada 40
+ms (3 pessoas), e uma preferencial, com uma a cada 100 ms (2 pessoas):
+
+  comum 1
+  comum 2
+  preferencial 1
+  comum 3
+  preferencial 2
+  fim
+
+Dê à segunda fila tempo para que a ordem seja sempre essa: a comum 3
+chega aos 120 ms.

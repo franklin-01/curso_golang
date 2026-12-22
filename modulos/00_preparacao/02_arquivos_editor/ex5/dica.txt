@@ -1,0 +1,3 @@
+Comece pelas pastas (mkdir -p). Depois crie o modelo no editor. Só
+então copie o modelo duas vezes, já com os nomes novos, e preencha as
+cópias. O índice é o resultado de um ls com >.

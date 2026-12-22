@@ -1,0 +1,3 @@
+A rota "/visitas/" vale para tudo o que começa assim, e o caminho está
+em r.URL.Path. O map precisa de um mutex; some e leia o valor com a
+mesma chave na mão, em um método só.

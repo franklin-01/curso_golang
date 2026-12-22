@@ -1,0 +1,2 @@
+Teste os nil antes de qualquer outra coisa. Na main, separe a linha com
+strings.Fields e converta o valor com strconv.Atoi.

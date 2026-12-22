@@ -1,0 +1,130 @@
+AULA 01/02 - VARIÁVEIS
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Guardar informações com um nome, usá-las e mudá-las.
+
+O QUE É UMA VARIÁVEL
+------------------------------------------------------------------------
+
+VARIÁVEL é um lugar na memória do computador com um nome e um valor.
+Imagine uma caixa com etiqueta: a etiqueta é o nome; o que está dentro
+é o valor.
+
+  nome := "Ana"
+  idade := 20
+
+  fmt.Println(nome, "tem", idade, "anos")
+
+Mostra:
+
+  Ana tem 20 anos
+
+Repare: "tem" está entre aspas porque é um texto. O nome da variável
+não leva aspas: o Go mostra o que há dentro dela.
+
+CRIAR UMA VARIÁVEL
+------------------------------------------------------------------------
+
+Há dois jeitos.
+
+1. O jeito curto, com :=
+
+     cidade := "Recife"
+
+   Cria a variável e já põe um valor. O Go descobre o tipo sozinho. Só
+   funciona dentro de funções, como a main.
+
+2. O jeito completo, com var:
+
+     var cidade string = "Recife"
+     var pontos int
+
+   Depois do nome vem o TIPO: string é texto e int é número inteiro. A
+   próxima aula trata só dos tipos.
+
+Uma variável criada sem valor recebe o VALOR ZERO do tipo: 0 para
+números e "" (texto vazio) para textos.
+
+Também dá para criar várias de uma vez:
+
+  largura, altura := 8, 5
+
+MUDAR O VALOR
+------------------------------------------------------------------------
+
+Para mudar uma variável que já existe, use só o sinal de igual:
+
+  pontos := 10      // cria
+  pontos = 25       // muda
+
+O valor antigo é perdido. O sinal = não quer dizer "é igual a"; quer
+dizer "recebe": pontos recebe 25.
+
+  :=    cria e põe o valor
+  =     muda o valor de algo que já existe
+
+Uma variável pode receber o valor de outra. É uma cópia:
+
+  a := 1
+  b := a      // b vale 1
+  a = 5       // a vale 5, e b continua valendo 1
+
+E o Go troca dois valores em uma linha só:
+
+  a, b = b, a
+
+CONSTANTES
+------------------------------------------------------------------------
+
+Quando um valor nunca muda, use const:
+
+  const diasDaSemana = 7
+
+Se o programa tentar mudar uma constante, ele nem compila. Isso evita
+enganos.
+
+BONS NOMES
+------------------------------------------------------------------------
+
+Regras do Go:
+
+  - só letras, números e _ ;
+  - não pode começar com número;
+  - maiúsculas e minúsculas são diferentes: idade não é Idade.
+
+Costume em Go: juntar as palavras, com maiúscula a partir da segunda.
+
+  precoTotal     nomeDoAluno     diasDaSemana
+
+Prefira nomes que explicam: idade é melhor que i ou x1.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo completo está em exemplos/perfil. Digite, execute e depois
+mude os valores.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  declared and not used: idade
+      Você criou a variável e não usou. O Go não permite sobras.
+
+  no new variables on left side of :=
+      A variável já existe. Para mudar o valor, use = .
+
+  undefined: idade
+      A variável não foi criada, ou o nome está diferente.
+
+  cannot assign to ... (neither addressable nor a map index expression)
+      Por enquanto, a causa mais provável é uma tentativa de mudar uma
+      constante. O nome dela aparece logo depois de "assign to".
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 01/02
+  ./curso abrir 01/02/1

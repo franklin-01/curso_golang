@@ -1,0 +1,2 @@
+O ls precisa de uma opção para mostrar arquivos ocultos. Para ler o
+arquivo com cat, digite o nome completo, com o ponto no começo.

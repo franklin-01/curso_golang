@@ -1,0 +1,5 @@
+Comece pela memória. json e texto podem aproveitá-la: embuta uma
+*Memoria em um tipo arquivo, que redefine Guardar e Apagar para mudar e
+gravar. O que varia entre os dois é só como transformar o map em bytes e
+vice-versa: duas funções. strconv.QuotedPrefix ajuda a achar o fim da
+chave entre aspas; strconv.Unquote desfaz o Quote.

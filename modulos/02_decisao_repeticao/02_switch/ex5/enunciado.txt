@@ -1,0 +1,25 @@
+EXERCÍCIO 02/02/5 - DESAFIO: PEDRA, PAPEL E TESOURA
+========================================================================
+
+REVISA: módulo 01, 02/01 e switch
+
+Leia, nesta ordem, o nome e a jogada do primeiro jogador e o nome e a
+jogada do segundo. Mostre quem ganhou e por quê:
+
+  Jogador 1: Ana
+  Jogada: pedra
+  Jogador 2: Rui
+  Jogada: tesoura
+  pedra quebra tesoura
+  Vencedor: Ana
+
+As frases possíveis são:
+
+  pedra quebra tesoura
+  tesoura corta papel
+  papel embrulha pedra
+
+Se as jogadas forem iguais, mostre só: Empate
+Se alguma jogada não existir, mostre só: Jogada invalida
+
+A frase é a mesma, não importa quem ganhou.

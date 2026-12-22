@@ -1,0 +1,28 @@
+EXERCÍCIO 07/01/4 - CONFIGURAÇÕES
+========================================================================
+
+REVISA: 04/03 (map), 04/04 (Cut), 06/01 (erros), 06/02 (errors.Is)
+
+Muitos programas guardam as suas opções em um arquivo assim:
+
+  # comentario
+  cor=azul
+  tamanho = 12
+
+Crie main.go na pasta ex4 com:
+
+  carregar(arquivo string) (map[string]string, error)
+      - se o arquivo não existe, devolve um map vazio, sem erro;
+      - ignora linhas vazias e as que começam com #;
+      - tira os espaços em volta da chave e do valor;
+      - uma linha sem = devolve o erro: linha 2: falta o sinal =
+  salvar(arquivo string, config map[string]string) error
+      - grava chave=valor, em ordem alfabética das chaves
+
+A main carrega config.txt, aplica os comandos da entrada e salva:
+
+  definir cor verde       guarda (o valor é uma palavra só)
+  mostrar cor             mostra o valor, ou "cor nao definida"
+
+Se não conseguir carregar, mostra "Erro: " e o erro, e NÃO salva nada,
+para não estragar o arquivo.

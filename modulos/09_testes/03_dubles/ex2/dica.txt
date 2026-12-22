@@ -1,0 +1,3 @@
+O espião guarda as mensagens como "telefone|mensagem" e tem um map com
+os telefones que devem falhar: map[string]error. Compare a lista inteira
+com slices.Equal: isso confere a ordem e as sobras.

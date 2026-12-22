@@ -1,0 +1,37 @@
+PROJETO 00 - OLA
+========================================================================
+
+REVISA: todo o módulo 00
+
+Você vai entregar seu primeiro programa como se fosse para outra
+pessoa: com código, programa compilado e instruções.
+
+Dentro da pasta projeto, monte:
+
+  ola/
+    main.go       o código
+    ola           o programa compilado
+    leia.txt      as instruções
+    saida.txt     o resultado do programa
+
+O PROGRAMA
+
+Deve mostrar estas três linhas, com os seus dados no lugar de ... :
+
+  Ola! Meu nome e ...
+  Eu uso o sistema ...
+  Meu objetivo e ...
+
+O LEIA.TXT
+
+Deve explicar, em português, para que serve o programa e como
+compilá-lo e executá-lo. Os comandos go build e ./ola precisam
+aparecer no texto.
+
+COMO SABER SE TERMINEI
+
+  [ ] go run main.go mostra as três linhas
+  [ ] o código está formatado com gofmt
+  [ ] ./ola funciona
+  [ ] saida.txt tem o mesmo texto que o programa mostra
+  [ ] outra pessoa conseguiria usar o programa lendo o leia.txt

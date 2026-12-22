@@ -1,0 +1,81 @@
+PROJETO 05 - AGENDA DE CONTATOS
+========================================================================
+
+REVISA: módulos 00 a 05
+
+Crie, na pasta projeto, uma agenda controlada por comandos. Ela ainda
+não grava os dados em disco; isso virá no módulo 07. Guarde bem este
+código: ele será reorganizado no projeto 06.
+
+COMANDOS
+------------------------------------------------------------------------
+
+Um por linha, com os campos separados por ;
+
+  adicionar;NOME;TELEFONE;EMAIL
+  telefone;NOME;NOVO TELEFONE
+  remover;NOME
+  buscar;TEXTO
+  listar
+  sair
+
+Exemplo:
+
+  adicionar;Rui Dias;99999-0001;rui@exemplo.com
+  adicionar;Ana Souza;99999-0002;ana@exemplo.com
+  adicionar;Ana Souza;1;x@y
+  adicionar;;123;a@b
+  telefone;Ana Souza;98888-7777
+  buscar;ANA
+  remover;Leo
+  listar
+  sair
+
+Resultado:
+
+  Contato salvo
+  Contato salvo
+  Erro: contato ja existe
+  Erro: nome vazio
+  Telefone atualizado
+  Ana Souza            98888-7777   ana@exemplo.com
+  Erro: contato nao encontrado
+  Ana Souza            98888-7777   ana@exemplo.com
+  Rui Dias             99999-0001   rui@exemplo.com
+  Total: 2
+
+REGRAS
+------------------------------------------------------------------------
+
+  - o nome ocupa 20 posições, um espaço, o telefone 12, um espaço e o
+    e-mail;
+  - buscar procura no nome e no e-mail, sem diferenciar maiúsculas, e
+    mostra em ordem alfabética; sem resultado: "Nada encontrado";
+  - listar mostra em ordem alfabética e termina com o total;
+  - remover mostra "Contato removido";
+  - e-mail sem @ mostra "Erro: email invalido";
+  - espaços em volta dos campos são ignorados;
+  - comando desconhecido, ou com campos a mais ou a menos, mostra
+    "Erro: comando invalido".
+
+OS TIPOS
+------------------------------------------------------------------------
+
+  type Contato struct      Nome, Telefone, Email (string)
+  type Agenda struct       guarda os contatos; você escolhe como
+
+  NovaAgenda() *Agenda
+  (a *Agenda) Adicionar(c Contato) string      a mensagem de erro, sem
+                                               o "Erro: ", ou ""
+  (a *Agenda) Remover(nome string) bool
+  (a *Agenda) Buscar(texto string) []Contato
+  (a *Agenda) Listar() []Contato
+
+O Contato tem um método String(). Nenhum método da Agenda mostra algo
+na tela: eles só devolvem.
+
+ENTREGA
+------------------------------------------------------------------------
+
+Código formatado, aprovado pelo go vet, compilado com o nome agenda, e
+um leia.txt com a lista de comandos.

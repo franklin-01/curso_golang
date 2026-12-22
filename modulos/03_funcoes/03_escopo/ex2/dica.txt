@@ -1,0 +1,2 @@
+As constantes ficam entre o import e a primeira função. O desconto é
+valor * percentualDesconto / 100.

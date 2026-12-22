@@ -1,0 +1,2 @@
+Teste o 7 primeiro, com if e continue. Depois, um switch sem valor em
+que o primeiro caso é o múltiplo dos dois: i%15 == 0.

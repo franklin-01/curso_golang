@@ -1,0 +1,23 @@
+MÓDULO 07 - ARQUIVOS E LINHA DE COMANDO
+========================================================================
+
+Duração: 4 dias de estudo.
+
+Ao terminar, você será capaz de:
+
+  - ler e gravar arquivos de texto e JSON;
+  - criar comandos de terminal com argumentos e opções;
+  - avisar erros do jeito que o Linux espera;
+  - trabalhar com pastas, datas e horas.
+
+Tópicos:
+
+  01  Arquivos
+  02  JSON
+  03  Argumentos
+  04  Opções e subcomandos
+  05  Pastas e datas
+  Projeto: gerenciador de tarefas
+
+Este módulo encerra a primeira metade do curso: ao final, você terá
+programas que dá vontade de usar no dia a dia.

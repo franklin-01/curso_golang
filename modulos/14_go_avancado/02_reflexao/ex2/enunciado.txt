@@ -1,0 +1,20 @@
+EXERCÍCIO 14/02/2 - DE STRUCT PARA MAP, E DE VOLTA
+========================================================================
+
+O go.mod (module mapear) já existe na pasta ex2. Crie, do zero,
+mapear.go, no pacote mapear:
+
+  ParaMap(v any) (map[string]any, error)
+        v é uma struct, ou um ponteiro para uma
+
+  DeMap(m map[string]any, destino any) error
+        destino é um ponteiro para struct. Chaves que faltam no map
+        deixam o campo como está. Uma chave que não é de nenhum campo é
+        um erro, e então nada muda
+
+  - a etiqueta mapa:"nome" diz a chave; sem ela, é o nome do campo; com
+    mapa:"-", o campo fica de fora. Os não exportados também;
+  - em DeMap, o valor precisa ter exatamente o tipo do campo. Se não, é
+    um erro que diz a chave, e nada muda;
+  - qualquer outra coisa em v ou destino (nil, um int, uma struct sem
+    ponteiro em DeMap) é um erro, e nunca um panic.

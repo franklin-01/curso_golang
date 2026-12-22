@@ -1,0 +1,3 @@
+Junte os problemas em um slice de error e termine com
+return errors.Join(erros...). Com a lista vazia, Join devolve nil.
+errors.As encontra o primeiro ErroCampo.

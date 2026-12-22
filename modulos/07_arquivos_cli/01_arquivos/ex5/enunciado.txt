@@ -1,0 +1,44 @@
+EXERCÍCIO 07/01/5 - DESAFIO: ANALISADOR DE LOG
+========================================================================
+
+REVISA: módulos 04 a 06 e arquivos
+
+Um LOG é o diário de um programa. O arquivo servidor.log tem linhas
+assim:
+
+  2026-03-01 10:15:02 ERRO banco: conexao perdida
+  data       hora     nível origem: mensagem
+
+Crie main.go na pasta ex5. O programa lê servidor.log e grava o arquivo
+relatorio.txt com:
+
+  RELATORIO DO LOG
+  Linhas: 9
+  Ignoradas: 1
+
+  Por nivel:
+    AVISO 2
+    ERRO  3
+    INFO  3
+
+  Erros por origem:
+    banco 2
+    disco 1
+
+  Ultimo erro: 2026-03-01 11:40:00 disco: sem espaco
+
+Na tela, mostra apenas: Relatorio gravado em relatorio.txt
+
+Regras:
+
+  - níveis válidos: INFO, AVISO e ERRO. Outros níveis e linhas fora do
+    formato são ignorados, mas contam em Linhas;
+  - o relatório mostra só os níveis que aparecem, em ordem alfabética,
+    com o nome em 5 posições;
+  - as origens vão da que tem mais erros para a que tem menos; empate em
+    ordem alfabética. O nome é seguido de um espaço;
+  - sem nenhum erro no log, a seção "Erros por origem:" mostra
+    "  nenhum", e não há a linha "Ultimo erro";
+  - leia linha por linha: um log pode ser enorme;
+  - se o log não existe, mostre "Erro: " e o erro, sem criar o
+    relatório.

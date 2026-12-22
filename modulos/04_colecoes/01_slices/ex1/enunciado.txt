@@ -1,0 +1,9 @@
+EXERCÍCIO 04/01/1 - SOMA DA LISTA
+========================================================================
+
+Complete a função soma, que recebe um slice de int e devolve a soma dos
+itens. O programa deve mostrar:
+
+  Itens: 4
+  Soma: 20
+  Ultimo: 8

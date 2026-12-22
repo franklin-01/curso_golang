@@ -1,0 +1,2 @@
+Antes do go: wg.Add(1). Primeira linha da goroutine: defer wg.Done().
+Entre os dois laços: wg.Wait().

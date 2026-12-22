@@ -1,0 +1,12 @@
+EXERCÍCIO 03/04/1 - SEMPRE SE DESPEDIR
+========================================================================
+
+A função atender mostra uma mensagem conforme a idade. O "Ate logo!"
+deve aparecer no fim em TODOS os casos, mas hoje só aparece em um.
+
+Corrija usando defer, com um único "Ate logo!" no código:
+
+  Idade: 10
+  Bem-vindo!
+  So com um responsavel
+  Ate logo!

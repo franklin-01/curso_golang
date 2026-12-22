@@ -1,0 +1,23 @@
+MÓDULO 03 - FUNÇÕES
+========================================================================
+
+Duração: 3 dias de estudo.
+
+Ao terminar, você será capaz de:
+
+  - dividir um programa em partes com nome;
+  - enviar dados a uma função e receber respostas;
+  - entender onde cada variável existe;
+  - usar defer e passar funções como valores.
+
+Tópicos:
+
+  01  Criando funções
+  02  Vários retornos
+  03  Escopo
+  04  Defer e funções como valores
+  Projeto: calculadora
+
+A partir daqui, alguns exercícios também são corrigidos por testes
+escritos em Go, no arquivo main_test.go. Não altere esse arquivo. Você
+não precisa entendê-lo agora: o módulo 09 ensina a escrever testes.

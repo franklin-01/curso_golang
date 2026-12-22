@@ -1,0 +1,105 @@
+PROJETO 07 - GERENCIADOR DE TAREFAS
+========================================================================
+
+REVISA: tudo o que vimos até aqui
+
+Este é o seu primeiro programa completo de verdade: um comando para
+organizar tarefas, que você pode instalar e usar todos os dias.
+
+COMO SERÁ USADO
+------------------------------------------------------------------------
+
+  $ tarefas adicionar Comprar cafe
+  Tarefa 1 adicionada
+  $ tarefas adicionar -prioridade alta -vence 2026-03-12 Pagar a luz
+  Tarefa 2 adicionada
+  $ tarefas listar -hoje 2026-03-13
+    2  [ ]  alta   Pagar a luz (atrasada: 2026-03-12)
+    1  [ ]  media  Comprar cafe
+  2 pendente(s)
+  $ tarefas feito 1
+  Tarefa 1 concluida
+  $ tarefas listar -todas -hoje 2026-03-10
+    2  [ ]  alta   Pagar a luz (vence: 2026-03-12)
+    1  [x]  media  Comprar cafe
+  1 pendente(s)
+  $ tarefas remover 1
+  Tarefa 1 removida
+
+COMANDOS
+------------------------------------------------------------------------
+
+  adicionar [-prioridade P] [-vence DATA] TEXTO...
+      P é alta, media (padrão) ou baixa
+  listar [-todas] [-json] [-hoje DATA]
+      sem -todas, mostra só as pendentes
+  feito ID
+  remover ID
+
+REGRAS DA LISTA
+------------------------------------------------------------------------
+
+  - ordem: pendentes antes das concluídas; depois, prioridade alta,
+    media, baixa; no empate, o menor ID;
+  - o ID ocupa 3 posições; a prioridade, 5; há dois espaços entre as
+    colunas, e um espaço entre a prioridade e o texto além dos que
+    completam a coluna (o modelo é "%3d  [%s]  %-5s  %s");
+  - a tarefa pendente com data mostra "vence", ou "atrasada" se a data
+    já passou. A concluída não mostra a data;
+  - a última linha conta todas as pendentes. Sem nada para mostrar, só
+    ela aparece: "0 pendente(s)";
+  - -json mostra a lista em JSON, com recuo de 2 espaços, sem a última
+    linha. Sem tarefas, mostra [].
+
+REGRAS DOS DADOS
+------------------------------------------------------------------------
+
+  - o arquivo é .tarefas.json, na pasta pessoal do usuário
+    (os.UserHomeDir), ou o da variável de ambiente TAREFAS_ARQUIVO;
+  - um ID nunca é reaproveitado, mesmo depois de remover. Guarde no
+    arquivo qual é o próximo;
+  - as chaves de cada tarefa: id, texto, prioridade, feita e vence (só
+    quando houver data);
+  - gravação segura: grave primeiro em um arquivo temporário, ao lado
+    do original, e depois use os.Rename. Assim, uma queda de energia
+    no meio não destrói os dados.
+
+ERROS
+------------------------------------------------------------------------
+
+No stderr, com o código 1:
+
+  Erro: tarefa nao encontrada: 9
+  Erro: id invalido: "x"
+  Erro: prioridade invalida: "urgente"
+  Erro: data invalida: "amanha"
+  Erro: a tarefa 1 ja esta concluida
+
+Uso incorreto mostra "Uso: tarefas COMANDO [opcoes]" e os comandos, no
+stderr, com o código 2.
+
+ORGANIZAÇÃO
+------------------------------------------------------------------------
+
+  go.mod                  module exemplo.com/tarefas
+  main.go                 comandos, opções e mensagens
+  lista/lista.go          os tipos Tarefa e Lista e as regras
+  lista/arquivo.go        Carregar e Salvar
+  leia.txt                como compilar, instalar e usar
+
+O pacote lista não mostra nada na tela e devolve sempre erros. O erro de
+tarefa não encontrada é a sentinela lista.ErrNaoEncontrada, embrulhada.
+
+ENTREGA
+------------------------------------------------------------------------
+
+Código formatado e aprovado pelo go vet ./... Para instalar, execute
+go install . e use o comando tarefas em qualquer pasta (se o terminal
+não o encontrar, reveja o PATH na aula 00/03).
+
+PARA IR ALÉM (opcional)
+------------------------------------------------------------------------
+
+  - editar ID TEXTO...
+  - listar -prioridade alta
+  - uma etiqueta para cada tarefa, com -etiqueta casa

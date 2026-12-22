@@ -1,0 +1,115 @@
+AULA 02/03 - REPETIÇÃO COM FOR
+========================================================================
+
+OBJETIVO
+------------------------------------------------------------------------
+
+Repetir instruções quantas vezes for preciso, sem copiar código.
+
+O FOR COMPLETO
+------------------------------------------------------------------------
+
+Um LAÇO é um trecho que se repete. Em Go, todo laço usa a palavra for.
+Este mostra os números de 1 a 5:
+
+  for i := 1; i <= 5; i++ {
+      fmt.Println(i)
+  }
+
+São três partes, separadas por ponto e vírgula:
+
+  i := 1       INÍCIO: executado uma vez, antes de tudo
+  i <= 5       CONDIÇÃO: testada antes de cada volta
+  i++          PASSO: executado no fim de cada volta
+
+Acompanhe: i vale 1, a condição é verdadeira, mostra 1, soma 1; i vale
+2... Quando i chega a 6, a condição é falsa e o laço termina.
+
+O passo pode ser outro:
+
+  for i := 10; i > 0; i-- {        // contagem regressiva
+  for i := 0; i <= 20; i += 5 {    // 0 5 10 15 20
+
+A variável i só existe dentro do laço.
+
+O FOR SÓ COM CONDIÇÃO
+------------------------------------------------------------------------
+
+Quando não sabemos quantas voltas serão, usamos só a condição. Leia
+como "enquanto":
+
+  saldo := 100
+  for saldo > 0 {
+      saldo -= 30
+      fmt.Println(saldo)
+  }
+
+Alguma coisa dentro do laço PRECISA mudar a condição. Senão, ele nunca
+termina. Se isso acontecer, aperte Ctrl+C.
+
+O FOR CURTO
+------------------------------------------------------------------------
+
+Para repetir n vezes, contando a partir do ZERO:
+
+  for i := range 3 {
+      fmt.Println(i)      // 0, 1, 2
+  }
+
+Se o número da volta não interessa: for range 3 { ... }
+
+ACUMULADORES E CONTADORES
+------------------------------------------------------------------------
+
+É a técnica mais usada com laços. A variável nasce ANTES do laço e
+muda a cada volta:
+
+  soma := 0
+  pares := 0
+  for i := 1; i <= 10; i++ {
+      soma += i            // acumulador
+      if i%2 == 0 {
+          pares++          // contador
+      }
+  }
+  fmt.Println(soma, pares)      // 55 5
+
+O MAIOR DE VÁRIOS
+------------------------------------------------------------------------
+
+  maior := 0
+  for i := 1; i <= 3; i++ {
+      var n int
+      fmt.Scan(&n)
+      if i == 1 || n > maior {
+          maior = n
+      }
+  }
+
+O teste i == 1 faz o primeiro número ser sempre aceito. Sem ele, o
+programa erraria se todos fossem negativos.
+
+DIGITE VOCÊ MESMO
+------------------------------------------------------------------------
+
+O exemplo está em exemplos/tabuada. Faça também o TESTE DE MESA: em um
+papel, crie uma coluna para cada variável e anote os valores a cada
+volta.
+
+ERROS COMUNS
+------------------------------------------------------------------------
+
+  O programa não termina
+      A condição nunca fica falsa. Veja se o passo muda a variável.
+
+  Uma volta a mais ou a menos
+      Confira se devia ser < ou <= , e se começa em 0 ou em 1.
+
+  A soma dá sempre o último número
+      O acumulador foi criado dentro do laço, e volta a zero toda vez.
+
+PRÓXIMO PASSO
+------------------------------------------------------------------------
+
+  ./curso feito 02/03
+  ./curso abrir 02/03/1

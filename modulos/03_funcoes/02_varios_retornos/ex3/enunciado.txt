@@ -1,0 +1,17 @@
+EXERCÍCIO 03/02/3 - DIVISÃO SEGURA
+========================================================================
+
+REVISA: 03/01 (return que encerra), ok, Sprintf
+
+Crie main.go na pasta ex3 com:
+
+  dividir(a, b float64) (float64, bool)
+      devolve false quando b é zero
+  descrever(a, b float64) string
+      usa dividir e devolve um texto como "10.00 / 4.00 = 2.50" ou
+      "10.00 / 0.00 = impossivel"
+
+A main lê dois números e mostra o texto:
+
+  Numeros: 10 4
+  10.00 / 4.00 = 2.50

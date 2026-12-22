@@ -1,0 +1,19 @@
+EXERCÍCIO 11/01/3 - CONTADOR DE VISITAS
+========================================================================
+
+REVISA: 10/04 (mutex e map), handlers como métodos
+
+Crie main.go na pasta ex3 com o tipo servidor e:
+
+  novoServidor() *servidor
+  (s *servidor) rotas() http.Handler
+
+  /visitas/qualquer/coisa   conta uma visita a ESSE caminho e mostra
+                            quantas já houve:
+                              /visitas/qualquer/coisa: 3
+  /relatorio                todos os caminhos visitados, em ordem
+                            alfabética, um por linha, no mesmo formato.
+                            Se não há nenhum: nenhuma visita
+
+Muitos pedidos chegam juntos, e nenhuma visita pode se perder. A main
+atende em localhost:8080.

@@ -1,0 +1,40 @@
+EXERCÍCIO 14/02/4 - VALIDAÇÃO POR ETIQUETAS
+========================================================================
+
+REVISA: 04/04 (runes), 06/02 (erros), 08/03 (recursão), 12/04 (422)
+
+  type Item struct {
+      Nome  string `json:"nome" validar:"obrigatorio,max=10"`
+      Quant int    `json:"quant" validar:"min=1,max=99"`
+  }
+  type Pedido struct {
+      Cliente string `json:"cliente" validar:"min=3"`
+      Tipo    string `json:"tipo" validar:"um=casa|loja"`
+      Itens   []Item `json:"itens" validar:"min=1"`
+  }
+
+O go.mod (module validar) já existe na pasta ex4. Crie o pacote validar:
+
+  Validar(v any) error
+        v é uma struct ou um ponteiro para uma. nil, se está tudo certo.
+        Um Erros, se os DADOS estão errados. Outro erro, se o problema é
+        do programa: v não é uma struct, regra desconhecida ou mal
+        escrita, regra que não serve para o tipo
+
+  type Erros map[string]string      do caminho para a mensagem. É um
+                                    error; o texto tem uma linha por
+                                    campo, em ordem: "caminho: mensagem"
+
+As regras, na ordem em que estão; vale a primeira que falha:
+
+  obrigatorio   não pode ser o valor zero      "obrigatorio"
+  min=N         número, ou tamanho de string   "minimo de N"
+  max=N         (em runes) ou de slice         "maximo de N"
+  um=a|b|c      string que é uma destas        "deve ser um destes: a,
+                                               b, c"
+
+  - o caminho usa o nome do JSON: cliente, itens, itens[2].nome,
+    endereco.rua. Sem etiqueta json, o nome do campo;
+  - structs, ponteiros para structs e slices de structs são conferidos
+    por dentro, mesmo sem a etiqueta validar. Um ponteiro nil só importa
+    para obrigatorio; as outras regras o ignoram.

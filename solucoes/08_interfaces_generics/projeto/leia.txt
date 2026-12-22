@@ -1,0 +1,10 @@
+Recados - guarda textos por chave
+
+Para compilar:  go build -o recados .
+Para executar:  ./recados -tipo json -arquivo dados.json
+
+Para acrescentar um tipo de armazem:
+  1. crie um arquivo no pacote armazem, com um tipo que tenha os quatro
+     metodos da interface Armazem;
+  2. acrescente um case na funcao Abrir.
+A main.go nao precisa mudar.

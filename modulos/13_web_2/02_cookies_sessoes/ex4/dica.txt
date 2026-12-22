@@ -1,0 +1,4 @@
+O valor da sessão pode ser um map[int]int, do ID para a quantidade. Mas
+cuidado: Ler devolve uma cópia do map, que aponta para os mesmos dados
+(aula 05/02). Dois pedidos do mesmo visitante, em duas abas, mexeriam
+nele ao mesmo tempo: leia dentro do Mudar, com maps.Clone.

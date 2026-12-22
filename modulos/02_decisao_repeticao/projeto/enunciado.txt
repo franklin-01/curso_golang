@@ -1,0 +1,65 @@
+PROJETO 02 - JOGO DE ADIVINHAÇÃO
+========================================================================
+
+REVISA: módulos 00 a 02
+
+O computador escolhe um número de 1 a 100, e o jogador tem 7 tentativas
+para acertar. Crie o programa na pasta projeto.
+
+NÚMEROS ALEATÓRIOS
+------------------------------------------------------------------------
+
+O pacote math/rand, da biblioteca padrão, sorteia números:
+
+  import (
+      "fmt"
+      "math/rand"
+  )
+
+  secreto := rand.Intn(100) + 1
+
+rand.Intn(100) dá um número de 0 a 99; somando 1, vai de 1 a 100. Com
+dois pacotes, o import usa parênteses, como acima.
+
+COMO O JOGO FUNCIONA
+------------------------------------------------------------------------
+
+No começo de cada partida, o programa pergunta o número secreto. Se for
+digitado 0, ele sorteia um. Isso permite testar o jogo sabendo a
+resposta. Exemplo de execução:
+
+  Numero secreto (0 para sortear): 42
+  Palpite: 50
+  O numero e menor
+  Palpite: 150
+  Palpite invalido
+  Palpite: 40
+  O numero e maior
+  Palpite: 42
+  Acertou em 3 tentativas
+  Jogar de novo (s/n): n
+  Partidas: 1
+  Vitorias: 1
+
+REGRAS
+------------------------------------------------------------------------
+
+  - um palpite fora de 1 a 100 mostra "Palpite invalido" e não gasta
+    tentativa;
+  - depois de 7 palpites errados, mostre: Voce perdeu! Era 42
+    (sem a dica de maior ou menor no último palpite, se preferir);
+  - com s, começa outra partida; com qualquer outra resposta, termina;
+  - no fim, mostre quantas partidas e vitórias houve;
+  - formate com gofmt e compile com o nome adivinha;
+  - escreva um leia.txt que explique as regras, como compilar e como
+    executar.
+
+COMO SABER SE TERMINEI
+------------------------------------------------------------------------
+
+  [ ] ganhei e perdi de propósito
+  [ ] acertei na 7a tentativa, e contou como vitória
+  [ ] joguei duas partidas seguidas
+  [ ] joguei com um número sorteado
+
+Dica de estratégia para jogar: comece pelo 50. Por quê?

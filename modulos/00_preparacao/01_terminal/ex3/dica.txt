@@ -1,0 +1,3 @@
+Você não precisa entrar em cada sala: ls labirinto/sala1 já mostra o
+que há nela. Um caminho relativo junta as pastas com /, como em
+labirinto/sala1/nome.txt.

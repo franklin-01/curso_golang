@@ -1,0 +1,4 @@
+livros.exemplo.com.br {
+	encode
+	reverse_proxy localhost:8090
+}

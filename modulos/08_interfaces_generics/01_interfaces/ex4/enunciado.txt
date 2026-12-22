@@ -1,0 +1,25 @@
+EXERCÍCIO 08/01/4 - O RELÓGIO QUE OBEDECE
+========================================================================
+
+REVISA: 02/02 (switch), 06/03 (pacotes), 07/04 (flag), 07/05 (time)
+
+Um programa que usa time.Now() é difícil de testar: o resultado depende
+da hora. A solução é depender de uma interface. O go.mod (module
+portaria) já existe na pasta ex4. Crie:
+
+  saudacao/saudacao.go
+      type Relogio interface          Agora() time.Time
+      Saudar(r Relogio, nome string) string
+          das 5h às 11h59, "Bom dia, Ana!"; das 12h às 17h59, "Boa
+          tarde, Ana!"; no resto, "Boa noite, Ana!"
+  main.go
+      dois relógios: um devolve time.Now(), e o outro, uma hora fixa
+
+O comando:
+
+  $ ./portaria -hora 14:30 Ana
+  Boa tarde, Ana!
+  $ ./portaria Ana               (usa a hora atual)
+
+Sem o nome: "Uso: portaria [-hora HH:MM] NOME", no stderr, código 2.
+Hora inválida: "Erro: hora invalida: "25:00"", código 2.

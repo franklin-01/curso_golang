@@ -1,0 +1,12 @@
+EXERCÍCIO 02/02/2 - DIAS DO MÊS
+========================================================================
+
+Crie na pasta ex2 um programa que leia o número de um mês e mostre
+quantos dias ele tem (considere fevereiro com 28):
+
+  Mes: 4
+  Dias: 30
+
+Para um mês que não existe, mostre: Mes invalido
+
+Use um switch em que vários meses fiquem no mesmo case.

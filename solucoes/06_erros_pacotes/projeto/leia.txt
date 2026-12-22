@@ -1,0 +1,12 @@
+Agenda de contatos
+
+Para compilar:  go build -o agenda .
+Para executar:  ./agenda
+
+Comandos, um por linha:
+  adicionar;NOME;TELEFONE;EMAIL
+  telefone;NOME;NOVO TELEFONE
+  remover;NOME
+  buscar;TEXTO
+  listar
+  sair

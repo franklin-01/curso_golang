@@ -1,0 +1,5 @@
+Comece por calcular e pelos testes: ./curso testar 03/projeto já mostra
+se as funções estão certas. Depois faça a main, com dois laços: o de
+fora, para as contas; o de dentro lê o operador e, se não for = , lê o
+número. Guarde a mensagem de erro em uma variável; se ela não estiver
+vazia, continue lendo, mas sem calcular.

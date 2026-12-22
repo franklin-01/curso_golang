@@ -1,0 +1,3 @@
+Um time.NewTicker e um for com select de dois casos, como no exemplo da
+aula. Se os dois estiverem prontos, o select escolhe ao acaso: confira
+ctx.Err() antes de chamar f.
